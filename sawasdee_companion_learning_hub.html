@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+    <title>Sawasdee Companion - Learning Hub</title>
+    
+    <!-- External Libraries -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/history@5/umd/history.development.js"></script>
+    <script src="https://unpkg.com/react-router@6.3.0/umd/react-router.development.js"></script>
+    <script src="https://unpkg.com/react-router-dom@6.3.0/umd/react-router-dom.development.js"></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#e2e2e4",
+                    "on-tertiary-fixed": "#3d0606",
+                    "on-secondary-fixed": "#241a00",
+                    "surface": "#f9f9fb",
+                    "on-primary": "#ffffff",
+                    "outline-variant": "#bec9c1",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#f0f0f2",
+                    "tertiary-fixed-dim": "#ffb3ad",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "surface-bright": "#f9f9fb",
+                    "on-primary-container": "#8fe2ba",
+                    "surface-container": "#eeeef0",
+                    "inverse-surface": "#2f3132",
+                    "inverse-primary": "#84d7af",
+                    "surface-container-low": "#f3f3f5",
+                    "on-tertiary-fixed-variant": "#76312d",
+                    "secondary": "#735c00",
+                    "secondary-container": "#fed65b",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-container": "#745c00",
+                    "on-background": "#1a1c1d",
+                    "on-secondary-fixed-variant": "#574500",
+                    "on-primary-fixed": "#002114",
+                    "on-primary-fixed-variant": "#005137",
+                    "surface-variant": "#e2e2e4",
+                    "primary-container": "#006747",
+                    "outline": "#6f7a72",
+                    "primary": "#004d34",
+                    "on-tertiary-container": "#ffc3bd",
+                    "tertiary-fixed": "#ffdad6",
+                    "surface-container-high": "#e8e8ea",
+                    "tertiary-container": "#8e433e",
+                    "tertiary": "#712c29",
+                    "background": "#f9f9fb",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed-dim": "#84d7af",
+                    "secondary-fixed": "#ffe088",
+                    "surface-tint": "#0b6c4b",
+                    "secondary-fixed-dim": "#e9c349",
+                    "on-surface": "#1a1c1d",
+                    "primary-fixed": "#a0f4ca",
+                    "surface-container-lowest": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#3f4943",
+                    "surface-dim": "#d9dadc"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "gutter": "16px",
+                    "container-margin": "24px",
+                    "touch-target-min": "44px"
+            },
+            "fontFamily": {
+                    "sans": ["Inter", "sans-serif"],
+                    "label-sm": ["Inter"],
+                    "display": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                    "display": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .premium-shadow {
+            box-shadow: 0 10px 30px -5px rgba(11, 108, 75, 0.08);
+        }
+        .scanner-line {
+            animation: scan 3s linear infinite;
+        }
+        @keyframes scan {
+            0% { transform: translateY(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(100%); opacity: 0; }
+        }
+        .premium-shimmer {
+            background: linear-gradient(135deg, #fed65b 0%, #ffe088 50%, #e9c349 100%);
+            background-size: 200% 200%;
+            animation: shimmer-effect 3s infinite linear;
+        }
+        @keyframes shimmer-effect {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { createRoot } = ReactDOM;
+        const { MemoryRouter, Routes, Route, Link, useNavigate, useLocation } = ReactRouterDOM;
+
+        // --- Layout Component ---
+        const Layout = ({ children, activeTab }) => {
+            const navigate = useNavigate();
+            const location = useLocation();
+
+            const navItems = [
+                { id: 'home', label: 'Home', icon: 'home', path: '/' },
+                { id: 'situations', label: 'Situations', icon: 'explore', path: '/situations' },
+                { id: 'practice', label: 'Practice', icon: 'calendar_today', path: '/practice' },
+                { id: 'ocr', label: 'OCR', icon: 'camera_enhance', path: '/ocr' },
+                { id: 'profile', label: 'Profile', icon: 'person', path: '/profile' }
+            ];
+
+            return (
+                <div className="min-h-screen pb-24">
+                    <header className="bg-surface/80 dark:bg-surface/80 backdrop-blur-md sticky top-0 z-50 shadow-sm flex justify-between items-center px-container-margin w-full h-14">
+                        <div className="flex items-center gap-3">
+                            <button className="transition-all duration-300 ease-in-out active:scale-95 text-primary">
+                                <span className="material-symbols-outlined">menu</span>
+                            </button>
+                            <h1 className="font-headline-md text-headline-md font-bold text-primary">Sawasdee Companion</h1>
+                        </div>
+                        <div className="w-9 h-9 rounded-full overflow-hidden border-2 border-primary-fixed transition-all duration-300 ease-in-out active:scale-95 cursor-pointer" onClick={() => navigate('/profile')}>
+                            <img className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVUbn8eaRt1K5CVimN2q7X1GvNjdoJme5-glq_R-72QdhhRPrRpnqa8UNPvNRxZHYlpYbppvaN8jPux97jKc7Z20mrAeZoeVlOBH8BobsXyRCFeWYlY-j-eilkc37kaGbHc8_1DpE1dVyN0fKO9KIprajkyFdodH16hFd2-2GFAaLRG5jN1oYVwambADUfGUPvYUqlgzewan3F0Kn0ucXbHkfVoeknvWCbzXfO8YuKyFlRfNXNOM5sRQ" alt="Profile" />
+                        </div>
+                    </header>
+                    
+                    {children}
+
+                    <nav className="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface/80 backdrop-blur-md rounded-t-xl shadow-[0_-4px_20px_0_rgba(11,108,75,0.04)]">
+                        {navItems.map((item) => {
+                            const isActive = location.pathname === item.path;
+                            return (
+                                <Link 
+                                    key={item.id}
+                                    to={item.path}
+                                    className={`transition-transform duration-200 active:scale-90 flex flex-col items-center justify-center ${isActive ? 'bg-primary-container text-on-primary-container rounded-full px-4 py-1' : 'text-on-surface-variant hover:text-primary'}`}
+                                >
+                                    <span className="material-symbols-outlined" style={{ fontVariationSettings: isActive ? "'FILL' 1" : "'FILL' 0" }}>{item.icon}</span>
+                                    <span className="font-label-sm text-label-sm">{item.label}</span>
+                                </Link>
+                            );
+                        })}
+                    </nav>
+                </div>
+            );
+        };
+
+        // --- Screen 1: Dashboard ---
+        const DashboardPage = () => {
+            return (
+                <main className="px-container-margin mt-6 space-y-8 max-w-lg mx-auto">
+                    <div className="relative group">
+                        <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none text-outline">
+                            <span className="material-symbols-outlined">search</span>
+                        </div>
+                        <input className="w-full h-12 pl-12 pr-4 bg-surface-container rounded-full border-none focus:ring-2 focus:ring-primary transition-all duration-300 font-body-md text-body-md placeholder:text-on-surface-variant" placeholder="Search phrases, lessons..." type="text"/>
+                    </div>
+
+                    <section>
+                        <div className="relative overflow-hidden rounded-[24px] bg-primary text-on-primary p-6 shadow-xl transition-all duration-300 active:scale-[0.98] cursor-pointer group">
+                            <div className="absolute -right-10 -top-10 w-40 h-40 bg-primary-fixed opacity-10 rounded-full group-hover:scale-110 transition-transform duration-500"></div>
+                            <div className="relative z-10 flex flex-col h-full">
+                                <span className="font-label-sm text-label-sm uppercase tracking-widest opacity-80 mb-2">Next Lesson</span>
+                                <h2 className="font-headline-lg-mobile text-headline-lg-mobile font-bold mb-4">Ordering Street Food</h2>
+                                <div className="flex items-center gap-4 mb-6">
+                                    <div className="flex-1 h-2 bg-white/20 rounded-full overflow-hidden">
+                                        <div className="h-full bg-secondary-container w-[65%] rounded-full"></div>
+                                    </div>
+                                    <span className="font-label-sm text-label-sm">65% Complete</span>
+                                </div>
+                                <div className="flex justify-between items-center mt-auto">
+                                    <button className="bg-on-primary text-primary px-6 py-2 rounded-full font-label-sm text-label-sm font-bold shadow-lg transition-transform active:scale-95">Continue</button>
+                                    <div className="flex -space-x-2">
+                                        <div className="w-8 h-8 rounded-full border-2 border-primary bg-primary-container flex items-center justify-center"><span className="material-symbols-outlined text-[16px]">local_fire_department</span></div>
+                                        <div className="w-8 h-8 rounded-full border-2 border-primary bg-secondary flex items-center justify-center"><span className="material-symbols-outlined text-[16px]">emoji_events</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section>
+                        <div className="grid grid-cols-4 gap-4">
+                            {['restaurant', 'flight', 'ecg_heart', 'groups'].map((icon, i) => (
+                                <button key={i} className="flex flex-col items-center gap-2 group">
+                                    <div className="w-14 h-14 rounded-2xl bg-surface-container-high flex items-center justify-center transition-all duration-300 group-hover:bg-primary-container group-hover:text-on-primary-container text-primary">
+                                        <span className="material-symbols-outlined">{icon}</span>
+                                    </div>
+                                    <span className="font-label-sm text-label-sm text-on-surface-variant group-hover:text-primary transition-colors">{['Food', 'Travel', 'Essentials', 'Social'][i]}</span>
+                                </button>
+                            ))}
+                        </div>
+                    </section>
+
+                    <section>
+                        <div className="bg-surface-container-lowest rounded-[24px] p-6 border border-outline-variant/30 shadow-sm relative overflow-hidden group">
+                            <div className="absolute top-0 right-0 p-4"><span className="material-symbols-outlined text-secondary opacity-20 text-4xl transform -rotate-12 group-hover:rotate-0 transition-transform">format_quote</span></div>
+                            <h3 className="font-label-sm text-label-sm text-primary mb-4 flex items-center gap-2">
+                                <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>Today's Expression
+                            </h3>
+                            <div className="space-y-1 mb-6">
+                                <h4 className="font-headline-md text-headline-md font-bold text-on-surface">Khor thod khrap</h4>
+                                <p className="font-body-md text-body-md text-on-surface-variant italic">"Excuse me / I'm sorry"</p>
+                            </div>
+                            <div className="flex items-center justify-between">
+                                <div className="flex gap-2">
+                                    <button className="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center transition-transform active:scale-90"><span className="material-symbols-outlined">volume_up</span></button>
+                                    <button className="w-10 h-10 rounded-full bg-surface-container text-primary flex items-center justify-center transition-transform active:scale-90"><span className="material-symbols-outlined">favorite</span></button>
+                                </div>
+                                <button className="text-primary font-label-sm text-label-sm font-bold px-4 py-2 hover:bg-primary-container/20 rounded-full transition-colors">Learn More</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section>
+                        <div className="flex justify-between items-center mb-4">
+                            <h3 className="font-headline-md text-headline-md font-bold text-on-surface">Favorite Phrases</h3>
+                            <button className="text-primary font-label-sm text-label-sm font-bold">See all</button>
+                        </div>
+                        <div className="flex overflow-x-auto gap-4 hide-scrollbar pb-2 -mx-6 px-6">
+                            {[
+                                { bg: 'bg-secondary-fixed', title: 'Aroi mak', sub: 'Very delicious', color: 'text-secondary' },
+                                { bg: 'bg-primary-fixed', title: 'Tao rai?', sub: 'How much?', color: 'text-primary' },
+                                { bg: 'bg-tertiary-fixed', title: 'Sawasdee', sub: 'Hello / Goodbye', color: 'text-tertiary' }
+                            ].map((fav, i) => (
+                                <div key={i} className={`min-w-[160px] p-4 ${fav.bg} rounded-2xl shadow-sm transition-all duration-300 active:scale-95`}>
+                                    <span className={`material-symbols-outlined ${fav.color} mb-3`}>star</span>
+                                    <p className="font-label-sm text-label-sm font-bold text-on-secondary-fixed mb-1">{fav.title}</p>
+                                    <p className="text-[11px] opacity-80">{fav.sub}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </section>
+                </main>
+            );
+        };
+
+        // --- Screen 2: Situations Hub ---
+        const SituationsPage = () => {
+            const situations = [
+                { icon: 'soup_kitchen', name: 'Restaurant', modules: 4 },
+                { icon: 'medical_services', name: 'Hospital', modules: 2 },
+                { icon: 'bed', name: 'Hotel', modules: 3 },
+                { icon: 'directions_car', name: 'Taxi', modules: 5 },
+                { icon: 'shopping_bag', name: 'Shopping', modules: 6 },
+                { icon: 'favorite', name: 'Dating', modules: 3 },
+                { icon: 'vpn_key', name: 'Renting', modules: 4 },
+                { icon: 'account_balance', name: 'Bank', modules: 2 },
+                { icon: 'groups', name: 'Family', modules: 5 },
+                { icon: 'flight', name: 'Airport', modules: 3 },
+                { icon: 'bolt', name: 'Utilities', modules: 2 },
+                { icon: 'package_2', name: 'Delivery', modules: 4 },
+            ];
+
+            return (
+                <main className="max-w-[1200px] mx-auto px-container-margin pt-8">
+                    <div className="mb-10 text-center md:text-left">
+                        <h2 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">Situations Hub</h2>
+                        <p className="font-body-md text-body-md text-on-surface-variant max-w-xl">Master real-world Thai conversations with contextual practice scenarios designed for life in the Kingdom.</p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-12">
+                        <div className="md:col-span-2 relative h-64 rounded-3xl overflow-hidden premium-shadow group cursor-pointer transition-transform duration-500 hover:scale-[1.01]">
+                            <div className="absolute inset-0 z-10 bg-gradient-to-t from-primary/90 to-transparent"></div>
+                            <img className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAq6ixzkzFBpbX-H8AXzyKL7fdxyoSWx0rgIT2IVRaII6pomGs10MJcb58Vi6Pp_OQeC0THY7J8rh5uQJOXECeUzEG4ec7gdQ9xDWLLaFCmcfv-6Azz-90Fr_vqChZRv4uv7KbvZdd2fcuxeZZvF8NQMR_ODevCCecPxVxj-bLOAIQHV4efojv3SYAOxjuMcLHHZQipjBUxgUlRzyi1INWcEk15sajNDm5iW4FT-CPBb_UlCrsTJk1vUQ" alt="Featured" />
+                            <div className="absolute bottom-0 left-0 z-20 p-8">
+                                <span className="inline-block px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full font-label-sm text-label-sm mb-3">Weekly Challenge</span>
+                                <h3 className="font-headline-md text-headline-md text-white mb-2">Ordering Street Food Like a Local</h3>
+                                <p className="text-white/80 font-body-md text-body-md">Practice asking for 'not spicy' and customizing your order.</p>
+                            </div>
+                        </div>
+                        <div className="bg-primary-container text-on-primary-container rounded-3xl p-8 premium-shadow flex flex-col justify-between">
+                            <div>
+                                <h4 className="font-headline-md text-headline-md mb-2">Daily Streak</h4>
+                                <p className="opacity-90 font-body-md text-body-md">You're on a 5-day streak! Keep it alive.</p>
+                            </div>
+                            <div className="flex items-end justify-between">
+                                <span className="text-5xl font-bold">5</span>
+                                <div className="w-12 h-12 bg-secondary-container rounded-full flex items-center justify-center"><span className="material-symbols-outlined text-on-secondary-container">bolt</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-gutter">
+                        {situations.map((item, idx) => (
+                            <div key={idx} className="group bg-surface-container-lowest rounded-[24px] p-6 premium-shadow border border-outline-variant/30 transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col items-center text-center">
+                                <div className="w-16 h-16 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-4 transition-colors group-hover:bg-primary group-hover:text-white">
+                                    <span className="material-symbols-outlined text-3xl">{item.icon}</span>
+                                </div>
+                                <h3 className="font-headline-md text-[18px] text-on-surface mb-1">{item.name}</h3>
+                                <p className="font-label-sm text-label-sm text-on-surface-variant">{item.modules} Modules</p>
+                            </div>
+                        ))}
+                    </div>
+                </main>
+            );
+        };
+
+        // --- Screen 3: OCR Page ---
+        const OCRPage = () => {
+            const [scanned, setScanned] = useState(false);
+
+            const handleScan = () => {
+                setScanned(true);
+            };
+
+            return (
+                <main className="max-w-[1200px] mx-auto px-container-margin pt-6">
+                    <section className="relative aspect-[3/4] md:aspect-video w-full rounded-3xl overflow-hidden shadow-2xl bg-black border-4 border-surface-container-highest group">
+                        <div className="absolute inset-0 z-0">
+                            <img className="w-full h-full object-cover opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAHMuHerW9j1CYobLj3vDhs-LX6H5jUdBHRbz-7KOQql70fsoGZTE1F6lRMQmGPPMV3lfxB2GxVo7ktpkMBmFVDYaLFY_eCQF6xYdSm8Rd1_Dw3zrV4aubdGswe0b7PMyvYEZewq3myuVKexwJK-RuzEcIOsqX96eJ3645g1LxnFgqfKLpcvD-QTjuyAGMgAj9sriJOsiiu0y85_lQVByadXwlAaX9i4aVy2tWK1kFhisdjs_RKMFWqQ" alt="Camera feed" />
+                        </div>
+                        <div className="absolute inset-x-0 top-0 h-1 bg-primary-fixed-dim/50 scanner-line z-10 shadow-[0_0_15px_rgba(132,215,175,0.8)]"></div>
+                        <div className="absolute top-8 left-8 w-12 h-12 border-t-4 border-l-4 border-primary rounded-tl-xl z-20"></div>
+                        <div className="absolute top-8 right-8 w-12 h-12 border-t-4 border-r-4 border-primary rounded-tr-xl z-20"></div>
+                        <div className="absolute bottom-8 left-8 w-12 h-12 border-b-4 border-l-4 border-primary rounded-bl-xl z-20"></div>
+                        <div className="absolute bottom-8 right-8 w-12 h-12 border-b-4 border-r-4 border-primary rounded-br-xl z-20"></div>
+                        
+                        <div className="absolute bottom-8 left-0 right-0 flex justify-center items-center gap-8 z-30 px-8">
+                            <button className="w-12 h-12 rounded-full glass-panel flex items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 bg-white/70 backdrop-blur-md">
+                                <span className="material-symbols-outlined">photo_library</span>
+                            </button>
+                            <button onClick={handleScan} className="group relative flex items-center justify-center">
+                                <div className="absolute inset-0 bg-primary/20 rounded-full scale-125 animate-ping"></div>
+                                <div className="w-20 h-20 bg-primary text-on-primary rounded-full flex items-center justify-center shadow-lg hover:bg-primary-container transition-all active:scale-95 border-4 border-on-primary/30">
+                                    <span className="material-symbols-outlined !text-4xl">camera_enhance</span>
+                                </div>
+                            </button>
+                            <button className="w-12 h-12 rounded-full glass-panel flex items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 bg-white/70 backdrop-blur-md">
+                                <span className="material-symbols-outlined">flash_on</span>
+                            </button>
+                        </div>
+                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
+                            <div className="bg-primary/20 border border-primary/50 text-white font-bold py-1 px-4 rounded-lg backdrop-blur-sm animate-pulse">ยินดีต้อนรับ</div>
+                        </div>
+                    </section>
+
+                    <section className={`mt-8 mb-12 transition-all duration-500 ${scanned ? 'opacity-100' : 'opacity-50 pointer-events-none'}`}>
+                        <div className="bg-surface-container-lowest rounded-[24px] p-6 shadow-sm border border-outline-variant/30">
+                            <div className="flex justify-between items-start mb-6">
+                                <div className="space-y-1">
+                                    <div className="flex items-center gap-2 text-primary">
+                                        <span className="material-symbols-outlined">translate</span>
+                                        <span className="font-label-sm text-label-sm uppercase tracking-wider">Analysis Complete</span>
+                                    </div>
+                                    <h2 className="font-headline-md text-headline-md text-on-surface">Detected Result</h2>
+                                </div>
+                                <div className="flex gap-2">
+                                    <button className="w-11 h-11 flex items-center justify-center rounded-full bg-surface-container hover:bg-surface-container-high transition-colors"><span className="material-symbols-outlined text-primary">volume_up</span></button>
+                                    <button className="w-11 h-11 flex items-center justify-center rounded-full bg-surface-container hover:bg-surface-container-high transition-colors"><span className="material-symbols-outlined text-secondary" style={{ fontVariationSettings: "'FILL' 1" }}>star</span></button>
+                                </div>
+                            </div>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div className="space-y-4">
+                                    <div className="p-5 bg-surface-container-low rounded-2xl border border-outline-variant/20">
+                                        <p className="text-3xl font-bold text-primary mb-2 tracking-wide leading-relaxed">ยินดีต้อนรับสู่ประเทศไทย</p>
+                                        <p className="text-on-surface-variant italic font-body-md text-body-md">Yin-dee dton-rub soo pra-tet Thai</p>
+                                    </div>
+                                    <div className="p-5 bg-primary-container rounded-2xl"><p className="text-on-primary-container font-headline-md text-headline-md font-semibold">Welcome to Thailand</p></div>
+                                </div>
+                                <div className="space-y-4">
+                                    <h3 className="font-label-sm text-label-sm text-on-surface-variant font-bold uppercase tracking-widest px-1">Word-by-word</h3>
+                                    <div className="space-y-3">
+                                        {['ยินดี (yin-dee) | Welcome', 'ต้อนรับ (dton-rub) | To receive', 'ประเทศไทย (pra-tet Thai) | Thailand'].map((word, i) => (
+                                            <div key={i} className="flex items-center justify-between p-3 bg-surface hover:bg-surface-container transition-colors rounded-xl border border-outline-variant/10">
+                                                <div className="flex flex-col">
+                                                    <span className="text-primary font-bold text-lg">{word.split(' | ')[0].split(' (')[0]}</span>
+                                                    <span className="text-xs text-on-surface-variant">{word.split(' (')[1].split(')')[0]}</span>
+                                                </div>
+                                                <span className="text-on-surface font-medium">{word.split(' | ')[1]}</span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+            );
+        };
+
+        // --- Screen 4: Practice Page ---
+        const PracticePage = () => {
+            return (
+                <main className="max-w-[1200px] mx-auto px-container-margin pt-8">
+                    <section className="mb-10">
+                        <div className="glass-card rounded-[24px] p-6 flex flex-col md:flex-row justify-between items-center gap-6 shadow-sm border border-white/40">
+                            <div className="flex-1">
+                                <h2 className="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mb-2">Welcome back, Traveler</h2>
+                                <p className="font-body-md text-body-md text-on-surface-variant">Your Thai journey is gaining momentum. Ready for today's goals?</p>
+                            </div>
+                            <div className="bg-secondary-container text-on-secondary-container px-6 py-4 rounded-[20px] flex items-center gap-4 shadow-sm transition-transform hover:scale-[1.02]">
+                                <div className="relative">
+                                    <span className="material-symbols-outlined text-[40px] text-secondary" style={{ fontVariationSettings: "'FILL' 1" }}>local_fire_department</span>
+                                    <div className="absolute -top-1 -right-1 w-3 h-3 bg-error rounded-full animate-pulse"></div>
+                                </div>
+                                <div>
+                                    <div className="font-headline-md text-headline-md font-bold leading-none">12 Days</div>
+                                    <div className="font-label-sm text-label-sm uppercase tracking-wider opacity-80">Current Streak</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section className="grid grid-cols-1 md:grid-cols-12 gap-6">
+                        <div className="md:col-span-8 group relative overflow-hidden bg-primary-container rounded-[24px] p-8 text-on-primary shadow-lg transition-all duration-300 hover:-translate-y-1">
+                            <div className="absolute top-0 right-0 p-8 opacity-20 pointer-events-none"><span className="material-symbols-outlined text-[120px]">emoji_events</span></div>
+                            <div className="relative z-10">
+                                <span className="inline-block bg-primary/20 backdrop-blur-md px-3 py-1 rounded-full font-label-sm text-label-sm mb-4">DAILY GOAL</span>
+                                <h3 className="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg font-bold mb-2">Master 5 Common Phrases</h3>
+                                <p className="font-body-md text-body-md text-on-primary-container/90 mb-8 max-w-md">Learn essential social interactions for your next trip to Chiang Mai.</p>
+                                <div className="flex flex-col gap-4">
+                                    <div className="flex justify-between items-end font-label-sm text-label-sm">
+                                        <span>Current Progress</span><span className="font-bold">3/5 Completed</span>
+                                    </div>
+                                    <div className="h-3 w-full bg-primary/20 rounded-full overflow-hidden">
+                                        <div className="h-full bg-white rounded-full transition-all duration-1000 w-[60%] shadow-[0_0_15px_rgba(255,255,255,0.4)]"></div>
+                                    </div>
+                                    <button className="mt-4 bg-white text-primary font-bold px-8 py-4 rounded-full w-fit flex items-center gap-2 transition-all active:scale-95 shadow-md">
+                                        Continue Challenge <span className="material-symbols-outlined">arrow_forward</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="md:col-span-4 bg-tertiary-container rounded-[24px] p-6 text-white shadow-sm flex flex-col transition-all duration-300 hover:-translate-y-1">
+                            <div className="mb-auto">
+                                <div className="w-12 h-12 bg-tertiary rounded-xl flex items-center justify-center mb-4"><span className="material-symbols-outlined text-white" style={{ fontVariationSettings: "'FILL' 1" }}>history</span></div>
+                                <h3 className="font-headline-md text-headline-md font-bold mb-1">Weekly Review</h3>
+                                <p className="font-body-md text-body-md opacity-80 mb-6">Master 14 phrases you struggled with this week.</p>
+                            </div>
+                            <button className="w-full bg-white/20 hover:bg-white/30 backdrop-blur-sm border border-white/20 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition-all active:scale-95">Start Review</button>
+                        </div>
+                        <div className="md:col-span-4 glass-card border border-white rounded-[24px] p-6 shadow-sm flex flex-col gap-4 transition-all duration-300 hover:shadow-md hover:bg-white">
+                            <div className="flex items-center gap-4">
+                                <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center"><span className="material-symbols-outlined text-primary">style</span></div>
+                                <h4 className="font-headline-md text-headline-md font-semibold">Flash Cards</h4>
+                            </div>
+                            <p className="font-body-md text-body-md text-on-surface-variant">Build your core vocabulary with 250+ essential Thai nouns.</p>
+                        </div>
+                        <div className="md:col-span-4 glass-card border border-white rounded-[24px] p-6 shadow-sm flex flex-col gap-4 transition-all duration-300 hover:shadow-md hover:bg-white">
+                            <div className="flex items-center gap-4">
+                                <div className="w-10 h-10 bg-secondary/10 rounded-lg flex items-center justify-center"><span className="material-symbols-outlined text-secondary">headset</span></div>
+                                <h4 className="font-headline-md text-headline-md font-semibold">Listening</h4>
+                            </div>
+                            <p className="font-body-md text-body-md text-on-surface-variant">Train your ear for the unique tones and rhythm of Thai.</p>
+                        </div>
+                        <div className="md:col-span-4 glass-card border border-white rounded-[24px] p-6 shadow-sm flex flex-col gap-4 transition-all duration-300 hover:shadow-md hover:bg-white">
+                            <div className="flex items-center gap-4">
+                                <div className="w-10 h-10 bg-error/10 rounded-lg flex items-center justify-center"><span className="material-symbols-outlined text-error">mic</span></div>
+                                <h4 className="font-headline-md text-headline-md font-semibold">Speaking</h4>
+                            </div>
+                            <p className="font-body-md text-body-md text-on-surface-variant">Real-time pronunciation check powered by synthesis.</p>
+                        </div>
+                    </section>
+                </main>
+            );
+        };
+
+        // --- Screen 5: Profile Page ---
+        const ProfilePage = () => {
+            return (
+                <main className="pt-8 px-container-margin max-w-[1200px] mx-auto">
+                    <section className="flex flex-col items-center mb-8">
+                        <div className="relative mb-4 group">
+                            <div className="w-24 h-24 rounded-full overflow-hidden shadow-xl ring-4 ring-primary-fixed ring-offset-2 transition-transform duration-500 group-hover:scale-105">
+                                <img className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtVdWY9W2CexamBHKydmEl9Wm-6YhjQD0joMb9PEE8mDvT2yrKcvclxPvFEoGjlApoQnLJuiPgR8OW2w_Ww_K0JLAO9Og3HC_yTug9Qoa3-bi7WOW9GrzdPz1bc8-r_lMG3qv7qHA2Co7_7DxKr3CuGydled1_lx_f3HarrpI35wyBtY4n6agSAWxbzvgZVpst84mAZt8LA3feIJ-Ejlfcw7ohXFC3-IpE3kkN7DMQoO8auGhfHp9siA" alt="Avatar" />
+                            </div>
+                            <div className="absolute -bottom-1 -right-1 premium-shimmer px-3 py-1 rounded-full shadow-lg flex items-center gap-1">
+                                <span className="material-symbols-outlined text-[14px] font-bold" style={{ fontVariationSettings: "'FILL' 1" }}>workspace_premium</span>
+                                <span className="font-label-sm text-[10px] font-bold tracking-wider uppercase">Premium</span>
+                            </div>
+                        </div>
+                        <h2 className="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-bold">Somchai Ratanapakdee</h2>
+                        <p className="font-body-md text-on-surface-variant mb-4">Level 12 Intermediate Scholar</p>
+                        <div className="w-full max-w-md bg-primary-container/10 p-4 rounded-xl flex items-center justify-between">
+                            <div className="flex flex-col"><span className="font-label-sm text-on-surface-variant">Daily Streak</span><span className="font-headline-md text-primary font-bold">14 Days</span></div>
+                            <div className="h-12 w-[1px] bg-outline-variant"></div>
+                            <div className="flex flex-col"><span className="font-label-sm text-on-surface-variant">Next Milestone</span><span className="font-headline-md text-secondary font-bold">500 XP</span></div>
+                        </div>
+                    </section>
+
+                    <section className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                        <div className="glass-card p-5 rounded-[24px] shadow-sm flex flex-col items-center text-center">
+                            <div className="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center mb-3"><span className="material-symbols-outlined">menu_book</span></div>
+                            <span className="font-headline-md text-headline-md font-bold text-on-surface">1,248</span><span className="font-label-sm text-on-surface-variant">Words Learned</span>
+                        </div>
+                        <div className="glass-card p-5 rounded-[24px] shadow-sm flex flex-col items-center text-center">
+                            <div className="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center mb-3"><span className="material-symbols-outlined">event_available</span></div>
+                            <span className="font-headline-md text-headline-md font-bold text-on-surface">42</span><span className="font-label-sm text-on-surface-variant">Days Active</span>
+                        </div>
+                        <div className="glass-card p-5 rounded-[24px] shadow-sm flex flex-col items-center text-center">
+                            <div className="w-12 h-12 rounded-full bg-tertiary-container/20 text-tertiary-container flex items-center justify-center mb-3"><span className="material-symbols-outlined">target</span></div>
+                            <span className="font-headline-md text-headline-md font-bold text-on-surface">94.2%</span><span className="font-label-sm text-on-surface-variant">Avg. Accuracy</span>
+                        </div>
+                    </section>
+
+                    <section className="space-y-3 mb-8">
+                        <h3 className="font-label-sm text-on-surface-variant px-2 uppercase tracking-widest">Library & Tools</h3>
+                        <div className="bg-surface-container-lowest rounded-3xl overflow-hidden shadow-sm border border-outline-variant/30">
+                            {[
+                                { icon: 'bookmark', label: 'Favorites', badge: '48 saved', filled: true },
+                                { icon: 'download_for_offline', label: 'Downloads', badge: '2.4 GB used' },
+                                { icon: 'credit_card', label: 'Subscription details', badge: 'Premium Plus', badgeColor: 'text-secondary' },
+                                { icon: 'settings', label: 'App Settings' }
+                            ].map((item, i) => (
+                                <button key={i} className={`w-full flex items-center justify-between p-4 hover:bg-surface-container transition-colors ${i !== 3 ? 'border-b border-outline-variant/20' : ''}`}>
+                                    <div className="flex items-center gap-4">
+                                        <div className="w-10 h-10 rounded-full bg-primary/5 text-primary flex items-center justify-center">
+                                            <span className="material-symbols-outlined" style={{ fontVariationSettings: item.filled ? "'FILL' 1" : "'FILL' 0" }}>{item.icon}</span>
+                                        </div>
+                                        <span className="font-body-md font-medium text-on-surface">{item.label}</span>
+                                    </div>
+                                    <div className="flex items-center gap-2">
+                                        {item.badge && <span className={`font-label-sm ${item.badgeColor || 'bg-primary/10 text-primary'} px-2 py-0.5 rounded-full`}>{item.badge}</span>}
+                                        <span className="material-symbols-outlined text-outline">chevron_right</span>
+                                    </div>
+                                </button>
+                            ))}
+                        </div>
+                    </section>
+
+                    <button className="w-full h-14 bg-error-container text-on-error-container font-bold rounded-2xl flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition-all mb-12">
+                        <span className="material-symbols-outlined">logout</span>Sign Out
+                    </button>
+                </main>
+            );
+        };
+
+        // --- App Entry Point ---
+        function App() {
+            return (
+                <MemoryRouter>
+                    <Layout>
+                        <Routes>
+                            <Route path="/" element={<DashboardPage />} />
+                            <Route path="/situations" element={<SituationsPage />} />
+                            <Route path="/practice" element={<PracticePage />} />
+                            <Route path="/ocr" element={<OCRPage />} />
+                            <Route path="/profile" element={<ProfilePage />} />
+                        </Routes>
+                    </Layout>
+                </MemoryRouter>
+            );
+        }
+
+        const container = document.getElementById('root');
+        const root = createRoot(container);
+        root.render(<App />);
+    </script>
+</body>
+</html>
