@@ -1,0 +1,22 @@
+---
+import { levelLabel, formatDuration } from '../lib/format.js';
+import type { Lesson } from '../types/index.js';
+
+interface Props { lesson: Lesson; completed?: boolean; }
+const { lesson, completed = false } = Astro.props;
+---
+<article class="card flex flex-col gap-3">
+  <div class="flex items-center justify-between">
+    <span class="chip">{levelLabel(lesson.level)}</span>
+    {completed && <span aria-label="Completed" title="Completed" class="text-primary">✓</span>}
+  </div>
+  <h3 class="text-xl font-semibold leading-snug">{lesson.title}</h3>
+  <p class="text-sm text-on-surface/70 flex-1">{lesson.description}</p>
+  <dl class="flex gap-4 text-xs text-on-surface/60">
+    <div><dt class="sr-only">Duration</dt><dd>{formatDuration(lesson.duration)}</dd></div>
+    <div><dt class="sr-only">Unit</dt><dd>{lesson.unit}</dd></div>
+  </dl>
+  <a class="btn-primary self-start" href={`/lessons/${lesson.slug}`} aria-label={`Open lesson: ${lesson.title}`}>
+    Open lesson
+  </a>
+</article>

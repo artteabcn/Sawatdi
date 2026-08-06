@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AuthPanel from '../../components/AuthPanel.tsx';
+import TodoList from '../../components/TodoList.tsx';
+import { useTranslations, type Locale, locales } from '../../i18n/ui.js';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const { locale } = Astro.props as { locale: Locale };
+const t = useTranslations(locale);
+
+const tools = [
+  ['bookmark', 'profile.tools.favorites', 'profile.tools.favorites.badge', true, false],
+  ['download_for_offline', 'profile.tools.downloads', 'profile.tools.downloads.badge', false, false],
+  ['credit_card', 'profile.tools.subscription', 'profile.tools.subscription.badge', false, false],
+  ['settings', 'profile.tools.settings', null, false, true]
+] as const;
+---
+<BaseLayout locale={locale} titleKey="nav.profile" activeTab="profile">
+  <main class="pt-8 px-container-margin max-w-[1200px] mx-auto">
+    <section class="flex flex-col items-center mb-8">
+      <div class="relative mb-4 group">
+        <div class="w-24 h-24 rounded-full overflow-hidden shadow-xl ring-4 ring-primary-fixed ring-offset-2 transition-transform duration-500 group-hover:scale-105 bg-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-white text-5xl" style="font-variation-settings: 'FILL' 1">person</span>
+        </div>
+        <div class="absolute -bottom-1 -right-1 premium-shimmer px-3 py-1 rounded-full shadow-lg flex items-center gap-1">
+          <span class="material-symbols-outlined text-[14px] font-bold text-black" style="font-variation-settings: 'FILL' 1">workspace_premium</span>
+          <span class="font-label-sm text-[10px] font-bold tracking-wider uppercase text-black">Premium</span>
+        </div>
+      </div>
+      <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-bold">{t('profile.name')}</h2>
+      <p class="font-body-md text-on-surface-variant mb-4">{t('profile.level')}</p>
+      <div class="w-full max-w-md bg-primary-container/10 p-4 rounded-xl flex items-center justify-between">
+        <div class="flex flex-col"><span class="font-label-sm text-on-surface-variant">{t('profile.dailyStreak')}</span><span class="font-headline-md text-primary font-bold">14</span></div>
+        <div class="h-12 w-px bg-outline-variant"></div>
+        <div class="flex flex-col"><span class="font-label-sm text-on-surface-variant">{t('profile.nextMilestone')}</span><span class="font-headline-md text-secondary font-bold">500 XP</span></div>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+      <div class="glass-card p-5 rounded-[24px] shadow-sm flex flex-col items-center text-center">
+        <div class="w-12 h-12 rounded-full bg-primary-container text-white flex items-center justify-center mb-3"><span class="material-symbols-outlined">menu_book</span></div>
+        <span class="font-headline-md text-headline-md font-bold text-on-surface">1,248</span><span class="font-label-sm text-on-surface-variant">{t('profile.stats.words')}</span>
+      </div>
+      <div class="glass-card p-5 rounded-[24px] shadow-sm flex flex-col items-center text-center">
+        <div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center mb-3"><span class="material-symbols-outlined">event_available</span></div>
+        <span class="font-headline-md text-headline-md font-bold text-on-surface">42</span><span class="font-label-sm text-on-surface-variant">{t('profile.stats.days')}</span>
+      </div>
+      <div class="glass-card p-5 rounded-[24px] shadow-sm flex flex-col items-center text-center">
+        <div class="w-12 h-12 rounded-full bg-tertiary-container/20 text-tertiary-container flex items-center justify-center mb-3"><span class="material-symbols-outlined">target</span></div>
+        <span class="font-headline-md text-headline-md font-bold text-on-surface">94.2%</span><span class="font-label-sm text-on-surface-variant">{t('profile.stats.accuracy')}</span>
+      </div>
+    </section>
+
+    <section class="space-y-3 mb-8">
+      <h3 class="font-label-sm text-on-surface-variant px-2 uppercase tracking-widest">{t('profile.tools')}</h3>
+      <div class="bg-surface-container-lowest rounded-3xl overflow-hidden shadow-sm border border-outline-variant/30">
+        {tools.map((item) => (
+          <button type="button" class:list={['w-full flex items-center justify-between p-4 hover:bg-surface-container transition-colors', !item[4] && 'border-b border-outline-variant/20']}>
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-full bg-primary/5 text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined" style={item[3] ? "font-variation-settings: 'FILL' 1" : "font-variation-settings: 'FILL' 0"}>{item[0]}</span>
+              </div>
+              <span class="font-body-md font-medium text-on-surface">{t(item[1])}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              {item[2] && <span class="font-label-sm bg-primary/10 text-primary px-2 py-0.5 rounded-full">{t(item[2])}</span>}
+              <span class="material-symbols-outlined text-outline">chevron_right</span>
+            </div>
+          </button>
+        ))}
+      </div>
+    </section>
+
+    <AuthPanel client:load locale={locale} />
+    <TodoList client:load locale={locale} />
+
+    <a href={'/' + locale} class="w-full h-14 bg-error-container text-on-error-container font-bold rounded-2xl flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition-all mb-12">
+      <span class="material-symbols-outlined">logout</span>{t('action.signOut')}
+    </a>
+  </main>
+</BaseLayout>

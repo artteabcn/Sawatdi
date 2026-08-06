@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { useTranslations, type Locale, locales } from '../../i18n/ui.js';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const { locale } = Astro.props as { locale: Locale };
+const t = useTranslations(locale);
+---
+<BaseLayout locale={locale} titleKey="privacy.title" activeTab="home">
+  <main class="max-w-[768px] mx-auto px-container-margin pt-8">
+    <h2 class="font-headline-lg text-headline-lg font-bold text-on-surface mb-4">{t('privacy.title')}</h2>
+    <p class="font-body-md text-body-md text-on-surface-variant max-w-prose">{t('privacy.body')}</p>
+  </main>
+</BaseLayout>

@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { useTranslations, type Locale, locales } from '../../i18n/ui.js';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const { locale } = Astro.props as { locale: Locale };
+const t = useTranslations(locale);
+
+const words = [
+  ['ยินดี', 'yin-dee', 'Welcome'],
+  ['ต้อนรับ', 'dton-rub', 'To receive'],
+  ['ประเทศไทย', 'pra-tet Thai', 'Thailand']
+] as const;
+---
+<BaseLayout locale={locale} titleKey="ocr.title" activeTab="ocr">
+  <main class="max-w-[1200px] mx-auto px-container-margin pt-6">
+    <section class="relative aspect-[3/4] md:aspect-video w-full rounded-3xl overflow-hidden shadow-2xl bg-black border-4 border-surface-container-highest group">
+      <div class="absolute inset-0 z-0 bg-gradient-to-br from-primary-container/30 to-black opacity-80"></div>
+      <div class="absolute inset-x-0 top-0 h-1 bg-primary-fixed-dim/50 scanner-line z-10 shadow-[0_0_15px_rgba(132,215,175,0.8)]"></div>
+      <div class="absolute top-8 left-8 w-12 h-12 border-t-4 border-l-4 border-primary rounded-tl-xl z-20"></div>
+      <div class="absolute top-8 right-8 w-12 h-12 border-t-4 border-r-4 border-primary rounded-tr-xl z-20"></div>
+      <div class="absolute bottom-8 left-8 w-12 h-12 border-b-4 border-l-4 border-primary rounded-bl-xl z-20"></div>
+      <div class="absolute bottom-8 right-8 w-12 h-12 border-b-4 border-r-4 border-primary rounded-br-xl z-20"></div>
+
+      <div class="absolute bottom-8 left-0 right-0 flex justify-center items-center gap-8 z-30 px-8">
+        <button type="button" class="w-12 h-12 rounded-full glass-card flex items-center justify-center text-on-surface-variant hover:text-primary active:scale-90" aria-label={t('action.library')}><span class="material-symbols-outlined">photo_library</span></button>
+        <button type="button" class="group relative flex items-center justify-center" aria-label={t('action.capture')}>
+          <div class="absolute inset-0 bg-primary/20 rounded-full scale-125 animate-ping"></div>
+          <div class="w-20 h-20 bg-primary text-on-primary rounded-full flex items-center justify-center shadow-lg hover:bg-primary-container active:scale-95 border-4 border-on-primary/30"><span class="material-symbols-outlined !text-4xl">camera_enhance</span></div>
+        </button>
+        <button type="button" class="w-12 h-12 rounded-full glass-card flex items-center justify-center text-on-surface-variant hover:text-primary active:scale-90" aria-label={t('action.flash')}><span class="material-symbols-outlined">flash_on</span></button>
+      </div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
+        <div class="bg-primary/20 border border-primary/50 text-black font-bold py-1 px-4 rounded-lg backdrop-blur-sm animate-pulse font-thai">{t('ocr.thai')}</div>
+      </div>
+    </section>
+
+    <section class="mt-8 mb-12 transition-all duration-500">
+      <div class="bg-surface-container-lowest rounded-[24px] p-6 shadow-sm border border-outline-variant/30">
+        <div class="flex justify-between items-start mb-6">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 text-primary"><span class="material-symbols-outlined">translate</span><span class="font-label-sm text-label-sm uppercase tracking-wider">{t('ocr.analysis')}</span></div>
+            <h2 class="font-headline-md text-headline-md text-on-surface">{t('ocr.detected')}</h2>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" class="w-11 h-11 flex items-center justify-center rounded-full bg-surface-container hover:bg-surface-container-high transition-colors" aria-label={t('ocr.readAloud')}><span class="material-symbols-outlined text-primary">volume_up</span></button>
+            <button type="button" class="w-11 h-11 flex items-center justify-center rounded-full bg-surface-container hover:bg-surface-container-high transition-colors" aria-label={t('action.star')}><span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1">star</span></button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="space-y-4">
+            <div class="p-5 bg-surface-container-low rounded-2xl border border-outline-variant/20">
+              <p class="text-3xl font-bold text-primary mb-2 tracking-wide leading-relaxed font-thai">{t('ocr.thai')}</p>
+              <p class="text-on-surface-variant italic font-body-md text-body-md">{t('ocr.rt')}</p>
+            </div>
+            <div class="p-5 bg-primary-container rounded-2xl"><p class="text-white font-headline-md text-headline-md font-semibold">{t('ocr.translation')}</p></div>
+          </div>
+          <div class="space-y-4">
+            <h3 class="font-label-sm text-label-sm text-on-surface-variant font-bold uppercase tracking-widest px-1">{t('ocr.wordbyword')}</h3>
+            <div class="space-y-3">
+              {words.map((w) => (
+                <div class="flex items-center justify-between p-3 bg-surface hover:bg-surface-container transition-colors rounded-xl border border-outline-variant/10">
+                  <div class="flex flex-col"><span class="text-primary font-bold text-lg font-thai">{w[0]}</span><span class="text-xs text-on-surface-variant">{w[1]}</span></div>
+                  <span class="text-on-surface font-medium">{w[2]}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

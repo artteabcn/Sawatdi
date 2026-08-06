@@ -2,7 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import QuizRunner from '../../../components/QuizRunner.tsx';
 import { getCollection } from 'astro:content';
-import { localePath, locales, type Locale, useTranslations } from '../../../i18n/ui.js';
+import { localePath, type Locale, useTranslations, locales } from '../../../i18n/ui.js';
 
 export async function getStaticPaths() {
   const quizEntries = await getCollection('quizzes');

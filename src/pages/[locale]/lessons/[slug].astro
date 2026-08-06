@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+import { useTranslations, type Locale, locales } from '../../../i18n/ui.js';
+import { levelLabel } from '../../../lib/format.js';
+
+export async function getStaticPaths() {
+  const lessons = await getCollection('lessons');
+  return lessons.flatMap((lesson) =>
+    locales.map((locale) => ({ params: { locale, slug: lesson.id }, props: { lesson } }))
+  );
+}
+
+const { lesson, locale } = Astro.props as { locale: Locale; lesson: import('astro:content').CollectionEntry<'lessons'> };
+const t = useTranslations(locale);
+const { Content } = await render(lesson);
+---
+<BaseLayout locale={locale} title={lesson.data.title} description={lesson.data.description} activeTab="home">
+  <article class="prose-thai max-w-[768px] mx-auto px-container-margin pt-8">
+    <header class="mb-6">
+      <p class="chip mb-3">{levelLabel(lesson.data.level)}</p>
+      <h1 class="text-3xl font-bold tracking-tight">{lesson.data.title}</h1>
+      <p class="mt-2 text-sm opacity-70">{lesson.data.duration} min · {lesson.data.objectives.length} objectives</p>
+    </header>
+    <section aria-label={t('lessons.objectives')} class="card mb-8">
+      <h2 class="mb-3 text-lg font-semibold">{t('lessons.objectives')}</h2>
+      <ul class="space-y-2">
+        {lesson.data.objectives.map((o) => (
+          <li class="flex gap-2">
+            <span aria-hidden="true" class="text-primary font-bold">✓</span>
+            <span>{o}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <div class="space-y-4">
+      <Content />
+    </div>
+    <nav class="mt-10 mb-12 flex justify-between gap-3 flex-wrap" aria-label="Lesson actions">
+      <a class="btn-secondary" href={'/' + locale + '/flashcards/' + 'greetings'}>{t('practice.tools.flashcards')}</a>
+      <a class="btn-primary" href={'/' + locale + '/quizzes/' + 'greetings'}>{t('quizzes.title')} →</a>
+    </nav>
+  </article>
+</BaseLayout>

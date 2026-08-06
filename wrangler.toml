@@ -1,0 +1,13 @@
+name = "sawatdi"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sawatdi-db"
+database_id = "e61c95d6-5237-43f6-90b3-251ce3242157"
+migrations_dir = "migrations"
+
+# Optional: enable smart placement for lower latency.
+[placement]
+mode = "smart"

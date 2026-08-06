@@ -34,6 +34,9 @@ export default function QuizRunner({ locale, questions }: QuizRunnerProps) {
     if (!submitted) return false;
     const expected = normalizeValue(current.answer);
     const guess = normalizeValue(selected);
+    if (current.kind === 'type-answer') {
+      return guess === expected;
+    }
     return guess === expected;
   }, [current, selected, submitted]);
 

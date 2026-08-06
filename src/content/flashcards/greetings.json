@@ -1,0 +1,53 @@
+{
+  "deck": "greetings",
+  "cards": [
+    {
+      "id": "g1",
+      "front": "\\u0e2a\\u0e27\\u0e31\\u0e2a\\u0e14\\u0e35",
+      "back": "Hello / Goodbye",
+      "phonetic": "saa-w\\u00e0t-dee",
+      "deck": "greetings",
+      "examples": [
+        "\\u0e2a\\u0e27\\u0e31\\u0e2a\\u0e14\\u0e35\\u0e04\\u0e23\\u0e31\\u0e1a"
+      ]
+    },
+    {
+      "id": "g2",
+      "front": "\\u0e02\\u0e2d\\u0e1a\\u0e04\\u0e38\\u0e13",
+      "back": "Thank you",
+      "phonetic": "k\\u00f2rp-khun",
+      "deck": "greetings",
+      "examples": [
+        "\\u0e02\\u0e2d\\u0e1a\\u0e04\\u0e38\\u0e13\\u0e21\\u0e32\\u0e01\\u0e04\\u0e23\\u0e31\\u0e1a"
+      ]
+    },
+    {
+      "id": "g3",
+      "front": "\\u0e43\\u0e0a\\u0e48",
+      "back": "Yes / to use",
+      "phonetic": "ch\\u00e2i",
+      "deck": "greetings"
+    },
+    {
+      "id": "g4",
+      "front": "\\u0e44\\u0e21\\u0e48",
+      "back": "No / not",
+      "phonetic": "m\\u00e2i",
+      "deck": "greetings"
+    },
+    {
+      "id": "g5",
+      "front": "\\u0e02\\u0e2d\\u0e1a\\u0e42\\u0e17\\u0e29",
+      "back": "Sorry / excuse me",
+      "phonetic": "k\\u00f2r-th\\u00f4ht",
+      "deck": "greetings"
+    },
+    {
+      "id": "g6",
+      "front": "\\u0e23\\u0e30\\u0e1a\\u0e1a\\u0e15\\u0e25\\u0e32\\u0e14",
+      "back": "Excuse me (getting attention)",
+      "phonetic": "r\\u00e1-b\\u00e0b d\\u00ect-l\\u00e0at",
+      "deck": "greetings"
+    }
+  ]
+}

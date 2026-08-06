@@ -1,0 +1,16 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="mt-16 border-t border-outline/20 py-8 text-sm text-on-surface/70">
+  <div class="mx-auto w-full max-w-content px-4 flex flex-col sm:flex-row justify-between gap-4">
+    <p>Sawatdi · A practice-first Thai companion.</p>
+    <nav aria-label="Footer">
+      <ul class="flex gap-4">
+        <li><a class="hover:text-on-surface" href="/about">About</a></li>
+        <li><a class="hover:text-on-surface" href="/lessons">Lessons</a></li>
+        <li><a class="hover:text-on-surface" href="/privacy">Privacy</a></li>
+      </ul>
+    </nav>
+    <p>© {year}</p>
+  </div>
+</footer>

@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProgressReact from '../../components/ProgressReact.tsx';
+import { useTranslations, type Locale, locales } from '../../i18n/ui.js';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const { locale } = Astro.props as { locale: Locale };
+const t = useTranslations(locale);
+---
+<BaseLayout locale={locale} titleKey="about.title" activeTab="home">
+  <main class="max-w-[768px] mx-auto px-container-margin pt-8">
+    <h2 class="font-headline-lg text-headline-lg font-bold text-on-surface mb-4">{t('about.title')}</h2>
+    <p class="font-body-md text-body-md text-on-surface-variant mb-8 max-w-prose">{t('about.body')}</p>
+    <h3 class="font-headline-md text-headline-md font-semibold text-on-surface mb-2">{t('about.progress')}</h3>
+    <p class="font-label-sm text-label-sm text-on-surface-variant mb-4">{t('about.progressNote')}</p>
+    <ProgressReact client:visible />
+  </main>
+</BaseLayout>

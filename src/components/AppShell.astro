@@ -1,0 +1,64 @@
+---
+import ThemeToggleReact from './ThemeToggleReact.tsx';
+import LanguageSwitcherReact from './LanguageSwitcherReact.tsx';
+import { useTranslations, type Locale, localePath } from '../i18n/ui.js';
+
+interface Props {
+  activeTab?: 'home' | 'situations' | 'practice' | 'ocr' | 'profile';
+  locale: Locale;
+}
+const { activeTab = 'home', locale } = Astro.props;
+const t = useTranslations(locale);
+
+const navItems = [
+  { id: 'home', labelKey: 'nav.home', icon: 'home', path: '/' },
+  { id: 'situations', labelKey: 'nav.situations', icon: 'explore', path: '/situations' },
+  { id: 'practice', labelKey: 'nav.practice', icon: 'calendar_today', path: '/practice' },
+  { id: 'ocr', labelKey: 'nav.ocr', icon: 'camera_enhance', path: '/ocr' },
+  { id: 'profile', labelKey: 'nav.profile', icon: 'person', path: '/profile' }
+] as const;
+
+const labels = {
+  en: t('language.en'),
+  fr: t('language.fr'),
+  de: t('language.de')
+};
+---
+<div class="min-h-screen pb-24">
+  <header class="bg-surface/80 backdrop-blur-md sticky top-0 z-50 shadow-sm flex justify-between items-center px-container-margin w-full h-14">
+    <div class="flex items-center gap-3">
+      <button aria-label={t('action.menu')} class="transition-all duration-300 ease-in-out active:scale-95 text-primary">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+      <h1 class="font-headline-md text-headline-md font-bold text-primary">{t('app.name')}</h1>
+    </div>
+    <div class="flex items-center gap-2">
+      <LanguageSwitcherReact client:idle current={locale} path={Astro.url.pathname.replace(/^\/(en|fr|de)\/?/, '/')} labels={labels} />
+      <ThemeToggleReact client:idle />
+      <a href={localePath(locale, '/profile')} aria-label={t('nav.profile')} class="w-9 h-9 rounded-full overflow-hidden border-2 border-primary-fixed active:scale-95 cursor-pointer inline-flex items-center justify-center bg-surface-container text-primary">
+        <span class="material-symbols-outlined">person</span>
+      </a>
+    </div>
+  </header>
+
+  <slot />
+
+  <nav aria-label={t('language.label')} class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface/80 backdrop-blur-md rounded-t-xl shadow-[0_-4px_20px_0_rgba(11,108,75,0.04)]">
+    {navItems.map((item) => {
+      const isActive = activeTab === item.id;
+      return (
+        <a
+          href={localePath(locale, item.path)}
+          aria-current={isActive ? 'page' : undefined}
+          class:list={[
+            'transition-transform duration-200 active:scale-90 flex flex-col items-center justify-center',
+            isActive ? 'bg-primary-container text-on-primary-container rounded-full px-4 py-1' : 'text-on-surface-variant hover:text-primary'
+          ]}
+        >
+          <span class="material-symbols-outlined" style={isActive ? "font-variation-settings: 'FILL' 1" : "font-variation-settings: 'FILL' 0"}>{item.icon}</span>
+          <span class="font-label-sm text-label-sm">{t(item.labelKey)}</span>
+        </a>
+      );
+    })}
+  </nav>
+</div>

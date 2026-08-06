@@ -1,0 +1,23 @@
+---
+interface Props {
+  variant?: 'primary' | 'secondary' | 'ghost';
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  external?: boolean;
+  class?: string;
+}
+const { variant = 'primary', href, type = 'button', external = false, class: cls = '' } = Astro.props;
+const base = {
+  primary: 'btn-primary',
+  secondary: 'btn-secondary',
+  ghost: 'btn-ghost'
+}[variant];
+const cls2 = `${base} ${cls}`.trim();
+---
+{href ? (
+  <a href={href} class={cls2} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+    <slot />
+  </a>
+) : (
+  <button type={type} class={cls2}><slot /></button>
+)}
