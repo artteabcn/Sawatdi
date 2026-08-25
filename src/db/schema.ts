@@ -27,3 +27,49 @@ export const todosTable = sqliteTable('todos', {
   createdAt: text('created_at').notNull(),
   updatedAt: text('updated_at').notNull()
 });
+
+export const lessonsTable = sqliteTable('lessons', {
+  id: text('id').primaryKey(),
+  slug: text('slug').notNull().unique(),
+  title: text('title').notNull(),
+  level: text('level', { enum: ['beginner', 'intermediate', 'advanced'] }).notNull(),
+  unit: text('unit').notNull(),
+  description: text('description').notNull(),
+  duration: int('duration').notNull(),
+  objectives: text('objectives').notNull(),
+  tags: text('tags').notNull(),
+  publishedAt: text('published_at').notNull(),
+  body: text('body').notNull(),
+  sortOrder: int('sort_order').notNull().default(0),
+  createdAt: text('created_at').notNull(),
+  updatedAt: text('updated_at').notNull()
+});
+
+export const flashcardDecksTable = sqliteTable('flashcard_decks', {
+  id: text('id').primaryKey(),
+  slug: text('slug').notNull().unique(),
+  cards: text('cards').notNull(),
+  sortOrder: int('sort_order').notNull().default(0),
+  createdAt: text('created_at').notNull(),
+  updatedAt: text('updated_at').notNull()
+});
+
+export const quizzesTable = sqliteTable('quizzes', {
+  id: text('id').primaryKey(),
+  slug: text('slug').notNull().unique(),
+  title: text('title').notNull(),
+  questions: text('questions').notNull(),
+  sortOrder: int('sort_order').notNull().default(0),
+  createdAt: text('created_at').notNull(),
+  updatedAt: text('updated_at').notNull()
+});
+
+export const situationsTable = sqliteTable('situations', {
+  id: text('id').primaryKey(),
+  icon: text('icon').notNull(),
+  title: text('title').notNull(),
+  moduleCount: int('module_count').notNull().default(0),
+  sortOrder: int('sort_order').notNull().default(0),
+  createdAt: text('created_at').notNull(),
+  updatedAt: text('updated_at').notNull()
+});

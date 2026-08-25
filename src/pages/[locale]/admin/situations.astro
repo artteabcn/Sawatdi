@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SituationsManager from '../../../components/SituationsManager.tsx';
+import { useTranslations, type Locale, locales } from '../../../i18n/ui.js';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const { locale } = Astro.params as { locale: Locale };
+const t = useTranslations(locale);
+---
+<BaseLayout locale={locale} titleKey="admin.situations.title" activeTab="profile">
+  <main class="pt-8 px-container-margin max-w-[1200px] mx-auto pb-12">
+    <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-bold mb-2">{t('admin.situations.title')}</h2>
+    <p class="font-body-md text-on-surface-variant mb-6">{t('admin.situations.subtitle')}</p>
+    <SituationsManager client:load locale={locale} />
+  </main>
+</BaseLayout>

@@ -77,8 +77,28 @@ export default function AdminDashboard({ locale }: Props) {
 
   const { summary, users } = state;
 
+  const sections = [
+    { href: '/admin/lessons', icon: 'menu_book', labelKey: 'admin.nav.lessons' },
+    { href: '/admin/situations', icon: 'explore', labelKey: 'admin.nav.situations' },
+    { href: '/admin/flashcards', icon: 'style', labelKey: 'admin.nav.flashcards' },
+    { href: '/admin/quizzes', icon: 'quiz', labelKey: 'admin.nav.quizzes' }
+  ] as const;
+
   return (
     <div className="space-y-6">
+      <section className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        {sections.map((section) => (
+          <a
+            key={section.href}
+            href={localePath(locale, section.href)}
+            className="flex flex-col items-center gap-2 rounded-[24px] border border-outline-variant/30 bg-surface-container-low p-5 text-center shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+          >
+            <span className="material-symbols-outlined text-2xl text-primary">{section.icon}</span>
+            <span className="text-sm font-medium text-on-surface">{t(section.labelKey)}</span>
+          </a>
+        ))}
+      </section>
+
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="rounded-[24px] border border-outline-variant/30 bg-surface-container-low p-5 text-center shadow-sm">
           <p className="text-3xl font-bold text-on-surface">{summary.userCount}</p>

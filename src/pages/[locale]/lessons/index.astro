@@ -1,32 +1,20 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { getCollection } from 'astro:content';
-import { useTranslations, type Locale, locales } from '../../../i18n/ui.js';
-import { levelOrder, type Lesson, type LessonLevel } from '../../../types/index.js';
+import { useTranslations, isLocale, type Locale, defaultLocale } from '../../../i18n/ui.js';
+import { levelOrder } from '../../../types/index.js';
 import { levelLabel } from '../../../lib/format.js';
+import { listLessons, type Lesson } from '../../../lib/content.js';
+import { createDbClient } from '../../../lib/db.js';
 
-export function getStaticPaths() {
-  return locales.map((locale) => ({ params: { locale } }));
-}
+export const prerender = false;
 
-const { locale } = Astro.params as { locale: Locale };
+const rawLocale = Astro.params.locale;
+const locale: Locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
 const t = useTranslations(locale);
 
-const all = await getCollection('lessons');
-const lessons: Lesson[] = all
-  .map((l) => ({
-    slug: l.id,
-    title: l.data.title,
-    level: l.data.level as LessonLevel,
-    unit: l.data.unit,
-    description: l.data.description,
-    duration: l.data.duration,
-    objectives: l.data.objectives,
-    tags: l.data.tags,
-    order: l.data.order,
-    publishedAt: l.data.publishedAt.toISOString()
-  }))
-  .sort((a, b) => a.order - b.order || levelOrder[a.level] - levelOrder[b.level]);
+const db = createDbClient(Astro.locals.runtime?.env?.DB);
+const all = db ? await listLessons(db) : [];
+const lessons: Lesson[] = [...all].sort((a, b) => a.sortOrder - b.sortOrder || levelOrder[a.level] - levelOrder[b.level]);
 
 const grouped = Object.entries(
   lessons.reduce((acc, l) => {

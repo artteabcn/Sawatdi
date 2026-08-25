@@ -1,4 +1,5 @@
 import type { UserRole } from './auth.js';
+import type { FlashcardCard, LessonLevel, QuizQuestion, QuizQuestionKind } from './content.js';
 
 export interface ValidationIssue {
   field: string;
@@ -43,6 +44,40 @@ export interface AdminUserPayload {
   displayName: string;
   locale: string;
   role: UserRole;
+}
+
+export interface LessonPayload {
+  slug: string;
+  title: string;
+  level: LessonLevel;
+  unit: string;
+  description: string;
+  duration: number;
+  objectives: string[];
+  tags: string[];
+  publishedAt: string;
+  body: string;
+  sortOrder: number;
+}
+
+export interface FlashcardDeckPayload {
+  slug: string;
+  cards: FlashcardCard[];
+  sortOrder: number;
+}
+
+export interface QuizPayload {
+  slug: string;
+  title: string;
+  questions: QuizQuestion[];
+  sortOrder: number;
+}
+
+export interface SituationPayload {
+  icon: string;
+  title: string;
+  moduleCount: number;
+  sortOrder: number;
 }
 
 export function createErrorPayload(error: string, issues?: ValidationIssue[]): ApiErrorPayload {
@@ -170,5 +205,141 @@ export function validateAdminUserPayload(body: unknown): AdminUserPayload {
     locale: ensureString(payload.locale, 'locale', 2),
     role: role as UserRole,
     password: ensureString(payload.password, 'password', 6)
+  };
+}
+
+export function ensureNumber(value: unknown, field: string): number {
+  if (typeof value !== 'number' || Number.isNaN(value)) {
+    throw new Error(`${field} must be a number.`);
+  }
+  return value;
+}
+
+export function ensureOptionalNumber(value: unknown, field: string, fallback: number): number {
+  return value === undefined || value === null ? fallback : ensureNumber(value, field);
+}
+
+export function ensureSlug(value: unknown, field = 'slug'): string {
+  const slug = ensureString(value, field, 2).toLowerCase();
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
+    throw new Error(`${field} must contain only lowercase letters, numbers, and hyphens.`);
+  }
+  return slug;
+}
+
+export function ensureStringArray(value: unknown, field: string): string[] {
+  if (!Array.isArray(value)) {
+    throw new Error(`${field} must be an array of strings.`);
+  }
+  return value.map((entry, index) => ensureString(entry, `${field}[${index}]`));
+}
+
+export function ensureOptionalStringArray(value: unknown, field: string): string[] | undefined {
+  if (value === undefined || value === null) {
+    return undefined;
+  }
+  const arr = ensureStringArray(value, field);
+  return arr.length > 0 ? arr : undefined;
+}
+
+function ensureFlashcardCard(value: unknown, index: number): FlashcardCard {
+  if (!value || typeof value !== 'object') {
+    throw new Error(`cards[${index}] must be an object.`);
+  }
+  const card = value as Record<string, unknown>;
+  return {
+    id: ensureString(card.id, `cards[${index}].id`),
+    front: ensureString(card.front, `cards[${index}].front`),
+    back: ensureString(card.back, `cards[${index}].back`),
+    phonetic: ensureOptionalString(card.phonetic, `cards[${index}].phonetic`),
+    examples: ensureOptionalStringArray(card.examples, `cards[${index}].examples`)
+  };
+}
+
+function ensureQuizQuestion(value: unknown, index: number): QuizQuestion {
+  if (!value || typeof value !== 'object') {
+    throw new Error(`questions[${index}] must be an object.`);
+  }
+  const question = value as Record<string, unknown>;
+  const kind = ensureString(question.kind, `questions[${index}].kind`);
+  if (kind !== 'multiple-choice' && kind !== 'true-false' && kind !== 'type-answer') {
+    throw new Error(`questions[${index}].kind must be multiple-choice, true-false, or type-answer.`);
+  }
+  return {
+    id: ensureString(question.id, `questions[${index}].id`),
+    kind: kind as QuizQuestionKind,
+    prompt: ensureString(question.prompt, `questions[${index}].prompt`),
+    promptThai: ensureOptionalString(question.promptThai, `questions[${index}].promptThai`),
+    options: ensureOptionalStringArray(question.options, `questions[${index}].options`),
+    answer: ensureString(question.answer, `questions[${index}].answer`),
+    explanation: ensureOptionalString(question.explanation, `questions[${index}].explanation`)
+  };
+}
+
+export function validateLessonPayload(body: unknown): LessonPayload {
+  if (!body || typeof body !== 'object') {
+    throw new Error('Request body must be an object.');
+  }
+  const payload = body as Record<string, unknown>;
+  const level = ensureString(payload.level, 'level');
+  if (level !== 'beginner' && level !== 'intermediate' && level !== 'advanced') {
+    throw new Error('level must be beginner, intermediate, or advanced.');
+  }
+  return {
+    slug: ensureSlug(payload.slug),
+    title: ensureString(payload.title, 'title', 2),
+    level: level as LessonLevel,
+    unit: ensureString(payload.unit, 'unit', 2),
+    description: ensureString(payload.description, 'description', 2),
+    duration: ensureNumber(payload.duration, 'duration'),
+    objectives: ensureStringArray(payload.objectives, 'objectives'),
+    tags: ensureStringArray(payload.tags, 'tags'),
+    publishedAt: ensureString(payload.publishedAt, 'publishedAt', 4),
+    body: ensureString(payload.body, 'body', 1),
+    sortOrder: ensureOptionalNumber(payload.sortOrder, 'sortOrder', 0)
+  };
+}
+
+export function validateFlashcardDeckPayload(body: unknown): FlashcardDeckPayload {
+  if (!body || typeof body !== 'object') {
+    throw new Error('Request body must be an object.');
+  }
+  const payload = body as Record<string, unknown>;
+  if (!Array.isArray(payload.cards) || payload.cards.length === 0) {
+    throw new Error('cards must be a non-empty array.');
+  }
+  return {
+    slug: ensureSlug(payload.slug),
+    cards: payload.cards.map((card, index) => ensureFlashcardCard(card, index)),
+    sortOrder: ensureOptionalNumber(payload.sortOrder, 'sortOrder', 0)
+  };
+}
+
+export function validateQuizPayload(body: unknown): QuizPayload {
+  if (!body || typeof body !== 'object') {
+    throw new Error('Request body must be an object.');
+  }
+  const payload = body as Record<string, unknown>;
+  if (!Array.isArray(payload.questions) || payload.questions.length === 0) {
+    throw new Error('questions must be a non-empty array.');
+  }
+  return {
+    slug: ensureSlug(payload.slug),
+    title: ensureString(payload.title, 'title', 2),
+    questions: payload.questions.map((question, index) => ensureQuizQuestion(question, index)),
+    sortOrder: ensureOptionalNumber(payload.sortOrder, 'sortOrder', 0)
+  };
+}
+
+export function validateSituationPayload(body: unknown): SituationPayload {
+  if (!body || typeof body !== 'object') {
+    throw new Error('Request body must be an object.');
+  }
+  const payload = body as Record<string, unknown>;
+  return {
+    icon: ensureString(payload.icon, 'icon', 2),
+    title: ensureString(payload.title, 'title', 1),
+    moduleCount: ensureNumber(payload.moduleCount, 'moduleCount'),
+    sortOrder: ensureOptionalNumber(payload.sortOrder, 'sortOrder', 0)
   };
 }
