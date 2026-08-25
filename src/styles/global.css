@@ -91,11 +91,6 @@ html.dark .glass-card { background: rgba(41, 37, 36, 0.6); }
   90% { opacity: 1; }
   100% { transform: translateY(100%); opacity: 0; }
 }
-.premium-shimmer {
-  background: #ffdca6;
-  border: 1px solid #f0c274;
-}
-
 /* Soft blurred accent blob for hero/decorative sections, in the LearnHub style */
 .accent-blob {
   position: absolute;
