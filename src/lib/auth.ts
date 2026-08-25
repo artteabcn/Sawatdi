@@ -1,5 +1,4 @@
 import { and, eq, gt } from 'drizzle-orm';
-import { createHash, randomUUID } from 'node:crypto';
 import type { APIRoute } from 'astro';
 import { sessionsTable, usersTable } from '../db/schema.js';
 import { createDbClient } from './db.js';
@@ -44,13 +43,17 @@ function parseCookies(header: string | null): Record<string, string> {
   );
 }
 
-function buildPasswordHash(password: string): string {
-  const hash = createHash('sha256').update(password).digest('hex');
-  return `sha256:${hash}`;
+async function sha256Hex(value: string): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-function verifyPassword(password: string, storedHash: string): boolean {
-  return buildPasswordHash(password) === storedHash;
+async function buildPasswordHash(password: string): Promise<string> {
+  return `sha256:${await sha256Hex(password)}`;
+}
+
+async function verifyPassword(password: string, storedHash: string): Promise<boolean> {
+  return (await buildPasswordHash(password)) === storedHash;
 }
 
 function normalizeEmail(email: string): string {
@@ -72,7 +75,7 @@ async function ensureBootstrapUsers(db: ReturnType<typeof createDbClient>) {
     {
       id: 'demo-user',
       email: 'learner@example.com',
-      passwordHash: buildPasswordHash('demo-pass'),
+      passwordHash: await buildPasswordHash('demo-pass'),
       displayName: 'Demo Learner',
       role: 'user' as const,
       locale: 'en',
@@ -82,7 +85,7 @@ async function ensureBootstrapUsers(db: ReturnType<typeof createDbClient>) {
     {
       id: 'demo-admin',
       email: 'admin@example.com',
-      passwordHash: buildPasswordHash('admin-pass'),
+      passwordHash: await buildPasswordHash('admin-pass'),
       displayName: 'Demo Admin',
       role: 'admin' as const,
       locale: 'en',
@@ -105,14 +108,14 @@ export async function getDbFromContext(context: Parameters<APIRoute>[0]): Promis
 
 export async function createSession(context: Parameters<APIRoute>[0], user: AuthUser): Promise<AuthSessionRecord> {
   const db = await getDbFromContext(context);
-  const token = randomUUID();
-  const tokenHash = createHash('sha256').update(token).digest('hex');
+  const token = crypto.randomUUID();
+  const tokenHash = await sha256Hex(token);
   const now = new Date().toISOString();
   const expiresAt = new Date(Date.now() + 1000 * 60 * 60 * 24 * 7).toISOString();
 
   if (db) {
     await db.insert(sessionsTable).values({
-      id: randomUUID(),
+      id: crypto.randomUUID(),
       userId: user.id,
       tokenHash,
       expiresAt,
@@ -132,7 +135,7 @@ export async function getSessionFromRequest(context: Parameters<APIRoute>[0]): P
     return null;
   }
 
-  const tokenHash = createHash('sha256').update(token).digest('hex');
+  const tokenHash = await sha256Hex(token);
   const sessions = await db.select({ userId: sessionsTable.userId }).from(sessionsTable).where(and(eq(sessionsTable.tokenHash, tokenHash), gt(sessionsTable.expiresAt, new Date().toISOString()))).all();
   if (!sessions[0]) {
     return null;
@@ -162,7 +165,7 @@ export async function loginUser(context: Parameters<APIRoute>[0], email: string,
   const normalizedEmail = normalizeEmail(email);
   const users = await db.select({ id: usersTable.id, email: usersTable.email, displayName: usersTable.displayName, role: usersTable.role, locale: usersTable.locale, passwordHash: usersTable.passwordHash }).from(usersTable).where(eq(usersTable.email, normalizedEmail)).all();
   const user = users[0];
-  if (!user || !verifyPassword(password, user.passwordHash)) {
+  if (!user || !(await verifyPassword(password, user.passwordHash))) {
     return null;
   }
 
@@ -196,9 +199,9 @@ export async function registerUser(
 
   const now = new Date().toISOString();
   const user = {
-    id: randomUUID(),
+    id: crypto.randomUUID(),
     email: normalizedEmail,
-    passwordHash: buildPasswordHash(input.password),
+    passwordHash: await buildPasswordHash(input.password),
     displayName: input.displayName,
     role: 'user' as const,
     locale: input.locale,
@@ -239,6 +242,6 @@ export async function invalidateSession(context: Parameters<APIRoute>[0]): Promi
     return;
   }
 
-  const tokenHash = createHash('sha256').update(token).digest('hex');
+  const tokenHash = await sha256Hex(token);
   await db.delete(sessionsTable).where(eq(sessionsTable.tokenHash, tokenHash)).execute();
 }
