@@ -1,6 +1,8 @@
 import type { APIRoute } from 'astro';
-import { findUserById } from '../../lib/backend.js';
-import { createErrorPayload, ensureString, parseBodyOrThrow } from '../../lib/validation.js';
+import { eq } from 'drizzle-orm';
+import { getDbFromContext, getSessionFromRequest } from '../../lib/auth.js';
+import { usersTable } from '../../db/schema.js';
+import { createErrorPayload, validateProfileUpdatePayload, readJsonBody } from '../../lib/validation.js';
 
 export const prerender = false;
 
@@ -11,36 +13,50 @@ function jsonResponse(payload: unknown, status = 200): Response {
   });
 }
 
-export const GET: APIRoute = async ({ url }) => {
-  const userId = url.searchParams.get('userId') ?? 'demo-user';
-  const user = findUserById(userId);
+export const GET: APIRoute = async (context) => {
+  const user = await getSessionFromRequest(context);
   if (!user) {
-    return jsonResponse(createErrorPayload('User profile not found.'), 404);
+    return jsonResponse(createErrorPayload('Sign in required.'), 401);
   }
   return jsonResponse({ success: true, profile: user });
 };
 
-export const POST: APIRoute = async ({ request }) => {
-  try {
-    const body = await parseBodyOrThrow(request, (value) => {
-      const payload = value as Record<string, unknown>;
-      return {
-        userId: ensureString(payload.userId, 'userId'),
-        displayName: ensureString(payload.displayName, 'displayName'),
-        locale: ensureString(payload.locale, 'locale')
-      };
-    });
+export const POST: APIRoute = async (context) => {
+  const user = await getSessionFromRequest(context);
+  if (!user) {
+    return jsonResponse(createErrorPayload('Sign in required.'), 401);
+  }
 
-    const user = findUserById(body.userId);
-    if (!user) {
-      return jsonResponse(createErrorPayload('User profile not found.'), 404);
+  try {
+    const body = validateProfileUpdatePayload(await readJsonBody(context.request));
+    const db = await getDbFromContext(context);
+    if (!db) {
+      return jsonResponse(createErrorPayload('Storage is unavailable right now.'), 503);
     }
 
-    user.displayName = body.displayName;
-    user.locale = body.locale;
-    user.updatedAt = new Date().toISOString();
+    const changes: { displayName?: string; locale?: string; updatedAt: string } = {
+      updatedAt: new Date().toISOString()
+    };
+    if (body.displayName !== undefined) changes.displayName = body.displayName;
+    if (body.locale !== undefined) changes.locale = body.locale;
 
-    return jsonResponse({ success: true, profile: user });
+    const updated = await db
+      .update(usersTable)
+      .set(changes)
+      .where(eq(usersTable.id, user.id))
+      .returning({
+        id: usersTable.id,
+        email: usersTable.email,
+        displayName: usersTable.displayName,
+        role: usersTable.role,
+        locale: usersTable.locale
+      })
+      .get();
+
+    if (!updated) {
+      return jsonResponse(createErrorPayload('Profile not found.'), 404);
+    }
+    return jsonResponse({ success: true, profile: updated });
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Unexpected error.';
     return jsonResponse(createErrorPayload(message), 400);

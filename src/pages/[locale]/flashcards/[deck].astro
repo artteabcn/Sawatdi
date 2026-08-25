@@ -11,7 +11,8 @@ export async function getStaticPaths() {
   );
 }
 
-const { locale, deck } = Astro.props as { locale: Locale; deck: import('astro:content').CollectionEntry<'flashcards'> };
+const { locale } = Astro.params as { locale: Locale };
+const { deck } = Astro.props as { deck: import('astro:content').CollectionEntry<'flashcards'> };
 const t = useTranslations(locale);
 const cards: FlashcardItem[] = deck.data.cards;
 ---

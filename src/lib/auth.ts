@@ -4,11 +4,13 @@ import type { APIRoute } from 'astro';
 import { sessionsTable, usersTable } from '../db/schema.js';
 import { createDbClient } from './db.js';
 
+export type UserRole = 'user' | 'admin';
+
 export type AuthUser = {
   id: string;
   email: string;
   displayName: string;
-  role: 'user' | 'admin';
+  role: UserRole;
   locale: string;
 };
 

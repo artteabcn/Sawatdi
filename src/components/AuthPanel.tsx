@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { type Locale, useTranslations } from '../i18n/ui.js';
+import { type Locale, localePath, useTranslations } from '../i18n/ui.js';
 
 interface Props {
   locale: Locale;
@@ -59,6 +59,7 @@ export default function AuthPanel({ locale }: Props) {
       }
       setUser(payload.user ?? null);
       setMessage(t('profile.auth.success'));
+      window.dispatchEvent(new CustomEvent('sawatdi:auth-changed'));
     } catch {
       setMessage(t('profile.auth.error'));
       setUser(null);
@@ -73,6 +74,7 @@ export default function AuthPanel({ locale }: Props) {
       await fetch('/api/auth', { method: 'DELETE' });
       setUser(null);
       setMessage(t('profile.auth.loggedOut'));
+      window.dispatchEvent(new CustomEvent('sawatdi:auth-changed'));
     } catch {
       setMessage(t('profile.auth.error'));
     } finally {
@@ -104,9 +106,16 @@ export default function AuthPanel({ locale }: Props) {
             <p className="text-sm font-semibold text-on-surface">{user.displayName}</p>
             <p className="text-sm text-on-surface-variant">{user.email}</p>
           </div>
-          <button type="button" onClick={handleLogout} className="rounded-2xl bg-surface-container px-4 py-2 text-sm font-semibold text-on-surface transition hover:bg-surface-container-high">
-            {t('profile.auth.logout')}
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={handleLogout} className="rounded-2xl bg-surface-container px-4 py-2 text-sm font-semibold text-on-surface transition hover:bg-surface-container-high">
+              {t('profile.auth.logout')}
+            </button>
+            {user.role === 'admin' && (
+              <a href={localePath(locale, '/admin')} className="rounded-2xl bg-primary/10 px-4 py-2 text-sm font-semibold text-primary transition hover:bg-primary/20">
+                {t('profile.auth.adminLink')}
+              </a>
+            )}
+          </div>
         </div>
       ) : (
         <form className="space-y-3" onSubmit={handleLogin}>

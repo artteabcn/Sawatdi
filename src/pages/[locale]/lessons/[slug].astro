@@ -11,7 +11,8 @@ export async function getStaticPaths() {
   );
 }
 
-const { lesson, locale } = Astro.props as { locale: Locale; lesson: import('astro:content').CollectionEntry<'lessons'> };
+const { locale } = Astro.params as { locale: Locale };
+const { lesson } = Astro.props as { lesson: import('astro:content').CollectionEntry<'lessons'> };
 const t = useTranslations(locale);
 const { Content } = await render(lesson);
 ---

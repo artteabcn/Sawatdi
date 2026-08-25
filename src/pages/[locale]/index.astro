@@ -6,7 +6,7 @@ export function getStaticPaths() {
   return locales.map((locale) => ({ params: { locale } }));
 }
 
-const { locale } = Astro.props as { locale: Locale };
+const { locale } = Astro.params as { locale: Locale };
 const t = useTranslations(locale);
 
 const cats = [
@@ -22,7 +22,8 @@ const favs = [
 ];
 ---
 <BaseLayout locale={locale} titleKey="app.name" activeTab="home">
-  <main class="px-container-margin mt-6 space-y-8 max-w-lg mx-auto">
+  <main class="relative px-container-margin mt-6 space-y-8 max-w-lg mx-auto">
+    <div class="accent-blob -z-10 w-64 h-64 -top-10 right-0" aria-hidden="true"></div>
     <div class="relative group">
       <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none text-outline">
         <span class="material-symbols-outlined">search</span>

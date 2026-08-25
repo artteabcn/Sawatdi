@@ -30,8 +30,8 @@ export default defineConfig({
         lang: 'en',
         start_url: '/',
         display: 'standalone',
-        background_color: '#f9f9fb',
-        theme_color: '#004d34',
+        background_color: '#fafaf9',
+        theme_color: '#12833f',
         icons: [
           { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }

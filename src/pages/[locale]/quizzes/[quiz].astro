@@ -11,7 +11,8 @@ export async function getStaticPaths() {
   );
 }
 
-const { locale, quiz } = Astro.props as { locale: Locale; quiz: import('astro:content').CollectionEntry<'quizzes'> };
+const { locale } = Astro.params as { locale: Locale };
+const { quiz } = Astro.props as { quiz: import('astro:content').CollectionEntry<'quizzes'> };
 const t = useTranslations(locale);
 ---
 <BaseLayout locale={locale} title={quiz.data.title} description={t('quizzes.subtitle', { n: 1 })} activeTab="practice">

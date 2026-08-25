@@ -1,4 +1,4 @@
-import type { UserRole } from '@/lib/backend';
+import type { UserRole } from './auth.js';
 
 export interface ValidationIssue {
   field: string;
