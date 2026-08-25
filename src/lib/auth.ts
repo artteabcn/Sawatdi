@@ -175,6 +175,49 @@ export async function loginUser(context: Parameters<APIRoute>[0], email: string,
   };
 }
 
+export type RegisterResult =
+  | { ok: true; user: AuthUser }
+  | { ok: false; reason: 'email-taken' | 'unavailable' };
+
+export async function registerUser(
+  context: Parameters<APIRoute>[0],
+  input: { email: string; password: string; displayName: string; locale: string }
+): Promise<RegisterResult> {
+  const db = await getDbFromContext(context);
+  if (!db) {
+    return { ok: false, reason: 'unavailable' };
+  }
+
+  const normalizedEmail = normalizeEmail(input.email);
+  const existing = await db.select({ id: usersTable.id }).from(usersTable).where(eq(usersTable.email, normalizedEmail)).limit(1).all();
+  if (existing.length > 0) {
+    return { ok: false, reason: 'email-taken' };
+  }
+
+  const now = new Date().toISOString();
+  const user = {
+    id: randomUUID(),
+    email: normalizedEmail,
+    passwordHash: buildPasswordHash(input.password),
+    displayName: input.displayName,
+    role: 'user' as const,
+    locale: input.locale,
+    createdAt: now,
+    updatedAt: now
+  };
+
+  try {
+    await db.insert(usersTable).values(user).execute();
+  } catch {
+    return { ok: false, reason: 'email-taken' };
+  }
+
+  return {
+    ok: true,
+    user: { id: user.id, email: user.email, displayName: user.displayName, role: user.role, locale: user.locale }
+  };
+}
+
 export function getSessionCookieHeader(token: string, request: Request): string {
   return makeCookieHeader(token, request);
 }

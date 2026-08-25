@@ -15,6 +15,13 @@ export interface LoginPayload {
   password: string;
 }
 
+export interface SignupPayload {
+  email: string;
+  password: string;
+  displayName: string;
+  locale: string;
+}
+
 export interface ProfileUpdatePayload {
   displayName?: string;
   locale?: string;
@@ -97,6 +104,19 @@ export function validateLoginPayload(body: unknown): LoginPayload {
   return {
     email: ensureEmail(payload.email, 'email'),
     password: ensureString(payload.password, 'password', 6)
+  };
+}
+
+export function validateSignupPayload(body: unknown): SignupPayload {
+  if (!body || typeof body !== 'object') {
+    throw new Error('Request body must be an object.');
+  }
+  const payload = body as Record<string, unknown>;
+  return {
+    email: ensureEmail(payload.email, 'email'),
+    password: ensureString(payload.password, 'password', 6),
+    displayName: ensureString(payload.displayName, 'displayName', 2),
+    locale: ensureOptionalString(payload.locale, 'locale') ?? 'en'
   };
 }
 
