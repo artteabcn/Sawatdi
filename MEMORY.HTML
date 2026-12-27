@@ -23,6 +23,7 @@
 <tr><th>Live</th><td>sawatdi.pages.dev</td></tr>
 <tr><th>Deploy</th><td>Push to <code>main</code> builds and deploys through Cloudflare's GitHub integration.</td></tr>
 <tr><th>Cloudflare account</th><td>Account ID starts <code>a28e85c8</code>. Check <code>npx wrangler whoami</code> before any <code>--remote</code> command.</td></tr>
+<tr><th>Wrangler</th><td>Profile <code>artteabcn</code>, using <code>npx wrangler@latest</code>.</td></tr>
 <tr><th>Database</th><td>D1 <code>sawatdi-db</code>. Migrations in <code>migrations/</code>: <code>npx wrangler d1 migrations apply sawatdi-db --remote</code>. Pushing does not run them.</td></tr>
 </table>
 
@@ -43,7 +44,7 @@
 <h2 id="open">Open items</h2>
 <ul>
 <li>Seeded demo accounts in <code>src/lib/auth.ts</code> have fixed simple passwords; deferred while the owner is the only tester. Fix before sharing the site.</li>
-<li>The older seed content (greetings lesson and deck, tones table) contains wrong Thai.</li>
+<li><code>migrations/0004_correct_seed_thai.sql</code> fixes the wrong Thai of the first seed (greetings, tones).</li>
 <li>Third-party screenshots were the source material; review before opening the site to others.</li>
 </ul>
 </body>

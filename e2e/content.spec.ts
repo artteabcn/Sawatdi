@@ -55,3 +55,11 @@ test('lesson and quiz pages have no accessibility violations', async ({ page }) 
     expect(violations.map((v) => `${v.id}: ${v.nodes[0]?.target}`), path).toEqual([]);
   }
 });
+
+test('the first lessons show corrected Thai', async ({ page }) => {
+  await page.goto('/en/lessons/tones');
+  for (const word of ['คา', 'ข่า', 'ค่า', 'ค้า', 'ขา']) await expect(page.getByRole('cell', { name: word, exact: true })).toBeVisible();
+  await page.goto('/en/lessons/greetings');
+  await expect(page.locator('article')).toContainText('ยินดีที่ได้รู้จัก');
+  await expect(page.locator('article')).not.toContainText('เชียวหลอย');
+});
