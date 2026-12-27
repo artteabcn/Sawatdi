@@ -37,6 +37,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{css,js,html,svg,png,woff2,ico}'],
+        // The text reader is several megabytes: fetch it only when it is used.
+        globIgnores: ['ocr/**'],
         runtimeCaching: [{
           urlPattern: ({ url }) => url.pathname.startsWith('/fonts/'),
           handler: 'CacheFirst',

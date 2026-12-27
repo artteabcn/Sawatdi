@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
+    "prebuild": "node scripts/copy-ocr-assets.mjs",
+    "predev": "node scripts/copy-ocr-assets.mjs",
     "build": "astro check && astro build",
     "preview": "wrangler pages dev ./dist",
     "astro": "astro",
@@ -19,6 +21,7 @@
     "@astrojs/tailwind": "^6.0.2",
     "@cloudflare/workers-types": "^4.20260702.1",
     "@nanostores/react": "^0.8.4",
+    "@tesseract.js-data/tha": "^1.0.0",
     "@vite-pwa/astro": "^1.2.0",
     "astro": "^5.18.2",
     "drizzle-kit": "^0.31.10",
@@ -26,7 +29,8 @@
     "marked": "^18.0.11",
     "nanostores": "^0.10.0",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "tesseract.js": "^7.0.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
