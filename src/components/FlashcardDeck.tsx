@@ -1,3 +1,4 @@
+import SpeakButton from './SpeakButton.js';
 import { useMemo, useState } from 'react';
 import { useTranslations, type Locale } from '../i18n/ui.js';
 
@@ -56,7 +57,10 @@ export default function FlashcardDeck({ locale, deck, cards }: FlashcardDeckProp
           <div className="mb-6 flex items-center justify-between gap-4">
             <div>
               <p className="text-sm uppercase tracking-[0.25em] text-on-surface-variant">{t('flashcards.practice')}</p>
-              <h2 className="text-3xl font-bold text-on-surface">{current.front}</h2>
+              <div className="flex items-center gap-2">
+                <h2 className="text-3xl font-bold text-on-surface">{current.front}</h2>
+                <SpeakButton locale={locale} text={current.front} />
+              </div>
             </div>
             <button
               type="button"

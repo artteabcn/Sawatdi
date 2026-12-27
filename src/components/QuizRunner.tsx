@@ -1,3 +1,4 @@
+import SpeakButton from './SpeakButton.js';
 import { useMemo, useState } from 'react';
 import { useTranslations, type Locale } from '../i18n/ui.js';
 
@@ -39,6 +40,11 @@ export default function QuizRunner({ locale, questions }: QuizRunnerProps) {
     }
     return guess === expected;
   }, [current, selected, submitted]);
+
+  // The Thai word in the question; when the question is in English, the Thai
+  // answer is offered only after checking.
+  const thai = /[\u0E00-\u0E7F][\u0E00-\u0E7F ]*/;
+  const spoken = current.prompt.match(thai)?.[0] ?? (submitted ? current.answer.match(thai)?.[0] : undefined);
 
   const progressLabel = `${currentIndex + 1} / ${questions.length}`;
 
@@ -84,6 +90,7 @@ export default function QuizRunner({ locale, questions }: QuizRunnerProps) {
             <div>
               <p className="text-sm uppercase tracking-[0.25em] text-on-surface-variant">{t('quizzes.title')}</p>
               <h2 className="mt-2 text-3xl font-bold text-on-surface">{current.prompt}</h2>
+              {spoken ? <div className="mt-2"><SpeakButton locale={locale} text={spoken.trim()} /></div> : null}
               {current.promptThai ? <p className="mt-2 text-sm text-on-surface-variant">{current.promptThai}</p> : null}
             </div>
             <span className="rounded-full bg-surface-container border border-outline-variant/20 px-4 py-2 text-sm font-semibold text-on-surface-variant">

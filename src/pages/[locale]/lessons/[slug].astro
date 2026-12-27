@@ -27,7 +27,7 @@ const hasQuiz = db ? await getQuizBySlug(db, slug) : null;
 const contentHtml = marked.parse(lesson.body, { async: false }) as string;
 ---
 <BaseLayout locale={locale} title={lesson.title} description={lesson.description} activeTab="home">
-  <article class="prose-thai max-w-[768px] mx-auto px-container-margin pt-8">
+  <article data-listen={t('audio.listen')} data-unavailable={t('audio.unavailable')} class="prose-thai max-w-[768px] mx-auto px-container-margin pt-8">
     <header class="mb-6">
       <p class="chip mb-3">{levelLabel(lesson.level)}</p>
       <h1 class="text-3xl font-bold tracking-tight">{lesson.title}</h1>
@@ -51,3 +51,24 @@ const contentHtml = marked.parse(lesson.body, { async: false }) as string;
     </nav>
   </article>
 </BaseLayout>
+
+<script>
+  import { speakThai } from '../../../services/audio.js';
+
+  // Lesson bodies are Markdown, so the listen buttons are added to their tables here.
+  document.addEventListener('astro:page-load', () => {
+    const article = document.querySelector<HTMLElement>('article[data-listen]');
+    if (!article) return;
+    article.querySelectorAll('td').forEach((cell) => {
+      const text = cell.textContent?.trim() ?? '';
+      if (!/^[\u0E00-\u0E7F ]+$/.test(text) || cell.querySelector('button')) return;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'speak';
+      button.setAttribute('aria-label', `${article.dataset.listen}: ${text}`);
+      button.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">volume_up</span>';
+      button.addEventListener('click', () => speakThai(text, article.dataset.unavailable ?? ''));
+      cell.append(' ', button);
+    });
+  });
+</script>

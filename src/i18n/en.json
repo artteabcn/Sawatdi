@@ -1,4 +1,6 @@
 {
+  "audio.listen": "Listen",
+  "audio.unavailable": "No Thai voice on this device. Add Thai under its text-to-speech settings.",
   "action.close": "Close",
   "app.name": "Sawasdee Companion",
   "app.tagline": "a practice-first hub for learning spoken and written Thai.",

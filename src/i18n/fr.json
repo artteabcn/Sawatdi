@@ -1,4 +1,6 @@
 {
+  "audio.listen": "Écouter",
+  "audio.unavailable": "Aucune voix thaïe sur cet appareil. Ajoutez le thaï dans les réglages de synthèse vocale.",
   "action.close": "Fermer",
   "app.name": "Sawasdee Companion",
   "app.tagline": "un compagnon orienté pratique pour apprendre le thaï parlé et écrit.",

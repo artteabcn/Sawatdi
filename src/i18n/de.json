@@ -1,4 +1,6 @@
 {
+  "audio.listen": "Anhören",
+  "audio.unavailable": "Keine thailändische Stimme auf diesem Gerät. Fügen Sie Thai in den Sprachausgabe-Einstellungen hinzu.",
   "action.close": "Schließen",
   "app.name": "Sawasdee Companion",
   "app.tagline": "ein übungsorientierter Begleiter für gesprochenes und geschriebenes Thai.",

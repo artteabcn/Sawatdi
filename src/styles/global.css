@@ -119,3 +119,16 @@ html.dark .glass-card { background: rgba(41, 37, 36, 0.6); }
 .side-menu::backdrop { background: rgb(0 0 0 / 0.4); }
 html.dark .side-menu { background: #1c1917; color: #f5f5f4; }
 @media (prefers-reduced-motion: reduce) { .side-menu { transition: none; } }
+
+.speak {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; flex: none; vertical-align: middle; border-radius: 9999px;
+  color: #12833f; background: rgb(18 131 63 / 0.1);
+  transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.speak:active { transform: scale(0.95); }
+html.dark .speak { color: #7fe3a0; background: rgb(127 227 160 / 0.14); }
+.speak-notice {
+  position: fixed; left: 1rem; right: 1rem; bottom: 6.5rem; z-index: 60; max-width: 28rem; margin: 0 auto;
+  border-radius: 1rem; padding: 0.75rem 1rem; font-size: 0.875rem; background: #292524; color: #f5f5f4;
+}
