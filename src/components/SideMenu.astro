@@ -1,0 +1,45 @@
+---
+import { useTranslations, type Locale, localePath } from '../i18n/ui.js';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const links = [
+  { labelKey: 'nav.home', icon: 'home', path: '/' },
+  { labelKey: 'lessons.title', icon: 'menu_book', path: '/lessons' },
+  { labelKey: 'flashcards.pageTitle', icon: 'style', path: '/flashcards' },
+  { labelKey: 'quizzes.title', icon: 'quiz', path: '/quizzes' },
+  { labelKey: 'nav.situations', icon: 'explore', path: '/situations' },
+  { labelKey: 'nav.practice', icon: 'calendar_today', path: '/practice' },
+  { labelKey: 'nav.ocr', icon: 'camera_enhance', path: '/ocr' },
+  { labelKey: 'nav.profile', icon: 'person', path: '/profile' },
+  { labelKey: 'about.title', icon: 'info', path: '/about' },
+  { labelKey: 'privacy.title', icon: 'lock', path: '/privacy' }
+];
+const here = Astro.url.pathname.replace(/\/$/, '');
+---
+<div id="side-menu" popover class="side-menu bg-surface text-on-surface shadow-xl">
+  <div class="flex h-14 items-center justify-between px-4">
+    <span class="font-bold text-primary">{t('app.name')}</span>
+    <button type="button" popovertarget="side-menu" popovertargetaction="hide" aria-label={t('action.close')} class="h-11 w-11 inline-flex items-center justify-center rounded-full">
+      <span class="material-symbols-outlined" aria-hidden="true">close</span>
+    </button>
+  </div>
+  <nav aria-label={t('action.menu')}>
+    <ul class="px-2 pb-6">
+      {links.map((link) => {
+        const href = localePath(locale, link.path);
+        const current = link.path === '/' ? here === href : here === href || here.startsWith(href + '/');
+        return (
+          <li>
+            <a href={href} aria-current={current ? 'page' : undefined} class:list={['flex min-h-[44px] items-center gap-3 rounded-xl px-3', current ? 'bg-primary-container text-on-primary-container font-semibold' : '']}>
+              <span class="material-symbols-outlined" aria-hidden="true">{link.icon}</span>
+              <span>{t(link.labelKey)}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </nav>
+</div>

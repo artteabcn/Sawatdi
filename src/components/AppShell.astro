@@ -1,4 +1,5 @@
 ---
+import SideMenu from './SideMenu.astro';
 import ThemeToggleReact from './ThemeToggleReact.tsx';
 import LanguageSwitcherReact from './LanguageSwitcherReact.tsx';
 import { useTranslations, type Locale, localePath } from '../i18n/ui.js';
@@ -27,10 +28,10 @@ const labels = {
 <div class="min-h-screen pb-24">
   <header class="bg-surface/80 backdrop-blur-md sticky top-0 z-50 shadow-sm flex justify-between items-center px-container-margin w-full h-14">
     <div class="flex items-center gap-3">
-      <button aria-label={t('action.menu')} class="transition-all duration-300 ease-in-out active:scale-95 text-primary">
-        <span class="material-symbols-outlined">menu</span>
+      <button type="button" popovertarget="side-menu" aria-label={t('action.menu')} class="h-11 w-11 -ml-2 inline-flex items-center justify-center rounded-full transition-transform duration-150 ease-out active:scale-95 text-primary">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
       </button>
-      <h1 class="font-headline-md text-headline-md font-bold text-primary">{t('app.name')}</h1>
+      <h1 class="font-headline-md text-lg sm:text-headline-md font-bold text-primary leading-tight">{t('app.name')}</h1>
     </div>
     <div class="flex items-center gap-2">
       <LanguageSwitcherReact client:idle current={locale} path={Astro.url.pathname.replace(/^\/(en|fr|de)\/?/, '/')} labels={labels} />
@@ -40,6 +41,8 @@ const labels = {
       </a>
     </div>
   </header>
+
+  <SideMenu locale={locale} />
 
   <slot />
 
