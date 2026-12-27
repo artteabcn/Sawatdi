@@ -2,7 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { useTranslations, isLocale, type Locale, defaultLocale } from '../../../i18n/ui.js';
 import { levelLabel } from '../../../lib/format.js';
-import { getLessonBySlug } from '../../../lib/content.js';
+import { getLessonBySlug, getFlashcardDeckBySlug, getQuizBySlug } from '../../../lib/content.js';
 import { createDbClient } from '../../../lib/db.js';
 import { marked } from 'marked';
 
@@ -19,6 +19,10 @@ const lesson = db ? await getLessonBySlug(db, slug) : null;
 if (!lesson) {
   return Astro.redirect(`/${locale}/lessons`);
 }
+
+// Each lesson links to its own deck and quiz when they exist, else to the lists.
+const hasDeck = db ? await getFlashcardDeckBySlug(db, slug) : null;
+const hasQuiz = db ? await getQuizBySlug(db, slug) : null;
 
 const contentHtml = marked.parse(lesson.body, { async: false }) as string;
 ---
@@ -42,8 +46,8 @@ const contentHtml = marked.parse(lesson.body, { async: false }) as string;
     </section>
     <div class="space-y-4" set:html={contentHtml} />
     <nav class="mt-10 mb-12 flex justify-between gap-3 flex-wrap" aria-label="Lesson actions">
-      <a class="btn-secondary" href={'/' + locale + '/flashcards/' + 'greetings'}>{t('practice.tools.flashcards')}</a>
-      <a class="btn-primary" href={'/' + locale + '/quizzes/' + 'greetings'}>{t('quizzes.title')} →</a>
+      <a class="btn-secondary" href={'/' + locale + '/flashcards' + (hasDeck ? '/' + slug : '')}>{t('practice.tools.flashcards')}</a>
+      <a class="btn-primary" href={'/' + locale + '/quizzes' + (hasQuiz ? '/' + slug : '')}>{t('quizzes.title')} →</a>
     </nav>
   </article>
 </BaseLayout>

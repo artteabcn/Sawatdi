@@ -8,7 +8,7 @@ import VitePWA from '@vite-pwa/astro';
 export default defineConfig({
   site: 'https://sawatdi.pages.dev',
   output: 'static',
-  adapter: cloudflare({ mode: 'directory' }),
+  adapter: cloudflare({ imageService: 'passthrough' }),
   trailingSlash: 'ignore',
   // Custom locale handling is implemented inside the app using explicit
   // `/en`, `/fr`, `/de` directories and our own translation helpers.

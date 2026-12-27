@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sawatdi: project handover</title>
+<style>
+ body{font:16px/1.55 system-ui,sans-serif;max-width:820px;margin:0 auto;padding:24px;color:#1c1917;background:#fafaf9}
+ h1,h2{line-height:1.25} h2{margin-top:32px;border-bottom:1px solid #d6d3d1}
+ code{background:#f0efed;padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+ table{border-collapse:collapse;width:100%} td,th{border-bottom:1px solid #e7e5e2;padding:6px;text-align:left;vertical-align:top}
+ nav a{margin-right:12px}
+</style>
+</head>
+<body>
+<h1>Sawatdi (Sawasdee Companion)</h1>
+<nav><a href="#infra">Infrastructure</a><a href="#content">Content</a><a href="#test">Testing</a><a href="#gotchas">Gotchas</a><a href="#open">Open items</a></nav>
+<p>Thai-learning app. Astro 5, React islands, Tailwind, Drizzle + Cloudflare D1, on Cloudflare Pages. Locales: en, fr, de. Lesson content is English only. Updated 2026-12-27.</p>
+
+<h2 id="infra">Infrastructure and deploy</h2>
+<table>
+<tr><th>Repo</th><td>github.com/artteabcn/Sawatdi, branch <code>main</code></td></tr>
+<tr><th>Live</th><td>sawatdi.pages.dev</td></tr>
+<tr><th>Deploy</th><td>Push to <code>main</code> builds and deploys through Cloudflare's GitHub integration.</td></tr>
+<tr><th>Cloudflare account</th><td>Account ID starts <code>a28e85c8</code>. Check <code>npx wrangler whoami</code> before any <code>--remote</code> command.</td></tr>
+<tr><th>Database</th><td>D1 <code>sawatdi-db</code>. Migrations in <code>migrations/</code>: <code>npx wrangler d1 migrations apply sawatdi-db --remote</code>. Pushing does not run them.</td></tr>
+</table>
+
+<h2 id="content">Content</h2>
+<p>Lessons, flashcard decks, quizzes and situations live in D1 and are edited at <code>/en/admin</code>. A lesson links to the deck and quiz with the <em>same slug</em>. <code>migrations/0003_add_lessons.sql</code> adds 18 lessons (305 entries) written from the owner's screenshots; romanisation and meanings have not been checked by a Thai speaker.</p>
+
+<h2 id="test">Testing</h2>
+<p><code>npm run test:e2e</code> builds, seeds a throwaway local D1 and runs Playwright in Edge, desktop and phone, with axe checks.</p>
+
+<h2 id="gotchas">Gotchas</h2>
+<ul>
+<li>Workers runtime: use Web Crypto, not <code>node:crypto</code>.</li>
+<li>The adapter uses <code>imageService: 'passthrough'</code>; otherwise <code>sharp</code> breaks the local Workers bundle.</li>
+<li><code>astro check</code> can report false "unused" errors around a top-level <code>return</code> in frontmatter.</li>
+<li>No placeholder data or visible demo credentials.</li>
+</ul>
+
+<h2 id="open">Open items</h2>
+<ul>
+<li>Seeded demo accounts in <code>src/lib/auth.ts</code> have fixed simple passwords; deferred while the owner is the only tester. Fix before sharing the site.</li>
+<li>The older seed content (greetings lesson and deck, tones table) contains wrong Thai.</li>
+<li>Third-party screenshots were the source material; review before opening the site to others.</li>
+</ul>
+</body>
+</html>

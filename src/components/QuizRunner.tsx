@@ -45,7 +45,7 @@ export default function QuizRunner({ locale, questions }: QuizRunnerProps) {
   const handleSubmit = () => {
     if (!selected) return;
     setSubmitted(true);
-    if (isCorrect) {
+    if (normalizeValue(selected) === normalizeValue(current.answer)) {
       setCorrectCount((count) => count + 1);
     }
   };

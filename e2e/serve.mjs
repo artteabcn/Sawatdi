@@ -1,0 +1,10 @@
+import { execSync, spawn } from 'node:child_process';
+import { rmSync } from 'node:fs';
+
+const [port, state] = process.argv.slice(2);
+const run = (cmd) => execSync(cmd, { stdio: 'inherit', env: { ...process.env, CI: '1' } });
+
+rmSync(state, { recursive: true, force: true });
+run('npm run build');
+run(`npx wrangler d1 migrations apply sawatdi-db --local --persist-to ${state}`);
+spawn(`npx wrangler pages dev ./dist --ip 127.0.0.1 --port ${port} --persist-to ${state}`, { stdio: 'inherit', shell: true });

@@ -35,8 +35,15 @@
   .card { @apply rounded-2xl bg-surface-container p-5 shadow-sm; }
   html.dark .card { @apply bg-[#292524] text-[#f5f5f4]; }
   .card-lift { @apply transition-all duration-200 hover:-translate-y-1 hover:shadow-lg; }
-  .chip { @apply inline-flex items-center rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary; }
+  .chip { @apply inline-flex items-center rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-on-primary-container; }
+  html.dark .chip { @apply text-inverse-primary; }
+  html.dark .prose-thai th, html.dark .prose-thai td { @apply border-white/10; }
   .prose-thai p, .prose-thai ul { @apply leading-relaxed; }
+  .prose-thai h2 { @apply pt-4 text-xl font-semibold; }
+  .prose-thai table { @apply w-full border-collapse text-left text-sm; }
+  .prose-thai th, .prose-thai td { @apply border-b border-on-surface/10 px-2 py-2 align-top break-words; }
+  .prose-thai td:first-child { @apply text-lg; }
+  .prose-thai blockquote { @apply rounded-2xl border border-primary/30 bg-primary/10 px-4 py-3; }
 }
 
 /* Respect reduced motion when View Transitions animate */

@@ -12,3 +12,8 @@ export function formatDate(iso: string, locale = 'en'): string {
 export function levelLabel(level: string): string {
   return level.charAt(0).toUpperCase() + level.slice(1);
 }
+
+export function slugLabel(slug: string): string {
+  const words = slug.replace(/-/g, ' ');
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
