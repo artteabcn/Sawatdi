@@ -1,4 +1,5 @@
 ---
+import InstallPrompt from './InstallPrompt.tsx';
 import SideMenu from './SideMenu.astro';
 import ThemeToggleReact from './ThemeToggleReact.tsx';
 import LanguageSwitcherReact from './LanguageSwitcherReact.tsx';
@@ -45,6 +46,8 @@ const labels = {
   <SideMenu locale={locale} />
 
   <slot />
+
+  <InstallPrompt client:idle locale={locale} />
 
   <nav aria-label={t('language.label')} class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface/80 backdrop-blur-md rounded-t-xl shadow-[0_-4px_20px_0_rgba(11,108,75,0.04)]">
     {navItems.map((item) => {

@@ -220,5 +220,11 @@
   "ocr.found": "Text found",
   "ocr.translate": "Open in Google Translate",
   "ocr.wordbyword": "Word by word",
-  "ocr.unknown": "not in your lessons"
+  "ocr.unknown": "not in your lessons",
+  "install.button": "Install app",
+  "install.title": "Install Sawasdee",
+  "install.body": "Open it from your home screen, like any app.",
+  "install.later": "Not now",
+  "install.ios": "In Safari, tap Share, then “Add to Home Screen”.",
+  "install.manual": "Open your browser's menu and choose “Install app” or “Add to Home screen”."
 }

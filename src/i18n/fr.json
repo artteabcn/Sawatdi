@@ -220,5 +220,11 @@
   "ocr.found": "Texte trouvé",
   "ocr.translate": "Ouvrir dans Google Traduction",
   "ocr.wordbyword": "Mot à mot",
-  "ocr.unknown": "absent de vos leçons"
+  "ocr.unknown": "absent de vos leçons",
+  "install.button": "Installer l'appli",
+  "install.title": "Installer Sawasdee",
+  "install.body": "Ouvrez-la depuis l'écran d'accueil, comme une appli.",
+  "install.later": "Plus tard",
+  "install.ios": "Dans Safari, touchez Partager, puis « Sur l'écran d'accueil ».",
+  "install.manual": "Ouvrez le menu du navigateur et choisissez « Installer l'application » ou « Ajouter à l'écran d'accueil »."
 }

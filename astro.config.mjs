@@ -32,17 +32,20 @@ export default defineConfig({
         theme_color: '#12833f',
         icons: [
           { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
-          { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: '/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
         ]
       },
       workbox: {
-        globPatterns: ['**/*.{css,js,html,svg,png,woff2,ico}'],
+        globPatterns: ['**/*.{css,js,svg,png,woff2,ico}'],
         // The text reader is several megabytes: fetch it only when it is used.
         globIgnores: ['ocr/**'],
+        // Pages come from the network, so a new version shows at once; the copy is for offline.
+        navigateFallback: null,
         runtimeCaching: [{
-          urlPattern: ({ url }) => url.pathname.startsWith('/fonts/'),
-          handler: 'CacheFirst',
-          options: { cacheName: 'fonts', expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 * 365 } }
+          urlPattern: ({ request }) => request.mode === 'navigate',
+          handler: 'NetworkFirst',
+          options: { cacheName: 'pages', expiration: { maxEntries: 60 } }
         }]
       }
     })

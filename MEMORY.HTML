@@ -32,6 +32,7 @@
 
 <h2 id="features">Features and behaviour</h2>
 <ul>
+<li><b>Install:</b> <code>InstallPrompt.tsx</code> (browser offer on Android/desktop, Safari instructions on iPhone; also in the menu). The service worker is registered in <code>BaseLayout</code>; pages are network-first.</li>
 <li><b>Menu:</b> header button opens a native popover (<code>SideMenu.astro</code>) with every section.</li>
 <li><b>Audio:</b> Web Speech API with the device's Thai voice (<code>services/audio.ts</code>); shows a notice if there is none. Lesson table cells that are pure Thai get a button.</li>
 <li><b>Situations:</b> each tile opens the lesson whose slug matches the tile title (migration 0005). Renaming a situation breaks its link.</li>

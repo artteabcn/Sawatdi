@@ -39,6 +39,7 @@ const alternates = locales.map((lc) => ({ lc, href: `/${lc}${here === '/' ? '' :
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#12833f" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1fae57" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
@@ -55,6 +56,17 @@ const alternates = locales.map((lc) => ({ lc, href: `/${lc}${here === '/' ? '' :
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
     <ClientRouter />
 
+    <script is:inline>
+      // The browser offers installation once, possibly before the prompt component is ready: keep it.
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        window.sawatdiInstall = e;
+        window.dispatchEvent(new Event('sawatdi:installable'));
+      });
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js'); });
+      }
+    </script>
     <script is:inline>
       (function () {
         try {

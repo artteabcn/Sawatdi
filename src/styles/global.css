@@ -132,3 +132,14 @@ html.dark .speak { color: #7fe3a0; background: rgb(127 227 160 / 0.14); }
   position: fixed; left: 1rem; right: 1rem; bottom: 6.5rem; z-index: 60; max-width: 28rem; margin: 0 auto;
   border-radius: 1rem; padding: 0.75rem 1rem; font-size: 0.875rem; background: #292524; color: #f5f5f4;
 }
+
+.install-prompt {
+  position: fixed; left: 1rem; right: 1rem; bottom: 6.5rem; z-index: 55; max-width: 28rem; margin: 0 auto;
+  background: #fff; color: #1c1917;
+  transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1), transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+html.dark .install-prompt { background: #292524; color: #f5f5f4; }
+@starting-style { .install-prompt { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .install-prompt { transition: opacity 200ms ease; transform: none; } }
+/* Already installed: nothing to offer. */
+@media (display-mode: standalone) { .install-entry { display: none; } }
