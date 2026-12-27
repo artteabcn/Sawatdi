@@ -1,5 +1,8 @@
 import SpeakButton from './SpeakButton.js';
-import { useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { progress, rateCard } from '../stores/progress.js';
+import { isDue } from '../services/srs.js';
+import type { ReviewRating } from '../types/index.js';
 import { useTranslations, type Locale } from '../i18n/ui.js';
 
 export interface FlashcardItem {
@@ -13,13 +16,27 @@ export interface FlashcardItem {
 interface FlashcardDeckProps {
   locale: Locale;
   deck: string;
+  slug: string;
   cards: FlashcardItem[];
 }
 
-export default function FlashcardDeck({ locale, deck, cards }: FlashcardDeckProps) {
+export default function FlashcardDeck({ locale, deck, slug, cards: allCards }: FlashcardDeckProps) {
   const t = useTranslations(locale);
+  const [cards, setCards] = useState(allCards);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  const [done, setDone] = useState(false);
+
+  // "?review" (from the Practice page) keeps only the cards that are due.
+  useEffect(() => {
+    if (!new URLSearchParams(window.location.search).has('review')) return;
+    const states = progress.get().cards;
+    const due = allCards.filter((card) => {
+      const state = states[`${slug}/${card.id}`];
+      return state !== undefined && isDue(state);
+    });
+    if (due.length) setCards(due);
+  }, [allCards, slug]);
 
   const current = cards[index];
   const total = cards.length;
@@ -36,15 +53,27 @@ export default function FlashcardDeck({ locale, deck, cards }: FlashcardDeckProp
     setIndex((value) => Math.max(value - 1, 0));
   };
 
-  const ratingButtons = useMemo(
-    () => [
-      { label: t('flashcards.again'), color: 'bg-error/10 text-error' },
-      { label: t('flashcards.hard'), color: 'bg-secondary/10 text-secondary' },
-      { label: t('flashcards.good'), color: 'bg-primary/10 text-primary' },
-      { label: t('flashcards.easy'), color: 'bg-tertiary/10 text-tertiary' }
-    ],
-    [t]
-  );
+  const rate = (rating: ReviewRating) => {
+    rateCard(`${slug}/${current.id}`, rating);
+    if (canNext) nextCard();
+    else setDone(true);
+  };
+
+  const ratingButtons: { rating: ReviewRating; color: string }[] = [
+    { rating: 'again', color: 'bg-error/10 text-error' },
+    { rating: 'hard', color: 'bg-secondary/10 text-secondary' },
+    { rating: 'good', color: 'bg-primary/10 text-on-primary-container' },
+    { rating: 'easy', color: 'bg-tertiary/10 text-tertiary' }
+  ];
+
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      const button = ratingButtons[Number(event.key) - 1];
+      if (flipped && !done && button) rate(button.rating);
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
 
   return (
     <div className="space-y-6">
@@ -103,11 +132,13 @@ export default function FlashcardDeck({ locale, deck, cards }: FlashcardDeckProp
             Next →
           </button>
         </div>
-        {flipped ? (
+        {done ? (
+          <p role="status" className="rounded-3xl bg-primary-container p-4 text-center text-sm font-semibold text-on-primary-container">{t('flashcards.done')}</p>
+        ) : flipped ? (
           <div className="grid grid-cols-2 gap-3">
             {ratingButtons.map((button) => (
-              <button key={button.label} type="button" className={`rounded-3xl border px-4 py-3 text-sm font-semibold transition-colors ${button.color} border-transparent hover:shadow-sm`}>
-                {button.label}
+              <button key={button.rating} type="button" onClick={() => rate(button.rating)} className={`rounded-3xl border px-4 py-3 text-sm font-semibold transition-transform active:scale-95 ${button.color} border-transparent`}>
+                {t(`flashcards.${button.rating}`)}
               </button>
             ))}
           </div>

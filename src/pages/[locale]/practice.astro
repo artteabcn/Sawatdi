@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import DueCards from '../../components/DueCards.tsx';
 import ProgressReact from '../../components/ProgressReact.tsx';
 import { useTranslations, type Locale, locales } from '../../i18n/ui.js';
 
@@ -11,70 +12,25 @@ const { locale } = Astro.params as { locale: Locale };
 const t = useTranslations(locale);
 ---
 <BaseLayout locale={locale} titleKey="nav.practice" activeTab="practice">
-  <main class="max-w-[1200px] mx-auto px-container-margin pt-8">
-    <section class="mb-10">
-      <div class="glass-card rounded-[24px] p-6 flex flex-col md:flex-row justify-between items-center gap-6 shadow-sm border border-white/40">
-        <div class="flex-1">
-          <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mb-2">{t('practice.welcome')}</h2>
-          <p class="font-body-md text-body-md text-on-surface-variant">{t('practice.subtitle')}</p>
-        </div>
-        <div class="bg-secondary-container text-on-secondary-container px-6 py-4 rounded-[20px] flex items-center gap-4 shadow-sm transition-transform hover:scale-[1.02]">
-          <div class="relative">
-            <span class="material-symbols-outlined text-[40px] text-secondary" style="font-variation-settings: 'FILL' 1">local_fire_department</span>
-            <div class="absolute -top-1 -right-1 w-3 h-3 bg-error rounded-full animate-pulse"></div>
-          </div>
-          <div>
-            <div class="font-headline-md text-headline-md font-bold leading-none">12</div>
-            <div class="font-label-sm text-label-sm uppercase tracking-wider opacity-80">{t('practice.streak')}</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="mb-10" aria-label={t('practice.stat.completed')}>
-      <ProgressReact client:visible />
-    </section>
-
-    <section class="grid grid-cols-1 md:grid-cols-12 gap-6 pb-4">
-      <div class="md:col-span-8 group relative overflow-hidden bg-primary-container rounded-[24px] p-8 text-white shadow-lg transition-all duration-300 hover:-translate-y-1">
-        <div class="absolute top-0 right-0 p-8 opacity-20 pointer-events-none"><span class="material-symbols-outlined text-[120px]">emoji_events</span></div>
-        <div class="relative z-10">
-          <span class="inline-block bg-primary/20 backdrop-blur-md px-3 py-1 rounded-full font-label-sm text-label-sm mb-4">{t('practice.goal.badge')}</span>
-          <h3 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg font-bold mb-2">{t('practice.goal.title')}</h3>
-          <p class="font-body-md text-body-md text-white/90 mb-8 max-w-md">{t('practice.goal.body')}</p>
-          <div class="flex flex-col gap-4">
-            <div class="flex justify-between items-end font-label-sm text-label-sm"><span>{t('practice.goal.progress')}</span><span class="font-bold">{t('practice.goal.progressLabel')}</span></div>
-            <div class="h-3 w-full bg-primary/20 rounded-full overflow-hidden"><div class="h-full bg-white rounded-full w-[60%] shadow-[0_0_15px_rgba(255,255,255,0.4)]"></div></div>
-            <a href={'/' + locale + '/flashcards'} class="mt-4 bg-white text-primary font-bold px-8 py-4 rounded-full w-fit flex items-center gap-2 active:scale-95 shadow-md">
-              {t('action.continueChallenge')} <span class="material-symbols-outlined">arrow_forward</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="md:col-span-4 bg-tertiary-container rounded-[24px] p-6 text-white shadow-sm flex flex-col transition-all duration-300 hover:-translate-y-1">
-        <div class="mb-auto">
-          <div class="w-12 h-12 bg-tertiary rounded-xl flex items-center justify-center mb-4"><span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1">history</span></div>
-          <h3 class="font-headline-md text-headline-md font-bold mb-1">{t('practice.review.title')}</h3>
-          <p class="font-body-md text-body-md opacity-80 mb-6">{t('practice.review.body')}</p>
-        </div>
-        <a href={'/' + locale + '/quizzes'} class="w-full bg-white/20 hover:bg-white/30 backdrop-blur-sm border border-white/20 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 active:scale-95">{t('action.startReview')}</a>
-      </div>
-
-      <a href={'/' + locale + '/flashcards'} class="md:col-span-4 glass-card border border-white rounded-[24px] p-6 shadow-sm flex flex-col gap-4 transition-all duration-300 hover:shadow-md hover:bg-white">
-        <div class="flex items-center gap-4"><div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center"><span class="material-symbols-outlined text-primary">style</span></div><h4 class="font-headline-md text-headline-md font-semibold">{t('practice.tools.flashcards')}</h4></div>
-        <p class="font-body-md text-body-md text-on-surface-variant">{t('practice.tools.flashcards.body')}</p>
-      </a>
-
-      <a href={'/' + locale + '/quizzes'} class="md:col-span-4 glass-card border border-white rounded-[24px] p-6 shadow-sm flex flex-col gap-4 transition-all duration-300 hover:shadow-md hover:bg-white">
-        <div class="flex items-center gap-4"><div class="w-10 h-10 bg-secondary/10 rounded-lg flex items-center justify-center"><span class="material-symbols-outlined text-secondary">headset</span></div><h4 class="font-headline-md text-headline-md font-semibold">{t('practice.tools.quizzes')}</h4></div>
-        <p class="font-body-md text-body-md text-on-surface-variant">{t('practice.tools.quizzes.body')}</p>
-      </a>
-
-      <a href={'/' + locale + '/about'} class="md:col-span-4 glass-card border border-white rounded-[24px] p-6 shadow-sm flex flex-col gap-4 transition-all duration-300 hover:shadow-md hover:bg-white">
-        <div class="flex items-center gap-4"><div class="w-10 h-10 bg-error/10 rounded-lg flex items-center justify-center"><span class="material-symbols-outlined text-error">mic</span></div><h4 class="font-headline-md text-headline-md font-semibold">{t('practice.tools.speaking')}</h4></div>
-        <p class="font-body-md text-body-md text-on-surface-variant">{t('practice.tools.speaking.body')}</p>
-      </a>
-    </section>
+  <main class="max-w-[900px] mx-auto px-container-margin pt-8 pb-8 space-y-6">
+    <div>
+      <h2 class="text-3xl font-bold tracking-tight">{t('nav.practice')}</h2>
+      <p class="mt-2 text-sm text-on-surface-variant">{t('practice.intro')}</p>
+    </div>
+    <ProgressReact client:only="react" locale={locale} />
+    <DueCards client:only="react" locale={locale} />
+    <div class="grid gap-4 sm:grid-cols-3">
+      {[
+        { path: 'lessons', icon: 'menu_book', title: t('lessons.title'), body: t('practice.lessons.body') },
+        { path: 'flashcards', icon: 'style', title: t('practice.tools.flashcards'), body: t('practice.tools.flashcards.body') },
+        { path: 'quizzes', icon: 'quiz', title: t('practice.tools.quizzes'), body: t('practice.tools.quizzes.body') }
+      ].map((tool) => (
+        <a href={'/' + locale + '/' + tool.path} class="card flex flex-col gap-2 transition-transform active:scale-95">
+          <span class="material-symbols-outlined text-primary" aria-hidden="true">{tool.icon}</span>
+          <h3 class="text-lg font-semibold">{tool.title}</h3>
+          <p class="text-sm text-on-surface-variant">{tool.body}</p>
+        </a>
+      ))}
+    </div>
   </main>
 </BaseLayout>

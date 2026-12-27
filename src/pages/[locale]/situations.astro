@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { useTranslations, isLocale, type Locale, defaultLocale } from '../../i18n/ui.js';
-import { listSituations } from '../../lib/content.js';
+import { listSituations, listFlashcardDecks } from '../../lib/content.js';
 import { createDbClient } from '../../lib/db.js';
 
 export const prerender = false;
@@ -12,6 +12,12 @@ const t = useTranslations(locale);
 
 const db = createDbClient(Astro.locals.runtime?.env?.DB);
 const situations = db ? await listSituations(db) : [];
+// A tile opens the lesson whose slug is its title; its count is that deck's size.
+const decks = db ? await listFlashcardDecks(db) : [];
+const tiles = situations.map((item) => {
+  const slug = item.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  return { ...item, slug, phrases: decks.find((deck) => deck.slug === slug)?.cards.length ?? 0 };
+});
 ---
 <BaseLayout locale={locale} titleKey="situations.title" activeTab="situations">
   <main class="max-w-[1200px] mx-auto px-container-margin pt-8">
@@ -20,38 +26,19 @@ const situations = db ? await listSituations(db) : [];
       <p class="font-body-md text-body-md text-on-surface-variant max-w-xl">{t('situations.subtitle')}</p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-12">
-      <div class="md:col-span-2 relative h-64 rounded-3xl overflow-hidden premium-shadow group cursor-pointer transition-transform duration-500 hover:scale-[1.01]">
-        <div class="absolute inset-0 z-10 bg-gradient-to-t from-primary/90 to-transparent"></div>
-        <div class="absolute inset-0 z-0 bg-surface-container-high"></div>
-        <div class="absolute bottom-0 left-0 z-20 p-8">
-          <span class="inline-block px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full font-label-sm text-label-sm mb-3">{t('situations.challenge.badge')}</span>
-          <h3 class="font-headline-md text-headline-md text-white mb-2">{t('situations.challenge.title')}</h3>
-          <p class="text-white/80 font-body-md text-body-md">{t('situations.challenge.sub')}</p>
-        </div>
-      </div>
-      <div class="bg-primary-container text-on-primary-container rounded-3xl p-8 premium-shadow flex flex-col justify-between">
-        <div>
-          <h4 class="font-headline-md text-headline-md mb-2">{t('situations.streak')}</h4>
-          <p class="opacity-90 font-body-md text-body-md">{t('situations.streak.body')}</p>
-        </div>
-        <div class="flex items-end justify-between">
-          <span class="text-5xl font-bold">5</span>
-          <div class="w-12 h-12 bg-secondary-container rounded-full flex items-center justify-center"><span class="material-symbols-outlined text-on-secondary-container">bolt</span></div>
-        </div>
-      </div>
-    </div>
-
     <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter pb-4">
-      {situations.map((item) => (
-        <button type="button" class="group bg-surface-container-lowest rounded-[24px] p-6 premium-shadow border border-outline-variant/30 transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col items-center text-center w-full">
-          <div class="w-16 h-16 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-4 transition-colors group-hover:bg-primary group-hover:text-white">
-            <span class="material-symbols-outlined text-3xl">{item.icon}</span>
-          </div>
-          <h3 class="font-headline-md text-[18px] text-on-surface mb-1">{item.title}</h3>
-          <p class="font-label-sm text-label-sm text-on-surface-variant">{item.moduleCount} {t('situations.modules')}</p>
-        </button>
-      ))}
+      {tiles.map((item) => {
+        const Tile = item.phrases ? 'a' : 'div';
+        return (
+          <Tile href={item.phrases ? `/${locale}/lessons/${item.slug}` : undefined} class="bg-surface-container-lowest rounded-[24px] p-6 premium-shadow border border-outline-variant/30 transition-transform active:scale-95 flex flex-col items-center text-center w-full">
+            <div class="w-16 h-16 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-4">
+              <span class="material-symbols-outlined text-3xl" aria-hidden="true">{item.icon}</span>
+            </div>
+            <h3 class="font-headline-md text-[18px] text-on-surface mb-1">{item.title}</h3>
+            {item.phrases > 0 && <p class="font-label-sm text-label-sm text-on-surface-variant">{t('situations.phrases', { n: item.phrases })}</p>}
+          </Tile>
+        );
+      })}
     </div>
   </main>
 </BaseLayout>

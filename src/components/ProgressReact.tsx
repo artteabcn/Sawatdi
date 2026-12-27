@@ -1,41 +1,32 @@
 import { useStore } from '@nanostores/react';
-import { completedCount, averageScore, progress } from '../stores/progress.js';
-import { useEffect } from 'react';
+import { completedCount, averageScore, currentStreak, progress } from '../stores/progress.js';
+import { useTranslations, type Locale } from '../i18n/ui.js';
 
-export default function ProgressIsland() {
+interface ProgressProps {
+  locale: Locale;
+}
+
+export default function ProgressIsland({ locale }: ProgressProps) {
+  const t = useTranslations(locale);
   const done = useStore(completedCount);
   const avg = useStore(averageScore);
   const state = useStore(progress);
 
-  // Keep store live-bound to localStorage mutations from other tabs.
-  useEffect(() => {
-    function onStorage(e: StorageEvent) {
-      if (e.key === 'sawatdi:progress' && e.newValue) {
-        try { progress.set(JSON.parse(e.newValue)); } catch { /* ignore */ }
-      }
-    }
-    window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
-  }, []);
+  const stats = [
+    { label: t('progress.streak'), value: currentStreak(state) },
+    { label: t('progress.lessons'), value: done },
+    { label: t('progress.quizzes'), value: state.quizzes.length },
+    { label: t('progress.avg'), value: `${avg}%` }
+  ];
 
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-      <div className="card text-center">
-        <p className="text-xs uppercase tracking-wide text-on-surface/60">Completed</p>
-        <p className="text-2xl font-bold">{done}</p>
-      </div>
-      <div className="card text-center">
-        <p className="text-xs uppercase tracking-wide text-on-surface/60">Avg score</p>
-        <p className="text-2xl font-bold">{avg}%</p>
-      </div>
-      <div className="card text-center">
-        <p className="text-xs uppercase tracking-wide text-on-surface/60">Quizzes taken</p>
-        <p className="text-2xl font-bold">{state.quizzes.length}</p>
-      </div>
-      <div className="card text-center">
-        <p className="text-xs uppercase tracking-wide text-on-surface/60">Day streak</p>
-        <p className="text-2xl font-bold">{state.streakDays}</p>
-      </div>
-    </div>
+    <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      {stats.map((stat) => (
+        <div key={stat.label} className="card flex flex-col-reverse text-center">
+          <dt className="text-xs uppercase tracking-wide text-on-surface-variant">{stat.label}</dt>
+          <dd className="text-2xl font-bold">{stat.value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }

@@ -1,3 +1,4 @@
+import { markLessonComplete, recordQuiz } from '../stores/progress.js';
 import SpeakButton from './SpeakButton.js';
 import { useMemo, useState } from 'react';
 import { useTranslations, type Locale } from '../i18n/ui.js';
@@ -14,6 +15,7 @@ export type QuizQuestion = {
 
 interface QuizRunnerProps {
   locale: Locale;
+  slug: string;
   questions: QuizQuestion[];
 }
 
@@ -21,7 +23,7 @@ function normalizeValue(value: string): string {
   return value.trim().toLowerCase();
 }
 
-export default function QuizRunner({ locale, questions }: QuizRunnerProps) {
+export default function QuizRunner({ locale, slug, questions }: QuizRunnerProps) {
   const t = useTranslations(locale);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selected, setSelected] = useState('');
@@ -59,6 +61,9 @@ export default function QuizRunner({ locale, questions }: QuizRunnerProps) {
   const handleNext = () => {
     if (currentIndex + 1 >= questions.length) {
       setFinished(true);
+      recordQuiz({ slug, correct: correctCount, total: questions.length, takenAt: new Date().toISOString() });
+      const score = Math.round((correctCount / questions.length) * 100);
+      if (score >= 70) markLessonComplete(slug, score);
       return;
     }
     setCurrentIndex((index) => index + 1);

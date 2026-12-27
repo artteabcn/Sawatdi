@@ -34,6 +34,6 @@ const cards: FlashcardItem[] = deck.cards;
         {t('action.seeAll')}
       </a>
     </div>
-    <FlashcardDeck client:load locale={locale} deck={slugLabel(deck.slug)} cards={cards} />
+    <FlashcardDeck client:load locale={locale} deck={slugLabel(deck.slug)} slug={deck.slug} cards={cards} />
   </main>
 </BaseLayout>

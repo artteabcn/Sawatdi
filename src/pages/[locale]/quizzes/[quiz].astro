@@ -32,6 +32,6 @@ if (!quiz) {
       </a>
     </div>
 
-    <QuizRunner client:load locale={locale} questions={quiz.questions} />
+    <QuizRunner client:load locale={locale} slug={quiz.slug} questions={quiz.questions} />
   </main>
 </BaseLayout>

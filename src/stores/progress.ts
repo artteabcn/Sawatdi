@@ -1,5 +1,6 @@
 import { atom, computed } from 'nanostores';
-import type { LessonProgress, CardSchedulingState, QuizResult } from '../types/index.js';
+import type { LessonProgress, CardSchedulingState, QuizResult, ReviewRating } from '../types/index.js';
+import { schedule } from '../services/srs.js';
 
 const STORAGE_KEY = 'sawatdi:progress';
 
@@ -34,18 +35,34 @@ function persist(state: ProgressState): void {
   }
 }
 
+// The visitor's own calendar date, not UTC, so a streak follows their days.
 function today(): string {
-  return new Date().toISOString().slice(0, 10);
+  return new Intl.DateTimeFormat('en-CA').format(new Date());
+}
+
+function daysSince(date: string): number {
+  return Math.round((Date.parse(today()) - Date.parse(date)) / 86_400_000);
+}
+
+/** The streak as it stands now: a missed day resets it. */
+export function currentStreak(state: ProgressState): number {
+  return state.lastActiveDate && daysSince(state.lastActiveDate) <= 1 ? state.streakDays : 0;
+}
+
+function touched(state: ProgressState): ProgressState {
+  return { ...state, streakDays: bumpStreak(state), lastActiveDate: today() };
+}
+
+export function rateCard(key: string, rating: ReviewRating): void {
+  const state = progress.get();
+  persist(touched({ ...state, cards: { ...state.cards, [key]: schedule(state.cards[key], rating) } }));
 }
 
 export function markLessonComplete(slug: string, score: number): void {
   const state = progress.get();
   const prev = state.lessons[slug];
-  const streak = state.lastActiveDate === today() ? state.streakDays : bumpStreak(state);
   persist({
-    ...state,
-    streakDays: streak,
-    lastActiveDate: today(),
+    ...touched(state),
     lessons: {
       ...state.lessons,
       [slug]: {
@@ -61,8 +78,7 @@ export function markLessonComplete(slug: string, score: number): void {
 function bumpStreak(state: ProgressState): number {
   const last = state.lastActiveDate;
   if (!last) return 1;
-  const ms = Date.now() - new Date(last).getTime();
-  const days = Math.floor(ms / 86_400_000);
+  const days = daysSince(last);
   if (days === 1) return state.streakDays + 1;
   if (days === 0) return state.streakDays || 1;
   return 1;
@@ -70,7 +86,7 @@ function bumpStreak(state: ProgressState): number {
 
 export function recordQuiz(result: QuizResult): void {
   const state = progress.get();
-  persist({ ...state, quizzes: [result, ...state.quizzes].slice(0, 50) });
+  persist({ ...touched(state), quizzes: [result, ...state.quizzes].slice(0, 50) });
 }
 
 export const completedCount = computed(progress, (s) =>
