@@ -14,7 +14,7 @@
 </head>
 <body>
 <h1>Sawatdi (Sawasdee Companion)</h1>
-<nav><a href="#infra">Infrastructure</a><a href="#content">Content</a><a href="#test">Testing</a><a href="#gotchas">Gotchas</a><a href="#open">Open items</a></nav>
+<nav><a href="#infra">Infrastructure</a><a href="#content">Content</a><a href="#features">Features</a> <a href="#test">Testing</a><a href="#gotchas">Gotchas</a><a href="#open">Open items</a></nav>
 <p>Thai-learning app. Astro 5, React islands, Tailwind, Drizzle + Cloudflare D1, on Cloudflare Pages. Locales: en, fr, de. Lesson content is English only. Updated 2026-12-27.</p>
 
 <h2 id="infra">Infrastructure and deploy</h2>
@@ -30,6 +30,14 @@
 <h2 id="content">Content</h2>
 <p>Lessons, flashcard decks, quizzes and situations live in D1 and are edited at <code>/en/admin</code>. A lesson links to the deck and quiz with the <em>same slug</em>. <code>migrations/0003_add_lessons.sql</code> adds 18 lessons (305 entries) written from the owner's screenshots; romanisation and meanings have not been checked by a Thai speaker.</p>
 
+<h2 id="features">Features and behaviour</h2>
+<ul>
+<li><b>Menu:</b> header button opens a native popover (<code>SideMenu.astro</code>) with every section.</li>
+<li><b>Audio:</b> Web Speech API with the device's Thai voice (<code>services/audio.ts</code>); shows a notice if there is none. Lesson table cells that are pure Thai get a button.</li>
+<li><b>Situations:</b> each tile opens the lesson whose slug matches the tile title (migration 0005). Renaming a situation breaks its link.</li>
+<li><b>Progress:</b> stored in this browser only (<code>sawatdi:progress</code>). A quiz score of 70% completes its lesson. Flashcard ratings schedule reviews; due cards appear on Practice.</li>
+<li><b>Photo reader:</b> tesseract.js runs on the device; files are copied to <code>public/ocr</code> by <code>prebuild</code> (not in git, not precached). Meanings come from flashcards and are English only. "Open in Google Translate" sends the text to Google only when tapped.</li>
+</ul>
 <h2 id="test">Testing</h2>
 <p><code>npm run test:e2e</code> builds, seeds a throwaway local D1 and runs Playwright in Edge, desktop and phone, with axe checks.</p>
 
