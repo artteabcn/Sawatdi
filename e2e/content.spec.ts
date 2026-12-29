@@ -41,7 +41,8 @@ test('a correct quiz answer counts towards the score', async ({ page }) => {
     const prompt = (await page.locator('h2').innerText()).trim();
     const thai = Object.keys(meanings).find((w) => prompt === `What does ${w} mean?`);
     const answer = thai ? meanings[thai] : Object.keys(meanings).find((w) => prompt === `How do you say "${meanings[w]}"?`);
-    await page.getByRole('button', { name: answer, exact: true }).click();
+    // A Thai answer also carries its pronunciation.
+    await page.locator('main .grid button').filter({ has: page.getByText(answer!, { exact: true }) }).click();
     await page.getByRole('button', { name: /check/i }).click();
     await page.getByRole('button', { name: /next/i }).click();
   }

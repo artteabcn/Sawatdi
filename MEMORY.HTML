@@ -36,6 +36,7 @@
 <li><b>Search:</b> home page box (<code>SearchBox.tsx</code>) over lessons and flashcard phrases from <code>/api/search</code>; ignores romanisation accents. Meanings are English, so French and German words only match lesson text that has them.</li>
 <li><b>Accounts:</b> email and password (PBKDF2, 10 wrong tries per 15 minutes) and Google. The Google button shows only when Pages secrets <code>GOOGLE_CLIENT_ID</code> and <code>GOOGLE_CLIENT_SECRET</code> exist; redirect URI <code>https://sawatdi.pages.dev/api/auth/google-callback</code>. The Google account matching secret <code>ADMIN_EMAIL</code> becomes admin. No password reset yet (needs an email sender). Demo accounts are disabled (migration 0006).</li>
 <li><b>Account data:</b> progress merges both ways through <code>/api/progress</code>; signing out clears the device.</li>
+<li><b>About:</b> says the app is free, from arkadya.tech, with the WhatsApp, LINE and email published there.</li>
 <li><b>Menu:</b> header button opens a native popover (<code>SideMenu.astro</code>) with every section.</li>
 <li><b>Audio:</b> Web Speech API with the device's Thai voice (<code>services/audio.ts</code>); shows a notice if there is none. Lesson table cells that are pure Thai get a button.</li>
 <li><b>Situations:</b> each tile opens the lesson whose slug matches the tile title (migration 0005). Renaming a situation breaks its link.</li>

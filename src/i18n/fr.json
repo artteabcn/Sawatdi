@@ -157,7 +157,7 @@
   "notfound.title": "Page introuvable",
   "notfound.body": "La page que vous cherchez s'est égarée.",
   "notfound.home": "Retour à l'accueil",
-  "about.title": "À propos",
+  "about.title": "À propos de l'appli",
   "about.body": "Sawasdee Companion est un compagnon orienté pratique pour apprendre le thaï parlé et écrit. Il combine de courtes leçons avec des flashcards à répétition espacée et des quiz — le tout utilisable hors-ligne comme PWA installée.",
   "about.progress": "Votre progression",
   "about.progressNote": "Enregistrés sur cet appareil, et sur votre compte si vous êtes connecté.",
@@ -235,5 +235,8 @@
   "home.next.start": "Commencer ici",
   "home.next.label": "Prochaine leçon",
   "home.next.progress": "{done} leçons terminées sur {total}",
-  "home.next.all": "Toutes les leçons terminées"
+  "home.next.all": "Toutes les leçons terminées",
+  "about.free": "Sawasdee Companion est gratuit.",
+  "about.by": "Proposé par",
+  "about.contact": "Nous contacter"
 }

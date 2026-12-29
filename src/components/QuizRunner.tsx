@@ -17,13 +17,15 @@ interface QuizRunnerProps {
   locale: Locale;
   slug: string;
   questions: QuizQuestion[];
+  /** Pronunciation of each Thai word that appears. */
+  say: Record<string, string>;
 }
 
 function normalizeValue(value: string): string {
   return value.trim().toLowerCase();
 }
 
-export default function QuizRunner({ locale, slug, questions }: QuizRunnerProps) {
+export default function QuizRunner({ locale, slug, questions, say }: QuizRunnerProps) {
   const t = useTranslations(locale);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selected, setSelected] = useState('');
@@ -47,6 +49,9 @@ export default function QuizRunner({ locale, slug, questions }: QuizRunnerProps)
   // answer is offered only after checking.
   const thai = /[\u0E00-\u0E7F][\u0E00-\u0E7F ]*/;
   const spoken = current.prompt.match(thai)?.[0] ?? (submitted ? current.answer.match(thai)?.[0] : undefined);
+
+  const sound = (text: string): string | undefined => say[text.match(thai)?.[0].trim() ?? ''];
+  const prompted = sound(current.prompt);
 
   const progressLabel = `${currentIndex + 1} / ${questions.length}`;
 
@@ -95,6 +100,7 @@ export default function QuizRunner({ locale, slug, questions }: QuizRunnerProps)
             <div>
               <p className="text-sm uppercase tracking-[0.25em] text-on-surface-variant">{t('quizzes.title')}</p>
               <h2 className="mt-2 text-3xl font-bold text-on-surface">{current.prompt}</h2>
+              {prompted ? <p className="mt-2 text-lg text-on-surface-variant">{prompted}</p> : null}
               {spoken ? <div className="mt-2"><SpeakButton locale={locale} text={spoken.trim()} /></div> : null}
               {current.promptThai ? <p className="mt-2 text-sm text-on-surface-variant">{current.promptThai}</p> : null}
             </div>
@@ -116,7 +122,8 @@ export default function QuizRunner({ locale, slug, questions }: QuizRunnerProps)
                     } ${submitted ? 'opacity-70 cursor-not-allowed' : 'hover:border-primary/70'} `}
                     disabled={submitted}
                   >
-                    {option}
+                    <span className="block">{option}</span>
+                    {sound(option) ? <span className="block text-sm text-on-surface-variant">{sound(option)}</span> : null}
                   </button>
                 ))}
               </div>

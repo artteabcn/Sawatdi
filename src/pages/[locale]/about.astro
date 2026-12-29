@@ -9,11 +9,36 @@ export function getStaticPaths() {
 
 const { locale } = Astro.params as { locale: Locale };
 const t = useTranslations(locale);
+
+// As published on arkadya.tech.
+const contacts = [
+  { name: 'WhatsApp', value: '+66 88 687 5964', href: 'https://wa.me/66886875964', icon: 'chat' },
+  { name: 'LINE', value: '@214pkngv', href: 'https://line.me/R/ti/p/@214pkngv', icon: 'forum' },
+  { name: 'Email', value: 'hello@arkadya.tech', href: 'mailto:hello@arkadya.tech', icon: 'mail' }
+];
 ---
 <BaseLayout locale={locale} titleKey="about.title" activeTab="home">
   <main class="max-w-[768px] mx-auto px-container-margin pt-8">
     <h2 class="font-headline-lg text-headline-lg font-bold text-on-surface mb-4">{t('about.title')}</h2>
     <p class="font-body-md text-body-md text-on-surface-variant mb-8 max-w-prose">{t('about.body')}</p>
+    <div class="card mb-8">
+      <p class="text-lg font-semibold">{t('about.free')}</p>
+      <p class="mt-1 text-sm text-on-surface-variant">
+        {t('about.by')} <a class="font-semibold underline" href="https://arkadya.tech" target="_blank" rel="noopener">arkadya.tech</a>
+      </p>
+      <h3 class="mt-5 text-sm font-semibold">{t('about.contact')}</h3>
+      <ul class="mt-2 space-y-2">
+        {contacts.map((contact) => (
+          <li>
+            <a href={contact.href} target="_blank" rel="noopener" class="flex min-h-[44px] items-center gap-3 rounded-xl bg-primary/10 px-4 py-2">
+              <span class="material-symbols-outlined" aria-hidden="true">{contact.icon}</span>
+              <span class="font-semibold">{contact.name}</span>
+              <span class="ml-auto break-all text-right text-sm">{contact.value}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
     <h3 class="font-headline-md text-headline-md font-semibold text-on-surface mb-2">{t('about.progress')}</h3>
     <p class="font-label-sm text-label-sm text-on-surface-variant mb-4">{t('about.progressNote')}</p>
     <ProgressReact client:only="react" locale={locale} />

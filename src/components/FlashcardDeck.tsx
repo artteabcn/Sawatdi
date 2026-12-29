@@ -90,6 +90,7 @@ export default function FlashcardDeck({ locale, deck, slug, cards: allCards }: F
                 <h2 className="text-3xl font-bold text-on-surface">{current.front}</h2>
                 <SpeakButton locale={locale} text={current.front} />
               </div>
+              {current.phonetic && <p className="mt-2 text-lg text-on-surface-variant">{current.phonetic}</p>}
             </div>
             <button
               type="button"
@@ -104,7 +105,6 @@ export default function FlashcardDeck({ locale, deck, slug, cards: allCards }: F
             <div className="space-y-4">
               <div className="rounded-3xl bg-background p-6 shadow-sm border border-outline-variant/20">
                 <p className="text-lg font-semibold text-primary">{current.back}</p>
-                {current.phonetic && <p className="mt-2 text-sm text-on-surface-variant">{current.phonetic}</p>}
               </div>
               {current.examples?.length ? (
                 <div className="space-y-2 rounded-3xl bg-surface p-4 border border-outline-variant/20">

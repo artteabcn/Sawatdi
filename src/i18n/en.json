@@ -157,7 +157,7 @@
   "notfound.title": "Page not found",
   "notfound.body": "The page you wanted has wandered off.",
   "notfound.home": "Back home",
-  "about.title": "About",
+  "about.title": "About the app",
   "about.body": "Sawasdee Companion is a practice-first companion for learners of spoken and written Thai. It pairs compact lessons with spaced-repetition flashcards and quick quizzes — all offline-ready as an installed PWA.",
   "about.progress": "Your progress",
   "about.progressNote": "Stored on this device, and in your account when you sign in.",
@@ -235,5 +235,8 @@
   "home.next.start": "Start here",
   "home.next.label": "Next Lesson",
   "home.next.progress": "{done} of {total} lessons completed",
-  "home.next.all": "All lessons completed"
+  "home.next.all": "All lessons completed",
+  "about.free": "Sawasdee Companion is free to use.",
+  "about.by": "Brought to you by",
+  "about.contact": "Contact us"
 }
