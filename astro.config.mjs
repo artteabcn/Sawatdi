@@ -43,6 +43,10 @@ export default defineConfig({
         // Pages come from the network, so a new version shows at once; the copy is for offline.
         navigateFallback: null,
         runtimeCaching: [{
+          urlPattern: ({ url }) => url.pathname === '/dictionary.json',
+          handler: 'StaleWhileRevalidate',
+          options: { cacheName: 'dictionary' }
+        }, {
           urlPattern: ({ request, url }) => request.mode === 'navigate' && !url.pathname.startsWith('/api/'),
           handler: 'NetworkFirst',
           options: { cacheName: 'pages', expiration: { maxEntries: 60 } }

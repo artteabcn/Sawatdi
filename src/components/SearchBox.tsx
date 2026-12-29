@@ -1,4 +1,6 @@
-import { useRef, useState } from 'react';
+import { useDeferredValue, useMemo, useRef, useState } from 'react';
+import { loadDictionary, lookUp } from '../lib/dictionary.js';
+import type { Vocab } from '../lib/thai.js';
 import SpeakButton from './SpeakButton.js';
 import { search, type SearchIndex } from '../lib/search.js';
 import { localePath, useTranslations, type Locale } from '../i18n/ui.js';
@@ -9,6 +11,7 @@ interface SearchBoxProps {
 
 const LESSON_LIMIT = 5;
 const PHRASE_LIMIT = 20;
+const WORD_LIMIT = 15;
 
 export default function SearchBox({ locale }: SearchBoxProps) {
   const t = useTranslations(locale);
@@ -16,8 +19,12 @@ export default function SearchBox({ locale }: SearchBoxProps) {
   const [index, setIndex] = useState<SearchIndex>();
   const [failed, setFailed] = useState(false);
   const loading = useRef(false);
+  const [dictionary, setDictionary] = useState<Vocab[]>();
+  const typed = useDeferredValue(query);
 
   async function load(): Promise<void> {
+    // If it fails, lessons and phrases still work; the next keystroke tries again.
+    if (!dictionary) loadDictionary().then(setDictionary, () => {});
     if (index || loading.current) return;
     loading.current = true;
     setFailed(false);
@@ -33,7 +40,12 @@ export default function SearchBox({ locale }: SearchBoxProps) {
   }
 
   const found = index ? search(index, query) : undefined;
-  const total = found ? found.lessons.length + found.phrases.length : 0;
+  const words = useMemo(() => {
+    if (!dictionary) return [];
+    const taught = new Set(found?.phrases.map((p) => p.thai));
+    return lookUp(dictionary, typed, WORD_LIMIT).filter((w) => !taught.has(w.thai));
+  }, [dictionary, typed, index]);
+  const total = found ? found.lessons.length + found.phrases.length + words.length : 0;
   const lessonHref = (slug: string): string => localePath(locale, `/lessons/${slug}`);
 
   return (
@@ -95,6 +107,31 @@ export default function SearchBox({ locale }: SearchBoxProps) {
               ))}
             </ul>
           ) : null}
+          {words.length > 0 ? (
+            <section aria-label={t('search.dictionary')}>
+              <h3 className="mb-2 px-1 text-sm font-semibold">{t('search.dictionary')}</h3>
+              <ul className="card divide-y divide-outline-variant/40">
+                {words.map((word) => (
+                  <li key={word.thai} className="flex items-center gap-3 py-2">
+                    <span className="min-w-0 flex-1">
+                      <span lang="th" className="block font-thai text-lg font-bold">{word.thai}</span>
+                      <span className="block text-xs text-on-surface-variant">{word.phonetic}</span>
+                      <span lang="en" className="block break-words text-sm">{word.meaning}</span>
+                    </span>
+                    <SpeakButton locale={locale} text={word.thai} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+          <a
+            className="inline-flex min-h-[44px] items-center px-1 text-sm underline"
+            target="_blank"
+            rel="noopener noreferrer"
+            href={`https://translate.google.com/?sl=auto&tl=${/[\u0E00-\u0E7F]/.test(query) ? locale : 'th'}&op=translate&text=${encodeURIComponent(query.trim())}`}
+          >
+            {t('search.translate')}
+          </a>
         </div>
       ) : null}
     </div>

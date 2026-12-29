@@ -20,7 +20,9 @@ export function tidyThai(text: string): string {
 /** Split Thai text into words, preferring the longest word the lessons teach. */
 export function splitWords(text: string, vocab: Vocab[]): Word[] {
   const known = new Map(vocab.map((v) => [v.thai.replace(/\s/g, ''), v]));
-  const longest = Math.max(0, ...[...known.keys()].map((k) => k.length));
+  // Longer entries are sayings, and trying every length would be slow.
+  let longest = 0;
+  for (const key of known.keys()) longest = Math.max(longest, Math.min(key.length, 30));
   const segmenter = new Intl.Segmenter('th', { granularity: 'word' });
   const words: Word[] = [];
 

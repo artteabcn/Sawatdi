@@ -21,7 +21,7 @@ test('finds lessons, says when nothing matches, and clears', async ({ page }) =>
   expect(violations.map((v) => `${v.id}: ${v.nodes[0]?.target}`)).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
   await box.fill('zzzz');
-  await expect(page.getByRole('status')).toContainText('Nichts gefunden');
+  await expect(page.getByRole('status')).toContainText(/nichts gefunden/i);
   await box.fill('');
   await expect(page.getByRole('status')).toHaveCount(0);
 });

@@ -10,6 +10,7 @@
     "/registerSW.js",
     "/workbox-*",
     "/manifest.webmanifest",
+    "/dictionary.json",
     "/robots.txt",
     "/sitemap-*",
     "/*.png",

@@ -39,6 +39,11 @@ const contacts = [
         ))}
       </ul>
     </div>
+    <p class="mb-8 text-sm text-on-surface-variant">
+      {t('about.dictionary')} <a class="underline" href="https://en.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a>
+      (<a class="underline" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>),
+      <a class="underline" href="https://kaikki.org" target="_blank" rel="noopener">kaikki.org</a>.
+    </p>
     <h3 class="font-headline-md text-headline-md font-semibold text-on-surface mb-2">{t('about.progress')}</h3>
     <p class="font-label-sm text-label-sm text-on-surface-variant mb-4">{t('about.progressNote')}</p>
     <ProgressReact client:only="react" locale={locale} />

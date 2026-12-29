@@ -210,7 +210,7 @@
   "ocr.found": "Text found",
   "ocr.translate": "Open in Google Translate",
   "ocr.wordbyword": "Word by word",
-  "ocr.unknown": "not in your lessons",
+  "ocr.unknown": "not in the dictionary",
   "install.button": "Install app",
   "install.title": "Install Sawasdee",
   "install.body": "Open it from your home screen, like any app.",
@@ -219,7 +219,7 @@
   "install.manual": "Open your browser's menu and choose “Install app” or “Add to Home screen”.",
   "search.loading": "Searching…",
   "search.count": "{n} results",
-  "search.none": "Nothing found. Try another spelling or an English word.",
+  "search.none": "No match here. Try another spelling or an English word.",
   "search.failed": "Search is not available. Check your connection.",
   "profile.auth.google": "Continue with Google",
   "profile.auth.or": "or with email",
@@ -238,5 +238,8 @@
   "home.next.all": "All lessons completed",
   "about.free": "Sawasdee Companion is free to use.",
   "about.by": "Brought to you by",
-  "about.contact": "Contact us"
+  "about.contact": "Contact us",
+  "search.dictionary": "Dictionary",
+  "search.translate": "Translate with Google",
+  "about.dictionary": "The general dictionary comes from"
 }

@@ -1,4 +1,5 @@
-import { useState, type ChangeEvent } from 'react';
+import { useMemo, useState, type ChangeEvent } from 'react';
+import { loadDictionary } from '../lib/dictionary.js';
 import SpeakButton from './SpeakButton.js';
 import { splitWords, tidyThai, type Vocab } from '../lib/thai.js';
 import { useTranslations, type Locale } from '../i18n/ui.js';
@@ -48,6 +49,7 @@ export default function OcrReader({ locale, vocab }: OcrReaderProps) {
   const t = useTranslations(locale);
   const [state, setState] = useState<State>({ step: 'idle' });
   const [preview, setPreview] = useState('');
+  const [dictionary, setDictionary] = useState<Vocab[]>([]);
 
   async function onPick(event: ChangeEvent<HTMLInputElement>): Promise<void> {
     const file = event.target.files?.[0];
@@ -56,7 +58,12 @@ export default function OcrReader({ locale, vocab }: OcrReaderProps) {
     setPreview(URL.createObjectURL(file));
     setState({ step: 'reading', percent: 0 });
     try {
-      const text = await readThai(file, (percent) => setState({ step: 'reading', percent }));
+      // Without the dictionary, words from the lessons are still explained.
+      const [text, entries] = await Promise.all([
+        readThai(file, (percent) => setState({ step: 'reading', percent })),
+        loadDictionary().catch((): Vocab[] => [])
+      ]);
+      setDictionary(entries);
       setState({ step: 'done', text });
     } catch {
       setState({ step: 'failed' });
@@ -64,7 +71,9 @@ export default function OcrReader({ locale, vocab }: OcrReaderProps) {
   }
 
   const busy = state.step === 'reading';
-  const words = state.step === 'done' ? splitWords(state.text, vocab) : [];
+  const found = state.step === 'done' ? state.text : '';
+  // Lessons come last, so their wording wins over the dictionary's.
+  const words = useMemo(() => splitWords(found, [...dictionary, ...vocab]), [found, dictionary, vocab]);
   const picker = (label: string, icon: string, camera: boolean, style: string) => (
     <label className={`flex min-h-[52px] cursor-pointer items-center justify-center gap-2 rounded-full px-5 font-semibold transition-transform active:scale-95 focus-within:ring-2 focus-within:ring-primary ${style} ${busy ? 'pointer-events-none opacity-50' : ''}`}>
       <span className="material-symbols-outlined" aria-hidden="true">{icon}</span>

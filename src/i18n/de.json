@@ -210,7 +210,7 @@
   "ocr.found": "Gefundener Text",
   "ocr.translate": "In Google Übersetzer öffnen",
   "ocr.wordbyword": "Wort für Wort",
-  "ocr.unknown": "nicht in deinen Lektionen",
+  "ocr.unknown": "nicht im Wörterbuch",
   "install.button": "App installieren",
   "install.title": "Sawasdee installieren",
   "install.body": "Öffne sie vom Startbildschirm, wie jede App.",
@@ -219,7 +219,7 @@
   "install.manual": "Öffne das Browsermenü und wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“.",
   "search.loading": "Suche…",
   "search.count": "{n} Treffer",
-  "search.none": "Nichts gefunden. Versuche eine andere Schreibweise oder ein englisches Wort.",
+  "search.none": "Hier nichts gefunden. Versuche eine andere Schreibweise oder ein englisches Wort.",
   "search.failed": "Suche nicht verfügbar. Prüfe die Verbindung.",
   "profile.auth.google": "Mit Google fortfahren",
   "profile.auth.or": "oder per E-Mail",
@@ -238,5 +238,8 @@
   "home.next.all": "Alle Lektionen abgeschlossen",
   "about.free": "Sawasdee Companion ist kostenlos.",
   "about.by": "Ein Angebot von",
-  "about.contact": "Kontakt"
+  "about.contact": "Kontakt",
+  "search.dictionary": "Wörterbuch (Englisch)",
+  "search.translate": "Mit Google übersetzen",
+  "about.dictionary": "Das allgemeine Wörterbuch stammt von"
 }
