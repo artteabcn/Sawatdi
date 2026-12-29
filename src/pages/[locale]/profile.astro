@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AuthPanel from '../../components/AuthPanel.tsx';
+import ProgressReact from '../../components/ProgressReact.tsx';
+import DueCards from '../../components/DueCards.tsx';
 import TodoList from '../../components/TodoList.tsx';
 import { type Locale, locales } from '../../i18n/ui.js';
 
@@ -13,6 +15,10 @@ const { locale } = Astro.params as { locale: Locale };
 <BaseLayout locale={locale} titleKey="nav.profile" activeTab="profile">
   <main class="pt-8 px-container-margin max-w-[1200px] mx-auto">
     <AuthPanel client:load locale={locale} />
+    <div class="mb-8 space-y-4">
+      <ProgressReact client:only="react" locale={locale} />
+      <DueCards client:only="react" locale={locale} />
+    </div>
     <TodoList client:load locale={locale} />
   </main>
 </BaseLayout>

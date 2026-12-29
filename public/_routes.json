@@ -3,5 +3,16 @@
   "include": [
     "/*"
   ],
-  "exclude": []
+  "exclude": [
+    "/_astro/*",
+    "/ocr/*",
+    "/sw.js",
+    "/registerSW.js",
+    "/workbox-*",
+    "/manifest.webmanifest",
+    "/robots.txt",
+    "/sitemap-*",
+    "/*.png",
+    "/*.svg"
+  ]
 }

@@ -20,6 +20,7 @@
     "@astrojs/sitemap": "^3.2.0",
     "@astrojs/tailwind": "^6.0.2",
     "@cloudflare/workers-types": "^4.20260702.1",
+    "@hookform/resolvers": "^7.0.38",
     "@nanostores/react": "^0.8.4",
     "@tesseract.js-data/tha": "^1.0.0",
     "@vite-pwa/astro": "^1.2.0",
@@ -30,7 +31,9 @@
     "nanostores": "^0.10.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "tesseract.js": "^7.0.0"
+    "react-hook-form": "^7.94.0",
+    "tesseract.js": "^7.0.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",

@@ -16,4 +16,5 @@ export type CardSchedulingState = {
   due: number;      // epoch ms
   reps: number;
   lapses: number;
+  reviewedAt?: number;
 };

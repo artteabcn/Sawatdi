@@ -5,6 +5,8 @@ const port = 8799;
 const state = '.wrangler/e2e-state';
 
 export default defineConfig({
+  // Long journeys (every lesson, two devices) need more than the default 30 seconds.
+  timeout: 90_000,
   testDir: './e2e',
   use: { baseURL: `http://127.0.0.1:${port}` },
   projects: [

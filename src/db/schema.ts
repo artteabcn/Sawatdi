@@ -7,6 +7,7 @@ export const usersTable = sqliteTable('users', {
   displayName: text('display_name').notNull(),
   role: text('role', { enum: ['user', 'admin'] }).notNull().default('user'),
   locale: text('locale').notNull().default('en'),
+  googleSub: text('google_sub').unique(),
   createdAt: text('created_at').notNull(),
   updatedAt: text('updated_at').notNull()
 });
@@ -70,6 +71,20 @@ export const situationsTable = sqliteTable('situations', {
   title: text('title').notNull(),
   moduleCount: int('module_count').notNull().default(0),
   sortOrder: int('sort_order').notNull().default(0),
+  createdAt: text('created_at').notNull(),
+  updatedAt: text('updated_at').notNull()
+});
+
+export const userProgressTable = sqliteTable('user_progress', {
+  userId: text('user_id').primaryKey(),
+  data: text('data').notNull(),
+  createdAt: text('created_at').notNull(),
+  updatedAt: text('updated_at').notNull()
+});
+
+export const loginAttemptsTable = sqliteTable('login_attempts', {
+  id: text('id').primaryKey(),
+  email: text('email').notNull(),
   createdAt: text('created_at').notNull(),
   updatedAt: text('updated_at').notNull()
 });

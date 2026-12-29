@@ -34,6 +34,8 @@
 <ul>
 <li><b>Install:</b> <code>InstallPrompt.tsx</code> (browser offer on Android/desktop, Safari instructions on iPhone; also in the menu). The service worker is registered in <code>BaseLayout</code>; pages are network-first.</li>
 <li><b>Search:</b> home page box (<code>SearchBox.tsx</code>) over lessons and flashcard phrases from <code>/api/search</code>; ignores romanisation accents. Meanings are English, so French and German words only match lesson text that has them.</li>
+<li><b>Accounts:</b> email and password (PBKDF2, 10 wrong tries per 15 minutes) and Google. The Google button shows only when Pages secrets <code>GOOGLE_CLIENT_ID</code> and <code>GOOGLE_CLIENT_SECRET</code> exist; redirect URI <code>https://sawatdi.pages.dev/api/auth/google-callback</code>. The Google account matching secret <code>ADMIN_EMAIL</code> becomes admin. No password reset yet (needs an email sender). Demo accounts are disabled (migration 0006).</li>
+<li><b>Account data:</b> progress merges both ways through <code>/api/progress</code>; signing out clears the device.</li>
 <li><b>Menu:</b> header button opens a native popover (<code>SideMenu.astro</code>) with every section.</li>
 <li><b>Audio:</b> Web Speech API with the device's Thai voice (<code>services/audio.ts</code>); shows a notice if there is none. Lesson table cells that are pure Thai get a button.</li>
 <li><b>Situations:</b> each tile opens the lesson whose slug matches the tile title (migration 0005). Renaming a situation breaks its link.</li>
@@ -54,7 +56,6 @@
 
 <h2 id="open">Open items</h2>
 <ul>
-<li>Seeded demo accounts in <code>src/lib/auth.ts</code> have fixed simple passwords; deferred while the owner is the only tester. Fix before sharing the site.</li>
 <li><code>migrations/0004_correct_seed_thai.sql</code> fixes the wrong Thai of the first seed (greetings, tones).</li>
 <li>Third-party screenshots were the source material; review before opening the site to others.</li>
 </ul>

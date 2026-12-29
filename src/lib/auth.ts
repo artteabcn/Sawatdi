@@ -2,6 +2,7 @@ import { and, eq, gt } from 'drizzle-orm';
 import type { APIRoute } from 'astro';
 import { sessionsTable, usersTable } from '../db/schema.js';
 import { createDbClient } from './db.js';
+import { hashPassword, sha256Hex, verifyPassword } from './password.js';
 
 export type UserRole = 'user' | 'admin';
 
@@ -43,67 +44,13 @@ function parseCookies(header: string | null): Record<string, string> {
   );
 }
 
-async function sha256Hex(value: string): Promise<string> {
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
-  return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
-}
-
-async function buildPasswordHash(password: string): Promise<string> {
-  return `sha256:${await sha256Hex(password)}`;
-}
-
-async function verifyPassword(password: string, storedHash: string): Promise<boolean> {
-  return (await buildPasswordHash(password)) === storedHash;
-}
-
 function normalizeEmail(email: string): string {
   return email.trim().toLowerCase();
 }
 
-async function ensureBootstrapUsers(db: ReturnType<typeof createDbClient>) {
-  if (!db) {
-    return;
-  }
-
-  const existing = await db.select({ id: usersTable.id }).from(usersTable).limit(1).all();
-  if (existing.length > 0) {
-    return;
-  }
-
-  const now = new Date().toISOString();
-  const seedUsers = [
-    {
-      id: 'demo-user',
-      email: 'learner@example.com',
-      passwordHash: await buildPasswordHash('demo-pass'),
-      displayName: 'Demo Learner',
-      role: 'user' as const,
-      locale: 'en',
-      createdAt: now,
-      updatedAt: now
-    },
-    {
-      id: 'demo-admin',
-      email: 'admin@example.com',
-      passwordHash: await buildPasswordHash('admin-pass'),
-      displayName: 'Demo Admin',
-      role: 'admin' as const,
-      locale: 'en',
-      createdAt: now,
-      updatedAt: now
-    }
-  ];
-
-  await db.insert(usersTable).values(seedUsers).execute();
-}
-
 export async function getDbFromContext(context: Parameters<APIRoute>[0]): Promise<ReturnType<typeof createDbClient>> {
   const runtime = context.locals?.runtime;
-  const dbClient = createDbClient(runtime?.env?.DB);
-  if (dbClient) {
-    await ensureBootstrapUsers(dbClient);
-  }
-  return dbClient;
+  return createDbClient(runtime?.env?.DB);
 }
 
 export async function createSession(context: Parameters<APIRoute>[0], user: AuthUser): Promise<AuthSessionRecord> {
@@ -165,8 +112,13 @@ export async function loginUser(context: Parameters<APIRoute>[0], email: string,
   const normalizedEmail = normalizeEmail(email);
   const users = await db.select({ id: usersTable.id, email: usersTable.email, displayName: usersTable.displayName, role: usersTable.role, locale: usersTable.locale, passwordHash: usersTable.passwordHash }).from(usersTable).where(eq(usersTable.email, normalizedEmail)).all();
   const user = users[0];
-  if (!user || !(await verifyPassword(password, user.passwordHash))) {
+  // Hash even for unknown addresses, so the timing does not reveal which exist.
+  const check = await verifyPassword(password, user?.passwordHash || 'pbkdf2:100000:00:00');
+  if (!user || !check.ok) {
     return null;
+  }
+  if (check.outdated) {
+    await db.update(usersTable).set({ passwordHash: await hashPassword(password), updatedAt: new Date().toISOString() }).where(eq(usersTable.id, user.id)).execute();
   }
 
   return {
@@ -201,7 +153,7 @@ export async function registerUser(
   const user = {
     id: crypto.randomUUID(),
     email: normalizedEmail,
-    passwordHash: await buildPasswordHash(input.password),
+    passwordHash: await hashPassword(input.password),
     displayName: input.displayName,
     role: 'user' as const,
     locale: input.locale,

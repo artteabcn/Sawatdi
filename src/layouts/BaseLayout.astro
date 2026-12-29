@@ -77,6 +77,11 @@ const alternates = locales.map((lc) => ({ lc, href: `/${lc}${here === '/' ? '' :
         } catch (e) {}
       })();
     </script>
+    <script>
+      import { syncProgress } from '../stores/progress.js';
+      // Once per full page load; later changes are sent as they happen.
+      void syncProgress();
+    </script>
   </head>
   <body class="bg-background text-on-background min-h-screen">
     <AppShell activeTab={activeTab} locale={locale}><slot /></AppShell>

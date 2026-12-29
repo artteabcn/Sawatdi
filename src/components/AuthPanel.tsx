@@ -1,4 +1,8 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { forgetProgress, syncProgress } from '../stores/progress.js';
+import { LoginSchema, SignupSchema, type AuthInput } from '../lib/validations/auth.js';
 import { type Locale, localePath, useTranslations } from '../i18n/ui.js';
 
 interface Props {
@@ -18,20 +22,24 @@ interface SessionPayload {
 export default function AuthPanel({ locale }: Props) {
   const t = useTranslations(locale);
   const [mode, setMode] = useState<'login' | 'signup'>('login');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [displayName, setDisplayName] = useState('');
   const [user, setUser] = useState<SessionPayload['user'] | null>(null);
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(true);
+  const [google, setGoogle] = useState(false);
+  const { register, handleSubmit, clearErrors, formState: { errors, isSubmitting } } = useForm<AuthInput>({
+    defaultValues: { email: '', password: '', displayName: '' },
+    resolver: zodResolver(mode === 'signup' ? SignupSchema : LoginSchema)
+  });
 
   async function loadSession() {
     setLoading(true);
     try {
       const response = await fetch('/api/auth', { method: 'GET' });
-      const payload = (await response.json()) as SessionPayload;
+      const payload = (await response.json()) as SessionPayload & { google?: boolean };
       setUser(payload.user ?? null);
-      setMessage('');
+      setGoogle(payload.google === true);
+      const failed = new URLSearchParams(window.location.search).get('auth') === 'google-failed';
+      setMessage(failed ? t('profile.auth.googleFailed') : '');
     } catch {
       setUser(null);
       setMessage(t('profile.auth.error'));
@@ -44,38 +52,35 @@ export default function AuthPanel({ locale }: Props) {
     void loadSession();
   }, [locale]);
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setLoading(true);
+  async function submit(values: AuthInput): Promise<void> {
+    setMessage('');
     try {
-      const endpoint = mode === 'signup' ? '/api/signup' : '/api/auth';
-      const body = mode === 'signup' ? { email, password, displayName, locale } : { email, password, locale };
-      const response = await fetch(endpoint, {
+      const response = await fetch(mode === 'signup' ? '/api/signup' : '/api/auth', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(body)
+        body: JSON.stringify(values)
       });
-      const payload = await response.json() as { success?: boolean; error?: string; user?: SessionPayload['user'] };
+      const payload = (await response.json()) as { success?: boolean; error?: string; user?: SessionPayload['user'] };
       if (!response.ok || !payload.success) {
-        setMessage(payload.error ?? t('profile.auth.error'));
-        setUser(null);
+        const known = ['wrong', 'taken', 'locked'].includes(payload.error ?? '');
+        setMessage(t(known ? `profile.auth.${payload.error}` : 'profile.auth.error'));
         return;
       }
+      await syncProgress();
       setUser(payload.user ?? null);
       setMessage(mode === 'signup' ? t('profile.auth.signupSuccess') : t('profile.auth.success'));
       window.dispatchEvent(new CustomEvent('sawatdi:auth-changed'));
     } catch {
       setMessage(t('profile.auth.error'));
-      setUser(null);
-    } finally {
-      setLoading(false);
     }
   }
 
   async function handleLogout() {
     setLoading(true);
     try {
+      await syncProgress();
       await fetch('/api/auth', { method: 'DELETE' });
+      forgetProgress();
       setUser(null);
       setMessage(t('profile.auth.loggedOut'));
       window.dispatchEvent(new CustomEvent('sawatdi:auth-changed'));
@@ -85,6 +90,14 @@ export default function AuthPanel({ locale }: Props) {
       setLoading(false);
     }
   }
+
+  const field = (name: keyof AuthInput, type: string, autoComplete: string, placeholder: string) => (
+    <label className="block text-sm text-on-surface-variant">
+      <span className="mb-1 block">{t(`profile.auth.${name}`)}</span>
+      <input {...register(name)} type={type} autoComplete={autoComplete} placeholder={placeholder} aria-invalid={errors[name] ? true : undefined} className="min-h-[44px] w-full rounded-2xl border border-outline-variant bg-surface px-3 text-base text-on-surface outline-none focus:border-primary" />
+      {errors[name] && <span role="alert" className="mt-1 block text-sm font-medium text-error">{t(`profile.auth.invalid.${name}`)}</span>}
+    </label>
+  );
 
   if (loading) {
     return (
@@ -110,7 +123,9 @@ export default function AuthPanel({ locale }: Props) {
           </span>
         </div>
 
-        {message && <p className="mt-4 rounded-2xl bg-surface-container-lowest px-3 py-2 text-sm text-on-surface-variant">{message}</p>}
+        <p className="mt-4 text-sm text-on-surface-variant">{t('profile.auth.saved')}</p>
+
+        {message && <p role="status" className="mt-4 rounded-2xl bg-surface-container-lowest px-3 py-2 text-sm text-on-surface-variant">{message}</p>}
 
         <div className="mt-4 flex flex-wrap justify-center gap-2 sm:justify-start">
           <button type="button" onClick={handleLogout} className="rounded-full bg-surface-container px-4 py-2 text-sm font-semibold text-on-surface transition hover:bg-surface-container-high">
@@ -135,24 +150,23 @@ export default function AuthPanel({ locale }: Props) {
         </h3>
       </div>
 
-      {message && <p className="mb-4 rounded-2xl bg-surface-container-lowest px-3 py-2 text-sm text-on-surface-variant">{message}</p>}
+      <p className="mb-4 text-sm text-on-surface-variant">{t('profile.auth.guest')}</p>
+      {message && <p role="status" className="mb-4 rounded-2xl bg-surface-container-lowest px-3 py-2 text-sm">{message}</p>}
 
-      <form className="space-y-3" onSubmit={handleSubmit}>
-        {mode === 'signup' && (
-          <label className="block text-sm text-on-surface-variant">
-            <span className="mb-1 block">{t('profile.auth.displayName')}</span>
-            <input value={displayName} onChange={(event) => setDisplayName(event.target.value)} placeholder={t('profile.auth.displayNamePlaceholder')} className="w-full rounded-2xl border border-outline-variant/40 bg-surface px-3 py-2 text-sm text-on-surface outline-none focus:border-primary" type="text" autoComplete="name" required minLength={2} />
-          </label>
-        )}
-        <label className="block text-sm text-on-surface-variant">
-          <span className="mb-1 block">{t('profile.auth.email')}</span>
-          <input value={email} onChange={(event) => setEmail(event.target.value)} placeholder={t('profile.auth.emailPlaceholder')} className="w-full rounded-2xl border border-outline-variant/40 bg-surface px-3 py-2 text-sm text-on-surface outline-none focus:border-primary" type="email" autoComplete="email" required />
-        </label>
-        <label className="block text-sm text-on-surface-variant">
-          <span className="mb-1 block">{t('profile.auth.password')}</span>
-          <input value={password} onChange={(event) => setPassword(event.target.value)} placeholder={t('profile.auth.passwordPlaceholder')} className="w-full rounded-2xl border border-outline-variant/40 bg-surface px-3 py-2 text-sm text-on-surface outline-none focus:border-primary" type="password" autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} required minLength={6} />
-        </label>
-        <button type="submit" className="rounded-2xl bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition hover:opacity-90">
+      {google && (
+        <>
+          <a href={`/api/auth/google?locale=${locale}`} data-astro-reload className="flex min-h-[48px] items-center justify-center rounded-2xl border border-outline-variant bg-surface-container-lowest px-4 text-sm font-semibold text-on-surface transition-transform active:scale-95">
+            {t('profile.auth.google')}
+          </a>
+          <p className="my-3 text-center text-xs text-on-surface-variant">{t('profile.auth.or')}</p>
+        </>
+      )}
+
+      <form className="space-y-3" noValidate onSubmit={handleSubmit(submit)}>
+        {mode === 'signup' && field('displayName', 'text', 'name', t('profile.auth.displayNamePlaceholder'))}
+        {field('email', 'email', 'email', t('profile.auth.emailPlaceholder'))}
+        {field('password', 'password', mode === 'signup' ? 'new-password' : 'current-password', mode === 'signup' ? t('profile.auth.passwordPlaceholder') : '')}
+        <button type="submit" disabled={isSubmitting} className="min-h-[48px] w-full rounded-2xl bg-primary px-4 text-sm font-semibold text-white transition-transform active:scale-95 disabled:opacity-60">
           {mode === 'signup' ? t('profile.auth.signup') : t('profile.auth.login')}
         </button>
         <button
@@ -160,8 +174,9 @@ export default function AuthPanel({ locale }: Props) {
           onClick={() => {
             setMode(mode === 'signup' ? 'login' : 'signup');
             setMessage('');
+            clearErrors();
           }}
-          className="block text-sm font-medium text-primary hover:underline"
+          className="block min-h-[44px] text-sm font-medium text-on-primary-container underline dark:text-inherit"
         >
           {mode === 'signup' ? t('profile.auth.toggleToLogin') : t('profile.auth.toggleToSignup')}
         </button>

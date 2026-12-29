@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { createSession, getSessionCookieHeader, registerUser } from '../../lib/auth.js';
-import { createErrorPayload, parseBodyOrThrow, validateSignupPayload } from '../../lib/validation.js';
+import { createErrorPayload } from '../../lib/validation.js';
+import { SignupSchema } from '../../lib/validations/auth.js';
 
 export const prerender = false;
 
@@ -12,13 +13,14 @@ function jsonResponse(payload: unknown, status = 200): Response {
 }
 
 export const POST: APIRoute = async (context) => {
+  const parsed = SignupSchema.safeParse(await context.request.json().catch(() => null));
+  if (!parsed.success) return jsonResponse(createErrorPayload('invalid'), 400);
   try {
-    const body = await parseBodyOrThrow(context.request, validateSignupPayload);
-    const result = await registerUser(context, body);
+    const locale = context.cookies.get('sawatdi:lang')?.value ?? 'en';
+    const result = await registerUser(context, { ...parsed.data, locale });
 
     if (!result.ok) {
-      const message = result.reason === 'email-taken' ? 'An account with that email already exists.' : 'Storage is unavailable right now.';
-      return jsonResponse(createErrorPayload(message), result.reason === 'email-taken' ? 409 : 503);
+      return jsonResponse(createErrorPayload(result.reason === 'email-taken' ? 'taken' : 'unavailable'), result.reason === 'email-taken' ? 409 : 503);
     }
 
     const session = await createSession(context, result.user);
