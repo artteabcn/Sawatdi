@@ -226,5 +226,9 @@
   "install.body": "Ouvrez-la depuis l'écran d'accueil, comme une appli.",
   "install.later": "Plus tard",
   "install.ios": "Dans Safari, touchez Partager, puis « Sur l'écran d'accueil ».",
-  "install.manual": "Ouvrez le menu du navigateur et choisissez « Installer l'application » ou « Ajouter à l'écran d'accueil »."
+  "install.manual": "Ouvrez le menu du navigateur et choisissez « Installer l'application » ou « Ajouter à l'écran d'accueil ».",
+  "search.loading": "Recherche…",
+  "search.count": "{n} résultats",
+  "search.none": "Aucun résultat. Essayez une autre orthographe ou un mot anglais.",
+  "search.failed": "Recherche indisponible. Vérifiez la connexion."
 }

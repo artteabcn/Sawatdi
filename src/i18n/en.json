@@ -226,5 +226,9 @@
   "install.body": "Open it from your home screen, like any app.",
   "install.later": "Not now",
   "install.ios": "In Safari, tap Share, then “Add to Home Screen”.",
-  "install.manual": "Open your browser's menu and choose “Install app” or “Add to Home screen”."
+  "install.manual": "Open your browser's menu and choose “Install app” or “Add to Home screen”.",
+  "search.loading": "Searching…",
+  "search.count": "{n} results",
+  "search.none": "Nothing found. Try another spelling or an English word.",
+  "search.failed": "Search is not available. Check your connection."
 }

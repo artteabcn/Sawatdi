@@ -226,5 +226,9 @@
   "install.body": "Öffne sie vom Startbildschirm, wie jede App.",
   "install.later": "Nicht jetzt",
   "install.ios": "Tippe in Safari auf Teilen und dann auf „Zum Home-Bildschirm“.",
-  "install.manual": "Öffne das Browsermenü und wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“."
+  "install.manual": "Öffne das Browsermenü und wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“.",
+  "search.loading": "Suche…",
+  "search.count": "{n} Treffer",
+  "search.none": "Nichts gefunden. Versuche eine andere Schreibweise oder ein englisches Wort.",
+  "search.failed": "Suche nicht verfügbar. Prüfe die Verbindung."
 }
