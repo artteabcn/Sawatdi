@@ -38,6 +38,7 @@
 <li><b>Account data:</b> progress merges both ways through <code>/api/progress</code>; signing out clears the device.</li>
 <li><b>About:</b> says the app is free, from arkadya.tech, with the WhatsApp, LINE and email published there.</li>
 <li><b>Dictionary:</b> <code>public/dictionary.json</code> (16,476 words, English meanings, Wiktionary via kaikki.org, CC BY-SA 4.0, credited on About). Rebuild with <code>scripts/build-dictionary.py</code>. Used by search and the photo reader; lesson wording wins.</li>
+<li><b>Logo and icons:</b> "Temple gate" (ส under a Thai gable). All icon files in <code>public/</code> are written by <code>node scripts/build-icons.mjs</code>; edit the script, not the files. The favicon, menu and header use a simpler roof-and-letter version that stays readable when small. Phones that already installed the app may keep the old icon for a while.</li>
 <li><b>Menu:</b> header button opens a native popover (<code>SideMenu.astro</code>) with every section.</li>
 <li><b>Audio:</b> Web Speech API with the device's Thai voice (<code>services/audio.ts</code>); shows a notice if there is none. Lesson table cells that are pure Thai get a button.</li>
 <li><b>Situations:</b> each tile opens the lesson whose slug matches the tile title (migration 0005). Renaming a situation breaks its link.</li>
