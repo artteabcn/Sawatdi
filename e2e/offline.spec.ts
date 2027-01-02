@@ -38,3 +38,8 @@ test('the whole app opens without a connection', async ({ page, context }, info)
   await page.getByRole('searchbox').fill('elephant');
   await expect(page.getByText('ช้าง').first()).toBeVisible();
 });
+
+test('the offline file list holds only files a browser can fetch', async ({ request }) => {
+  const sw = await (await request.get('/sw.js')).text();
+  expect(sw).not.toContain('_worker.js');
+});

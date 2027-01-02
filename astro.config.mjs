@@ -38,6 +38,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{css,js,svg,png,woff2,ico}'],
+        // The server's own code is not served to browsers: one missing file stops the install.
+        globIgnores: ['_worker.js/**'],
         // The text reader is several megabytes: fetch it only when it is used.
         // Pages come from the network, so a new version shows at once; the copy is for offline.
         navigateFallback: null,
