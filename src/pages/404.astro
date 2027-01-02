@@ -1,0 +1,32 @@
+---
+// Served for any address that does not exist. Without this file the host answers
+// with the root language redirect, which then reloads the same address forever.
+import '../styles/global.css';
+import { useTranslations, localePath, locales } from '../i18n/ui.js';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>404 · Sawasdee Companion</title>
+  </head>
+  <body class="bg-surface text-on-surface">
+    <main class="mx-auto max-w-sm px-6 py-20 text-center">
+      <h1 class="text-6xl font-bold text-primary">404</h1>
+      <ul class="mt-8 space-y-6">
+        {locales.map((locale) => {
+          const t = useTranslations(locale);
+          return (
+            <li lang={locale}>
+              <p class="font-semibold">{t('notfound.title')}</p>
+              <a class="inline-flex min-h-[44px] items-center underline" href={localePath(locale, '')}>{t('notfound.home')}</a>
+            </li>
+          );
+        })}
+      </ul>
+    </main>
+  </body>
+</html>

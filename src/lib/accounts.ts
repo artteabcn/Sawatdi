@@ -36,7 +36,8 @@ export interface GoogleProfile {
 export async function upsertGoogleUser(db: AppDb, profile: GoogleProfile, locale: string, adminEmail: string): Promise<AuthUser> {
   const email = profile.email.trim().toLowerCase();
   const now = new Date().toISOString();
-  const isAdmin = adminEmail.trim().toLowerCase() === email;
+  // ADMIN_EMAIL holds one address or several, separated by commas.
+  const isAdmin = adminEmail.toLowerCase().split(/[,;\s]+/).includes(email);
 
   const [bySub] = await db.select().from(usersTable).where(eq(usersTable.googleSub, profile.sub)).all();
   const [byEmail] = bySub ? [bySub] : await db.select().from(usersTable).where(eq(usersTable.email, email)).all();
