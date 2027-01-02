@@ -88,3 +88,12 @@ export const loginAttemptsTable = sqliteTable('login_attempts', {
   createdAt: text('created_at').notNull(),
   updatedAt: text('updated_at').notNull()
 });
+
+export const passwordResetsTable = sqliteTable('password_resets', {
+  id: text('id').primaryKey(),
+  userId: text('user_id').notNull(),
+  tokenHash: text('token_hash').notNull().unique(),
+  expiresAt: text('expires_at').notNull(),
+  createdAt: text('created_at').notNull(),
+  updatedAt: text('updated_at').notNull()
+});

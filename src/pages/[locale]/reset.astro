@@ -1,0 +1,18 @@
+---
+import NewPassword from '../../components/NewPassword.tsx';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { useTranslations, type Locale, locales } from '../../i18n/ui.js';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const { locale } = Astro.params as { locale: Locale };
+const t = useTranslations(locale);
+---
+<BaseLayout locale={locale} titleKey="reset.title" activeTab="profile">
+  <main class="mx-auto max-w-md px-container-margin pt-8">
+    <h2 class="mb-4 text-2xl font-bold tracking-tight">{t('reset.title')}</h2>
+    <NewPassword client:load locale={locale} />
+  </main>
+</BaseLayout>

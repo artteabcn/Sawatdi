@@ -1,3 +1,4 @@
+import ForgotPassword from './ForgotPassword.js';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -26,6 +27,7 @@ export default function AuthPanel({ locale }: Props) {
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(true);
   const [google, setGoogle] = useState(false);
+  const [canReset, setCanReset] = useState(false);
   const { register, handleSubmit, clearErrors, formState: { errors, isSubmitting } } = useForm<AuthInput>({
     defaultValues: { email: '', password: '', displayName: '' },
     resolver: zodResolver(mode === 'signup' ? SignupSchema : LoginSchema)
@@ -35,9 +37,10 @@ export default function AuthPanel({ locale }: Props) {
     setLoading(true);
     try {
       const response = await fetch('/api/auth', { method: 'GET' });
-      const payload = (await response.json()) as SessionPayload & { google?: boolean };
+      const payload = (await response.json()) as SessionPayload & { google?: boolean; reset?: boolean };
       setUser(payload.user ?? null);
       setGoogle(payload.google === true);
+      setCanReset(payload.reset === true);
       const failed = new URLSearchParams(window.location.search).get('auth') === 'google-failed';
       setMessage(failed ? t('profile.auth.googleFailed') : '');
     } catch {
@@ -187,6 +190,7 @@ export default function AuthPanel({ locale }: Props) {
           {mode === 'signup' ? t('profile.auth.toggleToLogin') : t('profile.auth.toggleToSignup')}
         </button>
       </form>
+      {canReset && mode === 'login' && <ForgotPassword locale={locale} />}
     </section>
   );
 }

@@ -15,3 +15,7 @@ export const SignupSchema = z.object({
 });
 
 export type AuthInput = z.input<typeof SignupSchema>;
+
+export const ForgotSchema = z.object({ email });
+export const NewPasswordSchema = z.object({ password: z.string().min(8, 'password').max(200) });
+export const ResetSchema = NewPasswordSchema.extend({ token: z.string().min(32).max(128), });

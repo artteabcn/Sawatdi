@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { clearSessionCookieHeader, createSession, getSessionCookieHeader, getSessionFromRequest, invalidateSession, loginUser, getDbFromContext } from '../../lib/auth.js';
 import { recordFailure, tooManyFailures } from '../../lib/accounts.js';
 import { googleConfig } from '../../lib/google.js';
+import { mailConfig } from '../../lib/mail.js';
 import { LoginSchema } from '../../lib/validations/auth.js';
 import { createErrorPayload } from '../../lib/validation.js';
 
@@ -16,7 +17,7 @@ function jsonResponse(payload: unknown, status = 200): Response {
 
 export const GET: APIRoute = async (context) => {
   const user = await getSessionFromRequest(context);
-  return jsonResponse({ success: true, user, google: googleConfig(context.locals.runtime?.env) !== null });
+  return jsonResponse({ success: true, user, google: googleConfig(context.locals.runtime?.env) !== null, reset: mailConfig(context.locals.runtime?.env) !== null });
 };
 
 export const POST: APIRoute = async (context) => {

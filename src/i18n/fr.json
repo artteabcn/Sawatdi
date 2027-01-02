@@ -241,7 +241,7 @@
   "legal.privacy.6.title": "Son",
   "legal.privacy.6.body": "Les boutons d'écoute utilisent la voix de votre appareil ou navigateur ; certaines voix sont des services en ligne qui reçoivent le texte lu.",
   "legal.privacy.7.title": "Qui intervient aussi",
-  "legal.privacy.7.body": "Cloudflare héberge l'application et sa base de données et conserve des journaux techniques, dont les adresses IP. Les polices sont chargées depuis Google, qui voit donc votre adresse IP. Google intervient aussi si vous vous connectez avec Google ou ouvrez un lien Google Traduction. Ces sociétés peuvent traiter des données hors de votre pays. Nos administrateurs voient les noms et e-mails des comptes.",
+  "legal.privacy.7.body": "Cloudflare héberge l'application et sa base de données et conserve des journaux techniques, dont les adresses IP. Les polices sont chargées depuis Google, qui voit donc votre adresse IP. Google intervient aussi si vous vous connectez avec Google ou ouvrez un lien Google Traduction. Ces sociétés peuvent traiter des données hors de votre pays. Nos administrateurs voient les noms et e-mails des comptes. Les e-mails de réinitialisation du mot de passe passent par Resend, qui reçoit donc votre adresse e-mail.",
   "legal.privacy.8.title": "Durée de conservation",
   "legal.privacy.8.body": "Les données du compte sont conservées jusqu'à votre demande de suppression. La déconnexion efface vos progrès de l'appareil.",
   "legal.privacy.9.title": "Vos droits",
@@ -292,5 +292,16 @@
   "theme.switch": "Thème : {x}. Cliquez pour changer.",
   "theme.light": "clair",
   "theme.dark": "sombre",
-  "theme.system": "automatique"
+  "theme.system": "automatique",
+  "reset.forgot": "Mot de passe oublié ?",
+  "reset.email": "E-mail de votre compte",
+  "reset.send": "Recevoir un lien",
+  "reset.sent": "Si un compte existe pour cette adresse, un lien est en route. Il est valable une heure. Vérifiez aussi vos indésirables.",
+  "reset.title": "Choisir un nouveau mot de passe",
+  "reset.newPassword": "Nouveau mot de passe",
+  "reset.save": "Enregistrer le mot de passe",
+  "reset.done": "Votre mot de passe est modifié. Vous pouvez vous connecter avec.",
+  "reset.expired": "Ce lien a expiré ou a déjà servi. Demandez-en un nouveau depuis la page de connexion.",
+  "reset.mail.subject": "Réinitialisez votre mot de passe Sawasdee Companion",
+  "reset.mail.body": "Une réinitialisation du mot de passe a été demandée pour cette adresse.\n\nChoisissez un nouveau mot de passe ici (lien valable une heure) :\n{link}\n\nSi ce n’est pas vous, ignorez ce message : rien ne change."
 }

@@ -241,7 +241,7 @@
   "legal.privacy.6.title": "Sound",
   "legal.privacy.6.body": "Listen buttons use your device or browser voice; some voices are online services that receive the text being read.",
   "legal.privacy.7.title": "Who else is involved",
-  "legal.privacy.7.body": "Cloudflare hosts the app and its database and keeps technical logs, such as IP addresses. Fonts are loaded from Google, which therefore sees your IP address. Google is also involved if you sign in with it or open a Google Translate link. These companies may process data outside your country. Our administrators can see account names and email addresses.",
+  "legal.privacy.7.body": "Cloudflare hosts the app and its database and keeps technical logs, such as IP addresses. Fonts are loaded from Google, which therefore sees your IP address. Google is also involved if you sign in with it or open a Google Translate link. These companies may process data outside your country. Our administrators can see account names and email addresses. Password reset emails are sent through Resend, which therefore receives your email address.",
   "legal.privacy.8.title": "How long we keep it",
   "legal.privacy.8.body": "Account data is kept until you ask us to delete the account. Signing out removes your progress from that device.",
   "legal.privacy.9.title": "Your rights",
@@ -292,5 +292,16 @@
   "theme.switch": "Theme: {x}. Click to switch.",
   "theme.light": "light",
   "theme.dark": "dark",
-  "theme.system": "automatic"
+  "theme.system": "automatic",
+  "reset.forgot": "Forgot your password?",
+  "reset.email": "Your account email",
+  "reset.send": "Email me a link",
+  "reset.sent": "If an account exists for that address, a link is on its way. It works for one hour. Check your spam folder too.",
+  "reset.title": "Choose a new password",
+  "reset.newPassword": "New password",
+  "reset.save": "Save password",
+  "reset.done": "Your password is changed. You can sign in with it now.",
+  "reset.expired": "This link has expired or was already used. Ask for a new one from the sign-in page.",
+  "reset.mail.subject": "Reset your Sawasdee Companion password",
+  "reset.mail.body": "Someone asked to reset the password for this address.\n\nChoose a new password here (the link works for one hour):\n{link}\n\nIf it was not you, ignore this message: nothing changes."
 }

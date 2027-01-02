@@ -241,7 +241,7 @@
   "legal.privacy.6.title": "Ton",
   "legal.privacy.6.body": "Die Vorlese-Knöpfe nutzen die Stimme deines Geräts oder Browsers; manche Stimmen sind Online-Dienste, die den gelesenen Text erhalten.",
   "legal.privacy.7.title": "Wer noch beteiligt ist",
-  "legal.privacy.7.body": "Cloudflare betreibt App und Datenbank und führt technische Protokolle, etwa mit IP-Adressen. Schriften werden von Google geladen, das dadurch deine IP-Adresse sieht. Google ist auch beteiligt, wenn du dich damit anmeldest oder einen Link zu Google Übersetzer öffnest. Diese Unternehmen können Daten außerhalb deines Landes verarbeiten. Unsere Administratoren sehen Namen und E-Mail-Adressen der Konten.",
+  "legal.privacy.7.body": "Cloudflare betreibt App und Datenbank und führt technische Protokolle, etwa mit IP-Adressen. Schriften werden von Google geladen, das dadurch deine IP-Adresse sieht. Google ist auch beteiligt, wenn du dich damit anmeldest oder einen Link zu Google Übersetzer öffnest. Diese Unternehmen können Daten außerhalb deines Landes verarbeiten. Unsere Administratoren sehen Namen und E-Mail-Adressen der Konten. E-Mails zum Zurücksetzen des Passworts werden über Resend verschickt, das dafür deine E-Mail-Adresse erhält.",
   "legal.privacy.8.title": "Speicherdauer",
   "legal.privacy.8.body": "Kontodaten bleiben gespeichert, bis du die Löschung des Kontos verlangst. Beim Abmelden wird der Fortschritt vom Gerät entfernt.",
   "legal.privacy.9.title": "Deine Rechte",
@@ -292,5 +292,16 @@
   "theme.switch": "Design: {x}. Zum Wechseln klicken.",
   "theme.light": "hell",
   "theme.dark": "dunkel",
-  "theme.system": "automatisch"
+  "theme.system": "automatisch",
+  "reset.forgot": "Passwort vergessen?",
+  "reset.email": "E-Mail deines Kontos",
+  "reset.send": "Link zusenden",
+  "reset.sent": "Falls es ein Konto mit dieser Adresse gibt, ist ein Link unterwegs. Er gilt eine Stunde. Schau auch im Spam-Ordner nach.",
+  "reset.title": "Neues Passwort wählen",
+  "reset.newPassword": "Neues Passwort",
+  "reset.save": "Passwort speichern",
+  "reset.done": "Dein Passwort ist geändert. Du kannst dich jetzt damit anmelden.",
+  "reset.expired": "Dieser Link ist abgelaufen oder wurde schon benutzt. Fordere auf der Anmeldeseite einen neuen an.",
+  "reset.mail.subject": "Passwort für Sawasdee Companion zurücksetzen",
+  "reset.mail.body": "Für diese Adresse wurde ein neues Passwort angefordert.\n\nWähle hier ein neues Passwort (der Link gilt eine Stunde):\n{link}\n\nWarst du das nicht, ignoriere diese Nachricht: Es ändert sich nichts."
 }
