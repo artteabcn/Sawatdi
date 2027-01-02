@@ -1,6 +1,5 @@
 node_modules
 dist
-public/ocr
 .astro
 .wrangler
 .DS_Store

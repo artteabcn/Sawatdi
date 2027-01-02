@@ -37,7 +37,7 @@
 <li><b>Accounts:</b> email and password (PBKDF2, 10 wrong tries per 15 minutes) and Google. The Google button shows only when Pages secrets <code>GOOGLE_CLIENT_ID</code> and <code>GOOGLE_CLIENT_SECRET</code> exist; redirect URI <code>https://sawatdi.pages.dev/api/auth/google-callback</code>. The Google account matching secret <code>ADMIN_EMAIL</code> becomes admin. No password reset yet (needs an email sender). Demo accounts are disabled (migration 0006).</li>
 <li><b>Account data:</b> progress merges both ways through <code>/api/progress</code>; signing out clears the device.</li>
 <li><b>About:</b> says the app is free, from arkadya.tech, with the WhatsApp, LINE and email published there.</li>
-<li><b>Dictionary:</b> <code>public/dictionary.json</code> (16,476 words, English meanings, Wiktionary via kaikki.org, CC BY-SA 4.0, credited on About). Rebuild with <code>scripts/build-dictionary.py</code>. Used by search and the photo reader; lesson wording wins.</li>
+<li><b>Dictionary:</b> <code>public/dictionary.json</code> (16,476 words, English meanings, Wiktionary via kaikki.org, CC BY-SA 4.0, credited on About). Rebuild with <code>scripts/build-dictionary.py</code>. Used by search.</li>
 <li><b>Logo and icons:</b> "Temple gate" (ส under a Thai gable). All icon files in <code>public/</code> are written by <code>node scripts/build-icons.mjs</code>; edit the script, not the files. The favicon, menu and header use a simpler roof-and-letter version that stays readable when small. Phones that already installed the app may keep the old icon for a while.</li>
 <li><b>Legal pages:</b> privacy and terms in en/fr/de (<code>legal.*</code> keys, <code>LegalPage.astro</code>). Operator: Thai Online Solutions Co., Ltd., Thai law. Update the date when the text or data use changes.</li>
 <li><b>Admins:</b> the <code>ADMIN_EMAIL</code> Pages secret takes a comma-separated list; the role is granted only on Google sign-in. Unknown addresses are served by <code>src/pages/404.astro</code> (without it the root redirect loops).</li>
@@ -46,7 +46,7 @@
 <li><b>Audio:</b> Web Speech API with the device's Thai voice (<code>services/audio.ts</code>); shows a notice if there is none. Lesson table cells that are pure Thai get a button.</li>
 <li><b>Situations:</b> each tile opens the lesson whose slug matches the tile title (migration 0005). Renaming a situation breaks its link.</li>
 <li><b>Progress:</b> stored in this browser only (<code>sawatdi:progress</code>). A quiz score of 70% completes its lesson. Flashcard ratings schedule reviews; due cards appear on Practice.</li>
-<li><b>Photo reader:</b> tesseract.js runs on the device; files are copied to <code>public/ocr</code> by <code>prebuild</code> (not in git, not precached). Meanings come from flashcards and are English only. "Open in Google Translate" sends the text to Google only when tapped.</li>
+<li><b>Photo reader:</b> removed (January 2027): on-device OCR was too inaccurate, and a cloud reader could not stay free.</li>
 </ul>
 <h2 id="test">Testing</h2>
 <p><code>npm run test:e2e</code> builds, seeds a throwaway local D1 and runs Playwright in Edge, desktop and phone, with axe checks.</p>

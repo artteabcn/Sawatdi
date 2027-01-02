@@ -39,7 +39,6 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{css,js,svg,png,woff2,ico}'],
         // The text reader is several megabytes: fetch it only when it is used.
-        globIgnores: ['ocr/**'],
         // Pages come from the network, so a new version shows at once; the copy is for offline.
         navigateFallback: null,
         runtimeCaching: [{

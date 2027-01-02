@@ -6,8 +6,6 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "prebuild": "node scripts/copy-ocr-assets.mjs",
-    "predev": "node scripts/copy-ocr-assets.mjs",
     "build": "astro check && astro build",
     "preview": "wrangler pages dev ./dist",
     "astro": "astro",
@@ -22,7 +20,6 @@
     "@cloudflare/workers-types": "^4.20260702.1",
     "@hookform/resolvers": "^7.0.38",
     "@nanostores/react": "^0.8.4",
-    "@tesseract.js-data/tha": "^1.0.0",
     "@vite-pwa/astro": "^1.2.0",
     "astro": "^5.18.2",
     "drizzle-kit": "^0.31.10",
@@ -32,7 +29,6 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-hook-form": "^7.94.0",
-    "tesseract.js": "^7.0.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
