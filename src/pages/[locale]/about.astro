@@ -44,6 +44,11 @@ const contacts = [
       (<a class="underline" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>),
       <a class="underline" href="https://kaikki.org" target="_blank" rel="noopener">kaikki.org</a>.
     </p>
+    <p class="mb-8 flex flex-wrap gap-x-6 text-sm">
+      {(['privacy', 'terms'] as const).map((page) => (
+        <a class="inline-flex min-h-[44px] items-center underline" href={`/${locale}/${page}`}>{t(`${page}.title`)}</a>
+      ))}
+    </p>
     <h3 class="font-headline-md text-headline-md font-semibold text-on-surface mb-2">{t('about.progress')}</h3>
     <p class="font-label-sm text-label-sm text-on-surface-variant mb-4">{t('about.progressNote')}</p>
     <ProgressReact client:only="react" locale={locale} />

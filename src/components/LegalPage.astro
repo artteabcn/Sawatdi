@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localePath, useTranslations, type Locale } from '../i18n/ui.js';
+
+interface Props {
+  locale: Locale;
+  kind: 'privacy' | 'terms';
+}
+
+const { locale, kind } = Astro.props;
+const t = useTranslations(locale);
+const other = kind === 'privacy' ? 'terms' : 'privacy';
+const sections = Array.from({ length: 11 }, (_, i) => i + 1);
+---
+<BaseLayout locale={locale} titleKey={`${kind}.title`} activeTab="home">
+  <main class="mx-auto max-w-[68ch] px-container-margin pb-8 pt-8">
+    <h2 class="text-3xl font-bold tracking-tight">{t(`${kind}.title`)}</h2>
+    <p class="mt-2 text-sm text-on-surface-variant">{t('legal.updated')}</p>
+    {sections.map((n) => (
+      <section class="mt-8">
+        <h3 class="text-lg font-semibold">{t(`legal.${kind}.${n}.title`)}</h3>
+        <p class="mt-2 leading-7">{t(`legal.${kind}.${n}.body`)}</p>
+      </section>
+    ))}
+    <p class="mt-10">
+      <a class="inline-flex min-h-[44px] items-center font-semibold underline" href={localePath(locale, `/${other}`)}>{t(`${other}.title`)}</a>
+    </p>
+  </main>
+</BaseLayout>

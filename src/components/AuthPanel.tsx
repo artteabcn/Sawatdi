@@ -166,6 +166,12 @@ export default function AuthPanel({ locale }: Props) {
         {mode === 'signup' && field('displayName', 'text', 'name', t('profile.auth.displayNamePlaceholder'))}
         {field('email', 'email', 'email', t('profile.auth.emailPlaceholder'))}
         {field('password', 'password', mode === 'signup' ? 'new-password' : 'current-password', mode === 'signup' ? t('profile.auth.passwordPlaceholder') : '')}
+        {mode === 'signup' && (
+          <p className="text-sm text-on-surface-variant">
+            {t('legal.accept')} <a className="underline" href={localePath(locale, '/terms')}>{t('terms.title')}</a> {t('legal.and')}{' '}
+            <a className="underline" href={localePath(locale, '/privacy')}>{t('privacy.title')}</a>.
+          </p>
+        )}
         <button type="submit" disabled={isSubmitting} className="min-h-[48px] w-full rounded-2xl bg-primary px-4 text-sm font-semibold text-white transition-transform active:scale-95 disabled:opacity-60">
           {mode === 'signup' ? t('profile.auth.signup') : t('profile.auth.login')}
         </button>
