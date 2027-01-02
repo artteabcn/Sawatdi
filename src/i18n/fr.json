@@ -25,8 +25,6 @@
   "home.categories.essentials": "Essentiels",
   "home.categories.social": "Social",
   "home.expression.title": "L'expression du jour",
-  "home.expression.phrase": "Khor thod khrap",
-  "home.expression.meaning": "\"Excusez-moi / Je suis désolé\"",
   "situations.title": "Centre de situations",
   "situations.subtitle": "Maîtrisez les conversations thaï du quotidien grâce à des scénarios pratiques conçus pour la vie au Royaume.",
   "practice.stat.completed": "Terminées",
@@ -303,5 +301,15 @@
   "reset.done": "Votre mot de passe est modifié. Vous pouvez vous connecter avec.",
   "reset.expired": "Ce lien a expiré ou a déjà servi. Demandez-en un nouveau depuis la page de connexion.",
   "reset.mail.subject": "Réinitialisez votre mot de passe Sawasdee Companion",
-  "reset.mail.body": "Une réinitialisation du mot de passe a été demandée pour cette adresse.\n\nChoisissez un nouveau mot de passe ici (lien valable une heure) :\n{link}\n\nSi ce n’est pas vous, ignorez ce message : rien ne change."
+  "reset.mail.body": "Une réinitialisation du mot de passe a été demandée pour cette adresse.\n\nChoisissez un nouveau mot de passe ici (lien valable une heure) :\n{link}\n\nSi ce n’est pas vous, ignorez ce message : rien ne change.",
+  "share.button": "Partager l’application",
+  "share.title": "Partager avec un ami",
+  "share.message": "J’apprends le thaï avec Sawasdee Companion. C’est gratuit :",
+  "share.scan": "Scannez avec l’appareil photo du téléphone, ou envoyez le lien.",
+  "share.qr": "QR code de l’application",
+  "share.copy": "Copier le lien",
+  "share.copied": "Lien copié",
+  "share.email": "E-mail",
+  "share.more": "Autres options",
+  "share.imageAlt": "Sawasdee Companion : apprendre le thaï, gratuitement"
 }

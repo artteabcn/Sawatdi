@@ -43,6 +43,12 @@ const here = Astro.url.pathname.replace(/\/$/, '');
           </li>
         );
       })}
+      <li>
+        <button type="button" data-share popovertarget="side-menu" popovertargetaction="hide" class="flex min-h-[44px] w-full items-center gap-3 rounded-xl px-3 text-left">
+          <span class="material-symbols-outlined" aria-hidden="true">share</span>
+          <span>{t('share.button')}</span>
+        </button>
+      </li>
       <li class="install-entry">
         <button type="button" data-install popovertarget="side-menu" popovertargetaction="hide" class="flex min-h-[44px] w-full items-center gap-3 rounded-xl px-3 text-left">
           <span class="material-symbols-outlined" aria-hidden="true">download</span>

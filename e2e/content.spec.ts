@@ -38,7 +38,7 @@ test('a correct quiz answer counts towards the score', async ({ page }) => {
   await page.goto('/en/quizzes/beautiful', { waitUntil: 'networkidle' });
   const meanings: Record<string, string> = { สวย: 'beautiful', สวยงาม: 'gorgeous', งดงาม: 'elegant', น่ารัก: 'cute', ดูดี: 'good-looking' };
   for (let n = 0; n < 5; n++) {
-    const prompt = (await page.locator('h2').innerText()).trim();
+    const prompt = (await page.locator('main h2').innerText()).trim();
     const thai = Object.keys(meanings).find((w) => prompt === `What does ${w} mean?`);
     const answer = thai ? meanings[thai] : Object.keys(meanings).find((w) => prompt === `How do you say "${meanings[w]}"?`);
     // A Thai answer also carries its pronunciation.

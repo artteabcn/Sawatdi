@@ -26,6 +26,10 @@ const contacts = [
       <p class="mt-1 text-sm text-on-surface-variant">
         {t('about.by')} <a class="font-semibold underline" href="https://arkadya.tech" target="_blank" rel="noopener">arkadya.tech</a>
       </p>
+      <button type="button" data-share class="btn-primary mt-4 w-full">
+        <span class="material-symbols-outlined" aria-hidden="true">share</span>
+        {t('share.button')}
+      </button>
       <h3 class="mt-5 text-sm font-semibold">{t('about.contact')}</h3>
       <ul class="mt-2 space-y-2">
         {contacts.map((contact) => (

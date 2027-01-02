@@ -143,3 +143,22 @@ html.dark .install-prompt { background: #292524; color: #f5f5f4; }
 @media (prefers-reduced-motion: reduce) { .install-prompt { transition: opacity 200ms ease; transform: none; } }
 /* Already installed: nothing to offer. */
 @media (display-mode: standalone) { .install-entry { display: none; } }
+
+/* Share panel: a centred modal, so it grows from the middle. */
+.share-dialog {
+  margin: auto;
+  width: min(22rem, calc(100vw - 2rem));
+  border: 0;
+  border-radius: 1.5rem;
+  padding: 0;
+  background: #fff;
+  color: #1c1917;
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 150ms ease-out, transform 150ms ease-out, overlay 150ms allow-discrete, display 150ms allow-discrete;
+}
+.share-dialog[open] { opacity: 1; transform: scale(1); transition-duration: 200ms; transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+@starting-style { .share-dialog[open] { opacity: 0; transform: scale(0.96); } }
+.share-dialog::backdrop { background: rgb(0 0 0 / 0.5); }
+html.dark .share-dialog { background: #292524; color: #f5f5f4; }
+@media (prefers-reduced-motion: reduce) { .share-dialog, .share-dialog[open] { transform: none; } }

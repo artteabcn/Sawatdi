@@ -25,8 +25,6 @@
   "home.categories.essentials": "Essenzielles",
   "home.categories.social": "Soziales",
   "home.expression.title": "Ausdruck des Tages",
-  "home.expression.phrase": "Khor thod khrap",
-  "home.expression.meaning": "\"Entschuldigung / Es tut mir leid\"",
   "situations.title": "Situationen-Hub",
   "situations.subtitle": "Meistere echte Thai-Gespräche mit kontextbasierten Übungsszenarien für das Leben im Königreich.",
   "practice.stat.completed": "Abgeschlossen",
@@ -303,5 +301,15 @@
   "reset.done": "Dein Passwort ist geändert. Du kannst dich jetzt damit anmelden.",
   "reset.expired": "Dieser Link ist abgelaufen oder wurde schon benutzt. Fordere auf der Anmeldeseite einen neuen an.",
   "reset.mail.subject": "Passwort für Sawasdee Companion zurücksetzen",
-  "reset.mail.body": "Für diese Adresse wurde ein neues Passwort angefordert.\n\nWähle hier ein neues Passwort (der Link gilt eine Stunde):\n{link}\n\nWarst du das nicht, ignoriere diese Nachricht: Es ändert sich nichts."
+  "reset.mail.body": "Für diese Adresse wurde ein neues Passwort angefordert.\n\nWähle hier ein neues Passwort (der Link gilt eine Stunde):\n{link}\n\nWarst du das nicht, ignoriere diese Nachricht: Es ändert sich nichts.",
+  "share.button": "App teilen",
+  "share.title": "Mit Freunden teilen",
+  "share.message": "Ich lerne Thai mit Sawasdee Companion. Es ist kostenlos:",
+  "share.scan": "Mit der Handykamera scannen oder den Link senden.",
+  "share.qr": "QR-Code der App",
+  "share.copy": "Link kopieren",
+  "share.copied": "Link kopiert",
+  "share.email": "E-Mail",
+  "share.more": "Weitere Optionen",
+  "share.imageAlt": "Sawasdee Companion: kostenlos Thai lernen"
 }
