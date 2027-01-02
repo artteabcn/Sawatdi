@@ -311,5 +311,9 @@
   "share.copied": "Link copied",
   "share.email": "Email",
   "share.more": "More options",
-  "share.imageAlt": "Sawasdee Companion: learn Thai, free"
+  "share.imageAlt": "Sawasdee Companion: learn Thai, free",
+  "about.offline": "Install it and use it without internet: lessons, flashcards, quizzes and the dictionary are saved on your phone. Spoken audio needs a Thai voice on the device.",
+  "offline.saving": "Saving the app for use without internet…",
+  "offline.ready": "Saved: ready to use without internet.",
+  "offline.unavailable": "Not saved for offline use yet. Open the app once with a connection."
 }

@@ -16,7 +16,17 @@ for (const locale of ['fr', 'de']) {
     };
     // The content APIs are for admins, so read the test database directly.
     const get = <T>(table: string): T[] => {
-      const out = execSync(`npx wrangler d1 execute sawatdi-db --local --persist-to .wrangler/e2e-state --json --command "select * from ${table}"`, { maxBuffer: 20_000_000 }).toString();
+      // The running server may hold the database for a moment.
+      const query = (attempt: number): string => {
+        try {
+          return execSync(`npx wrangler d1 execute sawatdi-db --local --persist-to .wrangler/e2e-state --json --command "select * from ${table}"`, { maxBuffer: 20_000_000 }).toString();
+        } catch (error) {
+          if (attempt >= 5) throw error;
+          execSync('node -e "setTimeout(() => {}, 500)"');
+          return query(attempt + 1);
+        }
+      };
+      const out = query(0);
       const rows = JSON.parse(out.slice(out.indexOf('[')))[0].results as Record<string, string>[];
       return rows.map((row) => ({
         ...row,

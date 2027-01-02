@@ -42,13 +42,22 @@ export default defineConfig({
         // Pages come from the network, so a new version shows at once; the copy is for offline.
         navigateFallback: null,
         runtimeCaching: [{
-          urlPattern: ({ url }) => url.pathname === '/dictionary.json',
+          urlPattern: ({ url }) => url.pathname === '/dictionary.json' || url.pathname === '/share-qr.svg',
           handler: 'StaleWhileRevalidate',
-          options: { cacheName: 'dictionary' }
+          options: { cacheName: 'data' }
         }, {
-          urlPattern: ({ request, url }) => request.mode === 'navigate' && !url.pathname.startsWith('/api/'),
+          urlPattern: ({ url }) => url.pathname === '/api/search' || url.pathname === '/api/offline',
           handler: 'NetworkFirst',
-          options: { cacheName: 'pages', expiration: { maxEntries: 60 } }
+          options: { cacheName: 'data', networkTimeoutSeconds: 4 }
+        }, {
+          urlPattern: ({ url }) => url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com',
+          handler: 'CacheFirst',
+          options: { cacheName: 'fonts', cacheableResponse: { statuses: [0, 200] } }
+        }, {
+          // Pages, whether opened directly or fetched when moving between them.
+          urlPattern: ({ url, sameOrigin }) => sameOrigin && !url.pathname.startsWith('/api/') && !/\.[a-z0-9]+$/i.test(url.pathname),
+          handler: 'NetworkFirst',
+          options: { cacheName: 'pages', networkTimeoutSeconds: 4, matchOptions: { ignoreSearch: true, ignoreVary: true } }
         }]
       }
     })

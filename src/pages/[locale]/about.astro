@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import OfflineStatus from '../../components/OfflineStatus.tsx';
 import ProgressReact from '../../components/ProgressReact.tsx';
 import { useTranslations, type Locale, locales } from '../../i18n/ui.js';
 
@@ -23,6 +24,8 @@ const contacts = [
     <p class="font-body-md text-body-md text-on-surface-variant mb-8 max-w-prose">{t('about.body')}</p>
     <div class="card mb-8">
       <p class="text-lg font-semibold">{t('about.free')}</p>
+      <p class="mt-1 text-sm">{t('about.offline')}</p>
+      <OfflineStatus client:load locale={locale} />
       <p class="mt-1 text-sm text-on-surface-variant">
         {t('about.by')} <a class="font-semibold underline" href="https://arkadya.tech" target="_blank" rel="noopener">arkadya.tech</a>
       </p>

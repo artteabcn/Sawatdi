@@ -311,5 +311,9 @@
   "share.copied": "Lien copié",
   "share.email": "E-mail",
   "share.more": "Autres options",
-  "share.imageAlt": "Sawasdee Companion : apprendre le thaï, gratuitement"
+  "share.imageAlt": "Sawasdee Companion : apprendre le thaï, gratuitement",
+  "about.offline": "Installez-la et utilisez-la sans internet : leçons, cartes, quiz et dictionnaire sont enregistrés sur votre téléphone. L’audio nécessite une voix thaïe sur l’appareil.",
+  "offline.saving": "Enregistrement pour une utilisation sans internet…",
+  "offline.ready": "Enregistrée : utilisable sans internet.",
+  "offline.unavailable": "Pas encore enregistrée hors ligne. Ouvrez l’application une fois avec une connexion."
 }
