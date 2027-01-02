@@ -23,10 +23,10 @@ const lessons = db ? (await listLessons(db)).map(({ slug, title }) => ({ slug, t
 const today = db ? phraseOfTheDay(await listFlashcardDecks(db), new Date()) : null;
 
 const cats = [
-  { icon: 'restaurant', key: 'home.categories.food', href: 'situations' },
-  { icon: 'flight', key: 'home.categories.travel', href: 'situations' },
-  { icon: 'ecg_heart', key: 'home.categories.essentials', href: 'lessons' },
-  { icon: 'groups', key: 'home.categories.social', href: 'situations' }
+  { icon: 'restaurant', colour: 'bg-[#c81e6e] text-white', key: 'home.categories.food', href: 'situations' },
+  { icon: 'flight', colour: 'bg-[#0a66c2] text-white', key: 'home.categories.travel', href: 'situations' },
+  { icon: 'ecg_heart', colour: 'bg-[#8fd13f] text-stone-900', key: 'home.categories.essentials', href: 'lessons' },
+  { icon: 'groups', colour: 'bg-[#ff8a1e] text-stone-900', key: 'home.categories.social', href: 'situations' }
 ];
 ---
 <BaseLayout locale={locale} titleKey="app.name" activeTab="home">
@@ -42,10 +42,10 @@ const cats = [
       <div class="grid grid-cols-4 gap-4">
         {cats.map((c) => (
           <a href={'/' + locale + '/' + c.href} class="flex flex-col items-center gap-2 group">
-            <div class="w-14 h-14 rounded-2xl bg-surface-container-high flex items-center justify-center transition-all duration-300 group-hover:bg-primary-container group-hover:text-on-primary-container text-primary">
+            <div class:list={['w-14 h-14 rounded-2xl flex items-center justify-center transition-transform duration-150 ease-out group-active:scale-95', c.colour]}>
               <span class="material-symbols-outlined">{c.icon}</span>
             </div>
-            <span class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-primary transition-colors">{t(c.key)}</span>
+            <span class="font-label-sm text-label-sm text-on-surface-variant dark:text-stone-300">{t(c.key)}</span>
           </a>
         ))}
       </div>
@@ -53,9 +53,9 @@ const cats = [
 
     {today && (
     <section>
-      <div class="bg-surface-container-lowest rounded-[24px] p-6 border border-outline-variant/30 shadow-sm relative overflow-hidden group">
+      <div class="bg-tint text-on-surface rounded-[24px] p-6 shadow-sm relative overflow-hidden group">
         <div class="absolute top-0 right-0 p-4"><span class="material-symbols-outlined text-secondary opacity-20 text-4xl transform -rotate-12 group-hover:rotate-0 transition-transform">format_quote</span></div>
-        <h3 class="font-label-sm text-label-sm text-primary mb-4 flex items-center gap-2">
+        <h3 class="font-label-sm text-label-sm text-on-primary-container mb-4 flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>{t('home.expression.title')}
         </h3>
         <div class="space-y-1 mb-6">
@@ -65,7 +65,7 @@ const cats = [
         </div>
         <div class="flex items-center justify-between">
           <SpeakButton client:visible locale={locale} text={today.card.front} />
-          <a href={'/' + locale + '/lessons/' + today.slug} class="text-primary font-label-sm text-label-sm font-bold px-4 py-2 hover:bg-primary-container/20 rounded-full transition-colors">{t('action.learnMore')}</a>
+          <a href={'/' + locale + '/lessons/' + today.slug} class="text-on-primary-container font-label-sm text-label-sm font-bold px-4 py-2 hover:bg-primary-container rounded-full transition-colors">{t('action.learnMore')}</a>
         </div>
       </div>
     </section>

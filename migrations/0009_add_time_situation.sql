@@ -1,0 +1,28 @@
+-- A thirteenth situation: saying when.
+INSERT OR IGNORE INTO situations (id, icon, title, module_count, sort_order, created_at, updated_at) VALUES ('situation-time', 'schedule', 'Time', 4, 12, '2027-01-02T00:00:00.000Z', '2027-01-02T00:00:00.000Z');
+INSERT OR IGNORE INTO lessons (id, slug, title, level, unit, description, duration, objectives, tags, published_at, body, sort_order, created_at, updated_at) VALUES ('lesson-time', 'time', 'Time and Dates', 'beginner', 'Situations', 'Today, tomorrow, in an hour, at 3 pm.', 6, '["Recognise 18 Thai words and phrases", "Say them aloud using the romanisation", "Check yourself with the flashcards and quiz"]', '["situations"]', '2027-01-02', 'Thais put the time word at the start or the end of the sentence. **อีก** (ìik) before a duration means "in": **อีกสิบนาที**, in ten minutes. For every hour of the day, see the lesson Telling the Time.
+
+## Phrases
+
+| Thai | Say it | Meaning |
+|---|---|---|
+| ตอนนี้ | dtawn níi | now |
+| วันนี้ | wan níi | today |
+| พรุ่งนี้ | phrûng níi | tomorrow |
+| เมื่อวาน | mûea waan | yesterday |
+| มะรืนนี้ | má ruen níi | the day after tomorrow |
+| คืนนี้ | khuen níi | tonight |
+| เมื่อเช้า | mûea cháao | this morning (earlier today) |
+| อีกสิบนาที | ìik sìp naa-thii | in ten minutes |
+| ครึ่งชั่วโมง | khrûeng chûa-mohng | half an hour |
+| อีกหนึ่งชั่วโมง | ìik nùeng chûa-mohng | in one hour |
+| เก้าโมงเช้า | gâo mohng cháao | at 9 am |
+| เที่ยง | thîang | at noon |
+| บ่ายสามโมง | bàai sǎam mohng | at 3 pm |
+| หกโมงเย็น | hòk mohng yen | at 6 pm |
+| สัปดาห์หน้า | sàp-daa nâa | next week |
+| เดือนที่แล้ว | duean thîi láew | last month |
+| กี่โมงแล้ว | gìi mohng láew | What time is it? |
+| เจอกันพรุ่งนี้ | joe gan phrûng níi | See you tomorrow |', 42, '2027-01-02T00:00:00.000Z', '2027-01-02T00:00:00.000Z');
+INSERT OR IGNORE INTO flashcard_decks (id, slug, cards, sort_order, created_at, updated_at) VALUES ('deck-time', 'time', '[{"id": "time-1", "front": "ตอนนี้", "back": "now", "phonetic": "dtawn níi"}, {"id": "time-2", "front": "วันนี้", "back": "today", "phonetic": "wan níi"}, {"id": "time-3", "front": "พรุ่งนี้", "back": "tomorrow", "phonetic": "phrûng níi"}, {"id": "time-4", "front": "เมื่อวาน", "back": "yesterday", "phonetic": "mûea waan"}, {"id": "time-5", "front": "มะรืนนี้", "back": "the day after tomorrow", "phonetic": "má ruen níi"}, {"id": "time-6", "front": "คืนนี้", "back": "tonight", "phonetic": "khuen níi"}, {"id": "time-7", "front": "เมื่อเช้า", "back": "this morning (earlier today)", "phonetic": "mûea cháao"}, {"id": "time-8", "front": "อีกสิบนาที", "back": "in ten minutes", "phonetic": "ìik sìp naa-thii"}, {"id": "time-9", "front": "ครึ่งชั่วโมง", "back": "half an hour", "phonetic": "khrûeng chûa-mohng"}, {"id": "time-10", "front": "อีกหนึ่งชั่วโมง", "back": "in one hour", "phonetic": "ìik nùeng chûa-mohng"}, {"id": "time-11", "front": "เก้าโมงเช้า", "back": "at 9 am", "phonetic": "gâo mohng cháao"}, {"id": "time-12", "front": "เที่ยง", "back": "at noon", "phonetic": "thîang"}, {"id": "time-13", "front": "บ่ายสามโมง", "back": "at 3 pm", "phonetic": "bàai sǎam mohng"}, {"id": "time-14", "front": "หกโมงเย็น", "back": "at 6 pm", "phonetic": "hòk mohng yen"}, {"id": "time-15", "front": "สัปดาห์หน้า", "back": "next week", "phonetic": "sàp-daa nâa"}, {"id": "time-16", "front": "เดือนที่แล้ว", "back": "last month", "phonetic": "duean thîi láew"}, {"id": "time-17", "front": "กี่โมงแล้ว", "back": "What time is it?", "phonetic": "gìi mohng láew"}, {"id": "time-18", "front": "เจอกันพรุ่งนี้", "back": "See you tomorrow", "phonetic": "joe gan phrûng níi"}]', 42, '2027-01-02T00:00:00.000Z', '2027-01-02T00:00:00.000Z');
+INSERT OR IGNORE INTO quizzes (id, slug, title, questions, sort_order, created_at, updated_at) VALUES ('quiz-time', 'time', 'Time and Dates', '[{"id": "q1", "kind": "multiple-choice", "prompt": "What does พรุ่งนี้ mean?", "options": ["tonight", "tomorrow", "in one hour", "at 6 pm"], "answer": "tomorrow", "explanation": "พรุ่งนี้ (phrûng níi): tomorrow"}, {"id": "q2", "kind": "multiple-choice", "prompt": "How do you say \"yesterday\"?", "options": ["เมื่อเช้า", "เมื่อวาน", "เก้าโมงเช้า", "สัปดาห์หน้า"], "answer": "เมื่อวาน", "explanation": "เมื่อวาน (mûea waan): yesterday"}, {"id": "q3", "kind": "multiple-choice", "prompt": "What does อีกหนึ่งชั่วโมง mean?", "options": ["at 3 pm", "in one hour", "What time is it?", "tomorrow"], "answer": "in one hour", "explanation": "อีกหนึ่งชั่วโมง (ìik nùeng chûa-mohng): in one hour"}, {"id": "q4", "kind": "multiple-choice", "prompt": "How do you say \"at 3 pm\"?", "options": ["เดือนที่แล้ว", "บ่ายสามโมง", "วันนี้", "คืนนี้"], "answer": "บ่ายสามโมง", "explanation": "บ่ายสามโมง (bàai sǎam mohng): at 3 pm"}, {"id": "q5", "kind": "multiple-choice", "prompt": "What does อีกสิบนาที mean?", "options": ["at 9 am", "in ten minutes", "next week", "now"], "answer": "in ten minutes", "explanation": "อีกสิบนาที (ìik sìp naa-thii): in ten minutes"}, {"id": "q6", "kind": "multiple-choice", "prompt": "How do you say \"next week\"?", "options": ["เจอกันพรุ่งนี้", "สัปดาห์หน้า", "เมื่อวาน", "อีกสิบนาที"], "answer": "สัปดาห์หน้า", "explanation": "สัปดาห์หน้า (sàp-daa nâa): next week"}, {"id": "q7", "kind": "multiple-choice", "prompt": "What does มะรืนนี้ mean?", "options": ["in ten minutes", "the day after tomorrow", "at noon", "last month"], "answer": "the day after tomorrow", "explanation": "มะรืนนี้ (má ruen níi): the day after tomorrow"}, {"id": "q8", "kind": "multiple-choice", "prompt": "How do you say \"What time is it?\"?", "options": ["วันนี้", "กี่โมงแล้ว", "คืนนี้", "อีกหนึ่งชั่วโมง"], "answer": "กี่โมงแล้ว", "explanation": "กี่โมงแล้ว (gìi mohng láew): What time is it?"}]', 42, '2027-01-02T00:00:00.000Z', '2027-01-02T00:00:00.000Z');

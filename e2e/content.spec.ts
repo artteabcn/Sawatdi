@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 test('every lesson opens with its own deck and quiz, without sideways scrolling', async ({ page }) => {
   await page.goto('/en/lessons');
   const links = await page.locator('article a').evaluateAll((a) => a.map((x) => x.getAttribute('href') ?? ''));
-  expect(links.length).toBe(33);
+  expect(links.length).toBe(34);
 
   for (const href of links) {
     const slug = href.split('/').pop() ?? '';

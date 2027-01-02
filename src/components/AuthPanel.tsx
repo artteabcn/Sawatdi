@@ -175,7 +175,7 @@ export default function AuthPanel({ locale }: Props) {
             <a className="underline" href={localePath(locale, '/privacy')}>{t('privacy.title')}</a>.
           </p>
         )}
-        <button type="submit" disabled={isSubmitting} className="min-h-[48px] w-full rounded-2xl bg-primary px-4 text-sm font-semibold text-white transition-transform active:scale-95 disabled:opacity-60">
+        <button type="submit" disabled={isSubmitting} className="min-h-[48px] w-full rounded-2xl bg-primary px-4 text-sm font-semibold text-on-primary transition-transform active:scale-95 disabled:opacity-60">
           {mode === 'signup' ? t('profile.auth.signup') : t('profile.auth.login')}
         </button>
         <button

@@ -51,12 +51,13 @@ async function saveAll(locale: string): Promise<void> {
 
 let running = false;
 
-export async function saveForOffline(locale: string): Promise<void> {
+/** `asked` is the download button: save again now, even on a data-saving phone. */
+export async function saveForOffline(locale: string, asked = false): Promise<void> {
   if (running || !('serviceWorker' in navigator) || !('caches' in window)) return;
   const [language, when] = (localStorage.getItem(KEY) ?? ':0').split(':');
-  if (language === locale && Date.now() - Number(when) < REFRESH_MS && (await caches.has('pages'))) return report('ready');
+  if (!asked && language === locale && Date.now() - Number(when) < REFRESH_MS && (await caches.has('pages'))) return report('ready');
   // Respect a phone set to save data.
-  if (!navigator.onLine || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
+  if (!navigator.onLine || (!asked && (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData)) return;
   running = true;
   report('saving');
   try {

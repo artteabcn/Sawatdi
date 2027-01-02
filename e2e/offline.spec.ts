@@ -22,6 +22,8 @@ test('the whole app opens without a connection', async ({ page, context }, info)
   const url = (path: string) => `http://127.0.0.1:${PORT}${path}`;
   await page.goto(url('/fr/about'));
   await expect(page.locator('[data-offline="ready"]')).toBeVisible({ timeout: 60_000 });
+  await page.getByRole('button', { name: 'Télécharger pour le hors ligne' }).click();
+  await expect(page.locator('[data-offline="ready"]')).toBeVisible({ timeout: 60_000 });
 
   door.closeAllConnections();
   await new Promise((resolve) => door.close(resolve));

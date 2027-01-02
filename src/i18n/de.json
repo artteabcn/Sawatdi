@@ -315,5 +315,6 @@
   "about.offline": "Installiere sie und nutze sie ohne Internet: Lektionen, Karteikarten, Quiz und Wörterbuch werden auf dem Handy gespeichert. Für die Sprachausgabe braucht das Gerät eine Thai-Stimme.",
   "offline.saving": "Die App wird für die Offline-Nutzung gespeichert…",
   "offline.ready": "Gespeichert: ohne Internet nutzbar.",
-  "offline.unavailable": "Noch nicht offline gespeichert. Öffne die App einmal mit Verbindung."
+  "offline.unavailable": "Noch nicht offline gespeichert. Öffne die App einmal mit Verbindung.",
+  "offline.download": "Für offline herunterladen"
 }

@@ -40,8 +40,7 @@ const alternates = locales.map((lc) => ({ lc, href: `/${lc}${here === '/' ? '' :
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#12833f" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1fae57" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#c81e6e" />
     <meta name="color-scheme" content="light dark" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={locale} />
@@ -83,6 +82,11 @@ const alternates = locales.map((lc) => ({ lc, href: `/${lc}${here === '/' ? '' :
             var dark = s === 'dark' || ((!s || s === 'system') && m);
             doc.documentElement.classList.toggle('dark', dark);
             doc.documentElement.classList.toggle('light', !dark);
+            // The day in Thailand decides the colour (see global.css).
+            var day = new Date(Date.now() + 7 * 3600000).getUTCDay();
+            doc.documentElement.dataset.day = day;
+            var bar = doc.querySelector('meta[name="theme-color"]');
+            if (bar) bar.content = ['#d32f2f', '#ffd23f', '#c81e6e', '#8fd13f', '#ff8a1e', '#0a66c2', '#7b2fbf'][day];
           } catch (e) {}
         }
         apply(document);

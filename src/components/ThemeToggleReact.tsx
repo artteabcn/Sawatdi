@@ -27,7 +27,7 @@ export default function ThemeToggle({ locale = 'en' }: { locale?: Locale }) {
       type="button"
       onClick={toggle}
       aria-label={t('theme.switch').replace('{x}', t(`theme.${theme}`))}
-      className="w-9 h-9 rounded-full inline-flex items-center justify-center text-primary hover:bg-primary/10 transition-colors"
+      className="w-9 h-9 rounded-full inline-flex items-center justify-center hover:bg-black/10 transition-colors"
       title={t(`theme.${theme}`)}
     >
       {mounted ? (theme === 'dark' ? '🌙' : theme === 'light' ? '☀️' : '🖥️') : '🖥️'}

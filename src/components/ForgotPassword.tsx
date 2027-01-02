@@ -40,7 +40,7 @@ export default function ForgotPassword({ locale }: ForgotPasswordProps) {
             <input {...register('email')} type="email" autoComplete="email" aria-invalid={errors.email ? true : undefined} className="min-h-[44px] w-full rounded-2xl border border-outline-variant bg-surface px-3 text-base text-on-surface outline-none focus:border-primary" />
             {errors.email && <span role="alert" className="mt-1 block text-sm font-medium text-error">{t('profile.auth.invalid.email')}</span>}
           </label>
-          <button type="submit" disabled={isSubmitting} className="min-h-[48px] w-full rounded-2xl bg-primary px-4 text-sm font-semibold text-white transition-transform active:scale-95 disabled:opacity-60">{t('reset.send')}</button>
+          <button type="submit" disabled={isSubmitting} className="min-h-[48px] w-full rounded-2xl bg-primary px-4 text-sm font-semibold text-on-primary transition-transform active:scale-95 disabled:opacity-60">{t('reset.send')}</button>
           {message && <p role="status" className="text-sm">{message}</p>}
         </form>
       )}

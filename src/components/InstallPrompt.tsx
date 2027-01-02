@@ -90,7 +90,7 @@ export default function InstallPrompt({ locale }: InstallPromptProps) {
           {t('install.later')}
         </button>
         {offer ? (
-          <button type="button" onClick={install} className="min-h-[44px] rounded-full bg-primary px-5 text-sm font-semibold text-white transition-transform active:scale-95">
+          <button type="button" onClick={install} className="min-h-[44px] rounded-full bg-primary px-5 text-sm font-semibold text-on-primary transition-transform active:scale-95">
             {t('install.button')}
           </button>
         ) : null}

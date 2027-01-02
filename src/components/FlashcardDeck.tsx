@@ -95,7 +95,7 @@ export default function FlashcardDeck({ locale, deck, slug, cards: allCards }: F
             <button
               type="button"
               onClick={() => setFlipped((value) => !value)}
-              className="rounded-full border border-outline-variant/30 bg-primary-container px-4 py-2 text-sm font-semibold text-on-primary-container hover:bg-primary"
+              className="rounded-full border border-outline-variant/30 bg-primary-container px-4 py-2 text-sm font-semibold text-on-primary-container hover:bg-primary hover:text-on-primary"
             >
               {t('flashcards.reveal')}
             </button>

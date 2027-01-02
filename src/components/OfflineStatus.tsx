@@ -19,8 +19,11 @@ export default function OfflineStatus({ locale }: OfflineStatusProps) {
   }, [locale]);
 
   return (
-    <p role="status" data-offline={state} className="mt-3 text-sm">
-      {t(`offline.${state}`)}
-    </p>
+    <div className="mt-3 space-y-2">
+      <p role="status" data-offline={state} className="text-sm">{t(`offline.${state}`)}</p>
+      <button type="button" disabled={state === 'saving'} onClick={() => void saveForOffline(locale, true)} className="btn-primary disabled:opacity-60">
+        {t('offline.download')}
+      </button>
+    </div>
   );
 }

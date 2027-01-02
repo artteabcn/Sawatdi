@@ -2,7 +2,7 @@
 import type { FlashcardCard, FlashcardDeck } from './content.js';
 
 // Only polite, everyday decks: no slang, swearing or word lists.
-const DECKS = ['greetings', 'restaurant', 'hotel', 'taxi', 'shopping', 'hospital', 'airport', 'bank', 'renting', 'utilities', 'delivery', 'dating', 'phrases-with-you'];
+const DECKS = ['greetings', 'restaurant', 'hotel', 'taxi', 'shopping', 'hospital', 'airport', 'bank', 'renting', 'utilities', 'delivery', 'dating', 'phrases-with-you', 'time'];
 const BANGKOK_OFFSET_MS = 7 * 60 * 60_000;
 // A prime step jumps between decks from one day to the next and still visits every phrase.
 const STEP = 37;

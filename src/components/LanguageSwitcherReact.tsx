@@ -30,7 +30,7 @@ export default function LanguageSwitcher({ current, path, labels }: Props) {
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={labels[current] ?? 'Language'}
-        className="w-9 h-9 rounded-full inline-flex items-center justify-center text-primary hover:bg-primary/10 transition-colors uppercase text-xs font-bold"
+        className="w-9 h-9 rounded-full inline-flex items-center justify-center hover:bg-black/10 transition-colors uppercase text-xs font-bold"
         title={labels[current]}
       >
         {value}
@@ -46,7 +46,7 @@ export default function LanguageSwitcher({ current, path, labels }: Props) {
                   role="option"
                   aria-selected={lc === value}
                   onClick={() => choose(lc)}
-                  className={`w-full text-left px-3 py-2 text-sm flex items-center justify-between hover:bg-surface-container ${lc === value ? 'text-primary font-semibold' : 'text-on-surface'}`}
+                  className={`w-full text-left px-3 py-2 text-sm flex items-center justify-between hover:bg-surface-container ${lc === value ? 'text-on-primary-container font-semibold' : 'text-on-surface'}`}
                 >
                   <span>{labels[lc]}</span>
                   <span className="text-xs opacity-60 uppercase">{lc}</span>

@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('every situation tile opens its phrases', async ({ page }) => {
   await page.goto('/en/situations');
   const links = await page.locator('main a').evaluateAll((a) => a.map((x) => x.getAttribute('href') ?? ''));
-  expect(links.length).toBe(12);
+  expect(links.length).toBe(13);
   await page.locator('main a', { hasText: 'Taxi' }).click();
   await expect(page.locator('article h1')).toHaveText('In the Taxi');
   await expect(page.getByRole('button', { name: 'Listen: เลี้ยวซ้าย' })).toBeVisible();
