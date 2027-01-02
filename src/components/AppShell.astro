@@ -37,7 +37,7 @@ const labels = {
     </div>
     <div class="flex items-center gap-2">
       <LanguageSwitcherReact client:idle current={locale} path={Astro.url.pathname.replace(/^\/(en|fr|de)\/?/, '/')} labels={labels} />
-      <ThemeToggleReact client:idle />
+      <ThemeToggleReact client:idle locale={locale} />
       <a href={localePath(locale, '/profile')} aria-label={t('nav.profile')} class="w-9 h-9 rounded-full overflow-hidden border-2 border-primary-fixed active:scale-95 cursor-pointer inline-flex items-center justify-center bg-surface-container text-primary">
         <span class="material-symbols-outlined">person</span>
       </a>

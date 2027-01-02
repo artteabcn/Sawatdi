@@ -288,5 +288,22 @@
   "terms.title": "Nutzungsbedingungen",
   "legal.updated": "Stand: 2. Januar 2027",
   "legal.accept": "Mit dem Anlegen eines Kontos akzeptierst du die",
-  "legal.and": "und die"
+  "legal.and": "und die",
+  "content.whatMeans": "Was bedeutet {x}?",
+  "content.howSay": "Wie sagt man „{x}“?",
+  "level.beginner": "Anfänger",
+  "level.intermediate": "Mittelstufe",
+  "level.advanced": "Fortgeschritten",
+  "quiz.true": "Richtig",
+  "quiz.false": "Falsch",
+  "lessons.objectivesCount": "{n} Lernziele",
+  "lessons.duration": "Dauer",
+  "lessons.actions": "Aktionen zur Lektion",
+  "flashcards.examples": "Beispiele",
+  "flashcards.previous": "Zurück",
+  "flashcards.next": "Weiter",
+  "theme.switch": "Design: {x}. Zum Wechseln klicken.",
+  "theme.light": "hell",
+  "theme.dark": "dunkel",
+  "theme.system": "automatisch"
 }

@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
+import { useTranslations, type Locale } from '../i18n/ui.js';
 
 type Theme = 'light' | 'dark' | 'system';
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ locale = 'en' }: { locale?: Locale }) {
+  const t = useTranslations(locale);
   const [theme, setTheme] = useState<Theme>('system');
   const [mounted, setMounted] = useState(false);
 
@@ -24,9 +26,9 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label={`Theme: ${theme}. Click to switch.`}
+      aria-label={t('theme.switch').replace('{x}', t(`theme.${theme}`))}
       className="w-9 h-9 rounded-full inline-flex items-center justify-center text-primary hover:bg-primary/10 transition-colors"
-      title={theme}
+      title={t(`theme.${theme}`)}
     >
       {mounted ? (theme === 'dark' ? '🌙' : theme === 'light' ? '☀️' : '🖥️') : '🖥️'}
     </button>

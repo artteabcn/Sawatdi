@@ -108,7 +108,7 @@ export default function FlashcardDeck({ locale, deck, slug, cards: allCards }: F
               </div>
               {current.examples?.length ? (
                 <div className="space-y-2 rounded-3xl bg-surface p-4 border border-outline-variant/20">
-                  <p className="text-sm uppercase tracking-[0.2em] text-on-surface-variant">Examples</p>
+                  <p className="text-sm uppercase tracking-[0.2em] text-on-surface-variant">{t('flashcards.examples')}</p>
                   <ul className="space-y-2">
                     {current.examples.map((example) => (
                       <li key={example} className="text-sm leading-6 text-on-surface">{example}</li>
@@ -126,10 +126,10 @@ export default function FlashcardDeck({ locale, deck, slug, cards: allCards }: F
       <div className="space-y-3">
         <div className="grid grid-cols-2 gap-3">
           <button type="button" onClick={prevCard} disabled={!canPrev} className="btn-secondary w-full">
-            ← Previous
+            ← {t('flashcards.previous')}
           </button>
           <button type="button" onClick={nextCard} disabled={!canNext} className="btn-primary w-full">
-            Next →
+            {t('flashcards.next')} →
           </button>
         </div>
         {done ? (

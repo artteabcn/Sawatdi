@@ -288,5 +288,22 @@
   "terms.title": "Conditions d'utilisation",
   "legal.updated": "Dernière mise à jour : 2 janvier 2027",
   "legal.accept": "En créant un compte, vous acceptez les",
-  "legal.and": "et la"
+  "legal.and": "et la",
+  "content.whatMeans": "Que veut dire {x} ?",
+  "content.howSay": "Comment dit-on « {x} » ?",
+  "level.beginner": "Débutant",
+  "level.intermediate": "Intermédiaire",
+  "level.advanced": "Avancé",
+  "quiz.true": "Vrai",
+  "quiz.false": "Faux",
+  "lessons.objectivesCount": "{n} objectifs",
+  "lessons.duration": "Durée",
+  "lessons.actions": "Actions de la leçon",
+  "flashcards.examples": "Exemples",
+  "flashcards.previous": "Précédent",
+  "flashcards.next": "Suivant",
+  "theme.switch": "Thème : {x}. Cliquez pour changer.",
+  "theme.light": "clair",
+  "theme.dark": "sombre",
+  "theme.system": "automatique"
 }

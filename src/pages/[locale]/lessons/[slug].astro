@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { useTranslations, isLocale, type Locale, defaultLocale } from '../../../i18n/ui.js';
-import { levelLabel } from '../../../lib/format.js';
 import { getLessonBySlug, getFlashcardDeckBySlug, getQuizBySlug } from '../../../lib/content.js';
+import { localizeLesson } from '../../../lib/content-i18n.js';
 import { createDbClient } from '../../../lib/db.js';
 import { marked } from 'marked';
 
@@ -14,7 +14,8 @@ const { slug } = Astro.params as { slug: string };
 const t = useTranslations(locale);
 
 const db = createDbClient(Astro.locals.runtime?.env?.DB);
-const lesson = db ? await getLessonBySlug(db, slug) : null;
+const found = db ? await getLessonBySlug(db, slug) : null;
+const lesson = found && localizeLesson(locale, found);
 
 if (!lesson) {
   return Astro.redirect(`/${locale}/lessons`);
@@ -29,9 +30,9 @@ const contentHtml = marked.parse(lesson.body, { async: false }) as string;
 <BaseLayout locale={locale} title={lesson.title} description={lesson.description} activeTab="home">
   <article data-listen={t('audio.listen')} data-unavailable={t('audio.unavailable')} class="prose-thai max-w-[768px] mx-auto px-container-margin pt-8">
     <header class="mb-6">
-      <p class="chip mb-3">{levelLabel(lesson.level)}</p>
+      <p class="chip mb-3">{t(`level.${lesson.level}`)}</p>
       <h1 class="text-3xl font-bold tracking-tight">{lesson.title}</h1>
-      <p class="mt-2 text-sm opacity-70">{lesson.duration} min · {lesson.objectives.length} objectives</p>
+      <p class="mt-2 text-sm opacity-70">{lesson.duration} min · {t('lessons.objectivesCount', { n: lesson.objectives.length })}</p>
     </header>
     <section aria-label={t('lessons.objectives')} class="card mb-8">
       <h2 class="mb-3 text-lg font-semibold">{t('lessons.objectives')}</h2>
@@ -45,7 +46,7 @@ const contentHtml = marked.parse(lesson.body, { async: false }) as string;
       </ul>
     </section>
     <div class="space-y-4" set:html={contentHtml} />
-    <nav class="mt-10 mb-12 flex justify-between gap-3 flex-wrap" aria-label="Lesson actions">
+    <nav class="mt-10 mb-12 flex justify-between gap-3 flex-wrap" aria-label={t('lessons.actions')}>
       <a class="btn-secondary" href={'/' + locale + '/flashcards' + (hasDeck ? '/' + slug : '')}>{t('practice.tools.flashcards')}</a>
       <a class="btn-primary" href={'/' + locale + '/quizzes' + (hasQuiz ? '/' + slug : '')}>{t('quizzes.title')} →</a>
     </nav>

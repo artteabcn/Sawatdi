@@ -288,5 +288,22 @@
   "terms.title": "Terms of use",
   "legal.updated": "Last updated: 2 January 2027",
   "legal.accept": "By creating an account you accept the",
-  "legal.and": "and the"
+  "legal.and": "and the",
+  "content.whatMeans": "What does {x} mean?",
+  "content.howSay": "How do you say \"{x}\"?",
+  "level.beginner": "Beginner",
+  "level.intermediate": "Intermediate",
+  "level.advanced": "Advanced",
+  "quiz.true": "True",
+  "quiz.false": "False",
+  "lessons.objectivesCount": "{n} objectives",
+  "lessons.duration": "Duration",
+  "lessons.actions": "Lesson actions",
+  "flashcards.examples": "Examples",
+  "flashcards.previous": "Previous",
+  "flashcards.next": "Next",
+  "theme.switch": "Theme: {x}. Click to switch.",
+  "theme.light": "light",
+  "theme.dark": "dark",
+  "theme.system": "automatic"
 }

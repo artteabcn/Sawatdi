@@ -2,6 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { localePath, useTranslations, isLocale, type Locale, defaultLocale } from '../../../i18n/ui.js';
 import { listQuizzes } from '../../../lib/content.js';
+import { localizeQuiz } from '../../../lib/content-i18n.js';
 import { createDbClient } from '../../../lib/db.js';
 
 export const prerender = false;
@@ -11,7 +12,7 @@ const locale: Locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
 const t = useTranslations(locale);
 
 const db = createDbClient(Astro.locals.runtime?.env?.DB);
-const quizzes = db ? await listQuizzes(db) : [];
+const quizzes = (db ? await listQuizzes(db) : []).map((quiz) => localizeQuiz(locale, quiz));
 ---
 <BaseLayout locale={locale} titleKey="quizzes.title" description={t('quizzes.subtitle', { n: quizzes.length })} activeTab="practice">
   <main class="max-w-[900px] mx-auto px-container-margin pt-8 pb-24">

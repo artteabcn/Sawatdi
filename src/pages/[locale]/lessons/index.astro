@@ -2,8 +2,8 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { useTranslations, isLocale, type Locale, defaultLocale } from '../../../i18n/ui.js';
 import { levelOrder } from '../../../types/index.js';
-import { levelLabel } from '../../../lib/format.js';
 import { listLessons, type Lesson } from '../../../lib/content.js';
+import { localizeLesson } from '../../../lib/content-i18n.js';
 import { createDbClient } from '../../../lib/db.js';
 
 export const prerender = false;
@@ -13,7 +13,7 @@ const locale: Locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
 const t = useTranslations(locale);
 
 const db = createDbClient(Astro.locals.runtime?.env?.DB);
-const all = db ? await listLessons(db) : [];
+const all = (db ? await listLessons(db) : []).map((lesson) => localizeLesson(locale, lesson));
 const lessons: Lesson[] = [...all].sort((a, b) => a.sortOrder - b.sortOrder || levelOrder[a.level] - levelOrder[b.level]);
 
 const grouped = Object.entries(
@@ -41,12 +41,12 @@ function unitId(unit: string): string {
           {items.map((l) => (
             <article class="card flex flex-col gap-3">
               <div class="flex items-center justify-between">
-                <span class="chip">{levelLabel(l.level)}</span>
+                <span class="chip">{t(`level.${l.level}`)}</span>
               </div>
               <h3 class="text-xl font-semibold leading-snug">{l.title}</h3>
               <p class="text-sm text-on-surface/70 flex-1">{l.description}</p>
               <dl class="flex gap-4 text-xs text-on-surface/60">
-                <div><dt class="sr-only">Duration</dt><dd>{l.duration} min · {l.unit}</dd></div>
+                <div><dt class="sr-only">{t('lessons.duration')}</dt><dd>{l.duration} min · {l.unit}</dd></div>
               </dl>
               <a class="btn-primary self-start" href={'/' + locale + '/lessons/' + l.slug} aria-label={l.title}>{t('lessons.open')}</a>
             </article>

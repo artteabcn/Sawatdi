@@ -5,6 +5,7 @@ import NextLesson from '../../components/NextLesson.tsx';
 import SpeakButton from '../../components/SpeakButton.tsx';
 import { useTranslations, isLocale, type Locale, defaultLocale } from '../../i18n/ui.js';
 import { listLessons } from '../../lib/content.js';
+import { localizeText } from '../../lib/content-i18n.js';
 import { createDbClient } from '../../lib/db.js';
 
 export const prerender = false;
@@ -16,7 +17,7 @@ const locale: Locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
 const t = useTranslations(locale);
 
 const db = createDbClient(Astro.locals.runtime?.env?.DB);
-const lessons = db ? (await listLessons(db)).map(({ slug, title }) => ({ slug, title })) : [];
+const lessons = db ? (await listLessons(db)).map(({ slug, title }) => ({ slug, title: localizeText(locale, title) })) : [];
 
 const cats = [
   { icon: 'restaurant', key: 'home.categories.food', href: 'situations' },

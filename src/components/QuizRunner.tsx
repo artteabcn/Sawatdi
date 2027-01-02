@@ -131,7 +131,7 @@ export default function QuizRunner({ locale, slug, questions, say }: QuizRunnerP
               <div className="grid grid-cols-2 gap-3">
                 {['true', 'false'].map((option) => (
                   <button
-                    key={option}
+                    key={t(option === 'true' ? 'quiz.true' : 'quiz.false')}
                     type="button"
                     onClick={() => !submitted && setSelected(option)}
                     className={`rounded-3xl border p-4 text-sm font-semibold transition-colors ${

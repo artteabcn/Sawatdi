@@ -29,7 +29,7 @@ export default function SearchBox({ locale }: SearchBoxProps) {
     loading.current = true;
     setFailed(false);
     try {
-      const response = await fetch('/api/search');
+      const response = await fetch(`/api/search?locale=${locale}`);
       if (!response.ok) throw new Error(String(response.status));
       setIndex((await response.json()) as SearchIndex);
     } catch {

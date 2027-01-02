@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { useTranslations, isLocale, type Locale, defaultLocale } from '../../i18n/ui.js';
 import { listSituations, listFlashcardDecks } from '../../lib/content.js';
+import { localizeText } from '../../lib/content-i18n.js';
 import { createDbClient } from '../../lib/db.js';
 
 export const prerender = false;
@@ -34,7 +35,7 @@ const tiles = situations.map((item) => {
             <div class="w-16 h-16 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-4">
               <span class="material-symbols-outlined text-3xl" aria-hidden="true">{item.icon}</span>
             </div>
-            <h3 class="font-headline-md text-[18px] text-on-surface mb-1">{item.title}</h3>
+            <h3 class="font-headline-md text-[18px] text-on-surface mb-1">{localizeText(locale, item.title)}</h3>
             {item.phrases > 0 && <p class="font-label-sm text-label-sm text-on-surface-variant">{t('situations.phrases', { n: item.phrases })}</p>}
           </Tile>
         );
